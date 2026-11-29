@@ -1,64 +1,166 @@
 <template>
-  <div class="section page">
-    <!-- HERO SECTION -->
-    <div class="inner py-[10%] md:py-[5%]">
-      <div
-        class="texts max-w-[900px] 2xl:max-w-[1000px] text-center mx-auto flex flex-col gap-4 2xl:gap-6"
-      >
-        <div
-          class="small-text secondary-font text-center text-md lg:text-lg text-[#C94136] font-bold"
-        >
-          Pricing
-        </div>
-        <h1 class="text-5xl md:text-5xl lg:text-6xl 2xl:text-7xl font-bold">
-          Cloud of Worship is
-          free <br />
-          Yes, without watermarks!
-        </h1>
-        <p
-          class="description xl:text-md 2xl:text-lg md:font-medium w-[95%] md:w-[65%] mx-auto"
-        >
-          We believe every congregation deserves access to quality and
-          affordable tools to enhance their worship experience.
-          <br />
-        </p>
+  <div class="page pricing-page relative -mt-[60px] overflow-hidden bg-[#101010] md:-mt-[76px]">
+    <!-- HERO -->
+    <section class="relative px-5 pb-16 pt-[140px] text-center md:pb-[70px] md:pt-[236px]">
+      <RevealText
+        as="h1"
+        :lines="['Cloud of Worship is free', 'Yes, without watermarks!']"
+        by="words"
+        effect="focus"
+        immediate
+        :stagger="0.08"
+        class="pricing-title mx-auto font-bold text-white"
+      />
+      <p class="mx-auto mt-4 max-w-[440px] text-[16px] leading-[1.2] text-[#B7B7B7]">
+        We believe every congregation deserves access to quality and affordable
+        tools to enhance their worship experience.
+      </p>
+    </section>
+
+    <!-- PLANS -->
+    <section class="plans relative z-[1] mx-auto rounded-[28px] bg-[#F8F9FB] px-3 pb-10 pt-[35px] md:rounded-[48px] md:px-8 md:pb-[53px] lg:px-[66px]">
+      <div class="flex justify-center">
+        <PillTabs
+          v-model="cycle"
+          :tabs="cycles"
+          label="Billing period"
+          id-prefix="pricing-billing"
+          class="border border-[#9BA3B2] !bg-[#F8F9FB]"
+        />
       </div>
-      <!-- <div class="actions mt-[10%] md:mt-[5%] text-center">
-        <a
-          target="_blank"
-          href="https://app.cloudofworship.com/signup?utm_source=marketing_website&utm_medium=pricing"
-          class="primary-btn taller w-[240px] mx-auto"
+      <p class="sr-only">{{ bothPrices }}</p>
+
+      <div class="compare mt-[3px] overflow-hidden rounded-[24px] bg-white md:rounded-[36px]" role="table" aria-label="Compare plans">
+        <!-- Plan names -->
+        <div class="row head" role="row">
+          <div class="cell label hidden md:flex" role="columnheader">
+            <span class="label-text mt-auto">What’s included</span>
+          </div>
+          <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="columnheader">
+            <span
+              v-if="plan.teams"
+              class="badge mb-[6px] rounded-full bg-[#E5CBFF] px-[7px] py-[3px] text-[11px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#8A41C9]"
+            >
+              Recommended
+            </span>
+            <span class="plan-name font-bold text-[#1A1F2E]">{{ plan.name }}</span>
+            <span class="mt-1 max-w-[280px] text-[14px] leading-[1.25] text-[#1A1F2E] md:text-[16px]">
+              {{ plan.description }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Prices -->
+        <div class="row" role="row">
+          <div class="cell label hidden md:flex" role="rowheader">
+            <span class="label-text my-auto">Plan</span>
+          </div>
+          <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="cell">
+            <div class="price-box">
+              <Transition name="price" mode="out-in">
+                <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]">
+                  <span class="sr-only">{{ plan.price.whole }}{{ plan.price.cents ? "." + plan.price.cents : "" }}</span>
+                  <span aria-hidden="true">{{ plan.price.whole }}</span
+                  ><span v-if="plan.price.cents" class="price-cents" aria-hidden="true">.{{ plan.price.cents }}</span>
+                </p>
+              </Transition>
+            </div>
+            <p class="mt-1 text-[12px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#6E7787]">
+              {{ plan.price.billed }}
+            </p>
+            <a :href="plan.url" class="pill-btn plan-btn mt-4 w-full max-w-[287px]">Get started</a>
+          </div>
+        </div>
+
+        <!-- Features, one row per group -->
+        <div
+          v-for="(group, i) in groups"
+          :key="group.label"
+          class="row"
+          :class="{ tinted: i % 2 === 0 }"
+          role="row"
         >
-          Sign up for free
-        </a>
-      </div> -->
+          <div class="cell label" role="rowheader">
+            <span class="label-text">{{ group.label }}</span>
+          </div>
+          <div
+            v-for="(items, p) in group.plans"
+            :key="p"
+            class="cell features"
+            :class="{ teams: p === 1 }"
+            role="cell"
+          >
+            <span class="sr-only">{{ plans[p].name }}:</span>
+            <ul class="flex flex-col gap-[18px] md:gap-5">
+              <li v-for="item in items" :key="item" class="flex items-start gap-[10px] md:gap-4">
+                <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
+                <span>{{ item }}</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Under the plans: a bowl of brand purple fading to white, rising from
+      behind the card. Its edges are blurred so they melt into the dark page at
+      the sides; the white carries on below it for as long as the page does,
+      then fades back to dark into the footer.
+    -->
+    <div class="relative">
+      <svg
+        class="glow pointer-events-none absolute left-1/2 top-[-387px] -translate-x-1/2"
+        viewBox="-180 1799 1800 801"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="pricing-glow" x1="720" y1="1899" x2="720" y2="2646.59" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#8A41C9" />
+            <stop offset="0.444625" stop-color="#F6E8FF" />
+            <stop offset="0.513141" stop-color="#F8EDFF" />
+            <stop offset="0.549202" stop-color="#fff" />
+          </linearGradient>
+          <filter id="pricing-glow-blur" x="-180" y="1799" width="1800" height="1121" filterUnits="userSpaceOnUse">
+            <feGaussianBlur stdDeviation="50" />
+          </filter>
+        </defs>
+        <path
+          filter="url(#pricing-glow-blur)"
+          fill="url(#pricing-glow)"
+          d="M-80 1899L-30.7225 1923.76C459.062 2169.91 1038.33 2160.65 1520 1899V2820H-80V1899Z"
+        />
+      </svg>
+      <div class="glow-fill pointer-events-none absolute bottom-0 left-1/2 top-[414px] -translate-x-1/2" aria-hidden="true"></div>
+
+      <!-- TRUSTED BY -->
+      <section class="relative pt-[120px] md:pt-[220px]">
+        <h2 class="trusted-title mb-8 text-center font-bold text-[#1A1F2E] md:mb-[34px]">Trusted By</h2>
+        <HomeChurches light />
+      </section>
+
+      <!-- Where Teams money goes -->
+      <HomeMission class="relative" />
     </div>
-
-    <!-- CHURCHES SECTION -->
-    <ChurchUsersSection />
-
-    <!-- PRICING SECTION -->
-    <PricingSection />
-
-    <!-- COMPARISON TABLE SECTION -->
-    <PricingTable />
-
-    <!-- ABOVE FOOTER SECTION -->
-    <AboveFooterSection />
   </div>
 </template>
 
 <script setup>
+import { PhSealCheck } from "@phosphor-icons/vue"
+import pricing from "~/data/pricing.json"
+
+const description =
+  "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. Teams adds collaboration from $24.99 a month. Compare plans."
+
 useHead({
   title: "Pricing: Free Church Presentation Software | Cloud of Worship",
 })
 useSeoMeta({
   title: "Pricing: Free Church Presentation Software | Cloud of Worship",
   ogTitle: "Pricing: Free Church Presentation Software | Cloud of Worship",
-  description:
-    "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. Teams adds collaboration from $24.99 a month. Compare plans.",
-  ogDescription:
-    "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. Teams adds collaboration from $24.99 a month. Compare plans.",
+  description,
+  ogDescription: description,
   ogSiteName: "Cloud of Worship",
   ogUrl: "https://cloudofworship.com/pricing",
   ogType: "website",
@@ -67,265 +169,118 @@ useSeoMeta({
 
 useOgCard("pricing")
 
-const changelogs = [
+const { mergeUtmsIntoUrl } = useUtm()
+const { cycle, cycles, symbol, price, bothPrices, planUrl } = useTeamsPrice("pricing_table")
+
+const plans = computed(() => [
   {
-    version: "Beta v0.7.7",
-    title: "Version Purity",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Alert count increase, text editor fix, schedule sync, jittery layouts, refresh songs and more.",
-    changes: [
-      "Increased Default Alert Count",
-      "Resolved various issues affecting the text slide editor for a smoother editing experience.",
-      "Added a feature to allow custom titles in schedules, enhancing personalization and organization.",
-      "Implemented functionality to refresh songs from local or remote databases, ensuring up-to-date content.",
-      "Addressed issues with jittery layouts when adding new slides, particularly media slides, for a more stable user interface.",
-      "Made visible changes to background fill types in previews to improve visual feedback.",
-      "Fixed issues with missing backgrounds upon reload or refresh, ensuring consistent presentation design.",
-      "Enhanced the preview feature to make previewing verses more intuitive and user-friendly.",
-      "Introduced the ability to upload batch schedules when online, streamlining the scheduling process.",
-      "Corrected layout shifts occurring when the “not found” banner is active, maintaining layout integrity.",
+    key: "starter",
+    name: pricing.plans.free.name,
+    description: pricing.plans.free.description,
+    price: { whole: `${symbol.value}0`, cents: "", billed: "Free forever" },
+    url: mergeUtmsIntoUrl(
+      "https://app.cloudofworship.com/signup?utm_source=marketing_website&utm_medium=pricing_table"
+    ),
+  },
+  {
+    key: "teams",
+    teams: true,
+    name: pricing.plans.teams.name,
+    description: pricing.plans.teams.description,
+    price: price.value,
+    url: planUrl.value,
+  },
+])
+
+// What each plan includes, Starter first. Teams lists only what it adds.
+const groups = [
+  {
+    label: "Best for",
+    plans: [
+      ["Churches with a single steward"],
+      ["Churches needing collaboration tools for multiple stewards"],
     ],
-    date: "July 27, 2024",
-    latest: true,
   },
   {
-    version: "Beta v0.7.6",
-    title: "Version Love",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Alert count increase, text editor fix, schedule sync, jittery layouts, refresh songs and more.",
-    changes: [
-      "Updated Cloud of Worship Branding",
-      "You can now duplicate Bible slides.",
-      "Section to preview verses maintain scroll position of selected verse.",
-      "Added new songs for your convenience. Enjoy!",
-      "Fixed plausible issue with Bible version lag—might reoccur. Please report if you see this.",
-      "Fixed minor bugs and issues for improved experience",
+    label: "Bible Access",
+    plans: [
+      [
+        "Display passages offline",
+        "Full-text Bible search offline",
+        "Multiple translations (English, Spanish, Igbo, Yoruba, Hausa, etc)",
+        "Quick scripture lookup (e.g., Gen 1:1)",
+        "Sermon transcription with voice commands (10 minutes to try it)",
+      ],
+      [
+        "Everything in Starter plus",
+        "Sermon transcription with voice commands (3 hours a week, unused minutes roll over)",
+      ],
     ],
-    date: "July 19, 2024",
-    latest: false,
   },
   {
-    version: "Beta v0.7.5",
-    title: "Version Joy",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Sync slides across devices, add new hymns and more.",
-    changes: [
-      "You can now access all your slides and schedules from another device",
-      "Have just one computer? No problem! You can now sync your slides and schedules across other devices in your tech team. Just ensure those accounts are linked to the same church.",
-      "Added new hymns for your convenience. Enjoy!",
-      "Fixed plausible issue with Bible version lag—might reoccur. Please report if you see this.",
-      "Fixed minor bugs and issues for improved experience",
+    label: "Hymns & Lyrics",
+    plans: [
+      [
+        "Add & display your own song lyrics",
+        "Access over 1,300+ hymns offline",
+        "Personal library to save songs & slides",
+      ],
+      [
+        "Everything in Starter plus",
+        "Access growing library (12,000+ songs)",
+        "Create dynamic text slides",
+      ],
     ],
-    date: "July 13, 2024",
-    latest: false,
   },
   {
-    version: "Beta v0.7.4",
-    title: "Version Peace",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Added schedules, teams, and some fixes.",
-    changes: [
-      "Schedules! You can now create and manage your own schedules, and share them with your church media/tech team.",
-      "Updated teams feature; you can now invite others to join your church media team and work together.",
-      "Fixed issue with songs not loading",
-      "New song added",
-      "Fixed minor bugs and issues for improved experience",
+    label: "Media Support",
+    plans: [
+      [
+        "Slide backgrounds",
+        "Slide modifications: blur, brightness, font styles",
+        "Slide, lyrics, and verse transitions",
+        "Add images, audio and local video files",
+        "Live output display",
+        "Media playback controls",
+      ],
+      [
+        "Everything in Starter plus",
+        "External video playback (YouTube/Vimeo)",
+        "Slide overlays (snow, confetti, etc.)",
+        "Banners & alerts",
+        "Dynamic countdown slides",
+        "Stage display with service timer",
+      ],
     ],
-    date: "July 6, 2024",
-    latest: false,
   },
   {
-    version: "Beta v0.7.3",
-    title: "Version Patience",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "App fixes, layout fixes, and new songs.",
-    changes: [
-      "Fixed issue with layout shift",
-      "New songs added",
-      "New hymns added (#1343, #1344)",
-      "Fixed minor bugs and issues for improved experience",
+    label: "Collaboration",
+    plans: [
+      ["Real-time sync", "Up to 5 service schedules"],
+      [
+        "Everything in Starter plus",
+        "Workspace invitations for team members",
+        "Live editing across multiple devices",
+        "Mobile operator app for phones and tablets",
+        "Unlimited service schedules",
+        "Livestream URL for OBS, vMix & streaming software",
+      ],
     ],
-    date: "Jun 28, 2024",
-    latest: false,
   },
   {
-    version: "Beta v0.7.2",
-    title: "Version Faith",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Added teams workflow, slide transitions, and new songs.",
-    changes: [
-      "Added teams; you can invite others to join your church media team and work together.",
-      "Added hymn preview when searching hymns",
-      "Added fade transitions between slides",
-      "Added hymn preview when searching hymns",
-      "New songs added",
-      "Fixed minor bugs and issues for improved experience",
+    label: "Features & Tools",
+    plans: [
+      [
+        "Quick actions to access all features",
+        "Light/dark mode",
+        "Customer support",
+        "Community access",
+        "Auto-sync with cloud",
+        "Frequent updates",
+        "Free storage (up to 100MB)",
+      ],
+      ["Everything in Starter plus", "Slide templates", "Free storage up to 5GB"],
     ],
-    date: "Jun 22, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.7.1",
-    title: "Version Meekness",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Added offline mode, new songs, and bug fixes.",
-    changes: [
-      "Added online/offline status",
-      "New songs added",
-      "Fixed minor bugs and issues for improved experience",
-    ],
-    date: "Jun 15, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.7.0",
-    title: "Version Goodness",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Full offline and PWA support, new songs, and bug fixes.",
-    changes: [
-      "Full offline and PWA support",
-      "New and improved Bible search with filters",
-      "Fixed Disappearing slide background videos",
-      "New songs added",
-      "Added recently opened Bible verses in “Display Bible” action",
-      "Fixed minor bugs and issues for improved experience",
-    ],
-    date: "Jun 8, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.5",
-    title: "Version Passion",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Custom images and videos, media slide controls, countdown timers, alert schedulers and more.",
-    changes: [
-      "You can now add your own images and videos as backgrounds for your slides.",
-      "We've added support for your audio-only files for media slides. Just go ahead and create a media slide and see the customizations you can add to your media(audio) slide.",
-      "You can now play, pause and restart your media files with the Media slide controls.",
-      "One alert is not enough, we added an alert scheduler so you can store alerts and take any one live as you wish.",
-      "This one is exciting! We added a countdown timer for your convenience. Now you can let your congregation know what how soon an event starts or finish in an exciting manner.",
-      "Sharing is caring; now other people can use the songs you upload—but only if you want.",
-      'We don\'t want you to ever make a mistake taking slides LIVE. So we added a two-step feature to the "Display Bible" action on the quick actions pane.',
-      "Want to edit a live slide quickly, double tap the slide in the Live Output pane and make your quick adjustments ;)",
-    ],
-    date: "Jun 1, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.4",
-    title: "Version Honesty",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Improve song search, fixed recurring downloads and a few issues.",
-    changes: [
-      "Added full text search for songs: you can now search by artists, the actual song lyrics or even an album name.",
-      "You can now search for songs from quick actions home.",
-      "Fixed: Recurring download of assets on reload.",
-    ],
-    date: "May 25, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.3",
-    title: "Version Integrity",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Updated song data, new backgrounds, text formatting, and more.",
-    changes: [
-      "Updated song data",
-      "Added new background images",
-      "Added text formatting for font family in text slides",
-      "Updated quotes formatting option for text slides",
-      "Add multiple media slides in one go",
-      "New and improved song search (BE heavy)",
-      "Added dark mode for auth screens",
-    ],
-    date: "May 18, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.2",
-    title: "Version Gratitude",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Added preview for Bible verses, added timestamps for media files, and more.",
-    changes: [
-      "Updated hymns data",
-      "Added preview component to see Bible verses in a chapter",
-      "Added loop settings feature for media slides (video type)",
-      "Added timestamps for media files in DB",
-      "Fixed issues with adding songs",
-      "Fixed few issues when saving a Slide; still on the lookout for more issues here",
-      "Updated signup UI, added more churches and church abbreviations",
-      "Fixed fade animation between slides",
-      "Added feature to increase and decrease font size of Bible, Hymn and Song slides",
-      "Updated videos to cache on the browser; videos can now play without an internet connection after initial load.",
-      "Added changelog modal",
-    ],
-    date: "May 11, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.1",
-    title: "Version Compassion",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "DB Migration, song preview UI, and bug fixes",
-    changes: ["DB Migration and bug fixes", "Song and hymn verse preview"],
-    date: "May 7, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.6.0",
-    title: "Version Forgiveness",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Improve song search, fixed recurring downloads and a few issues.",
-    changes: [
-      "Added banners/alert.",
-      "Updated authentication layout UI.",
-      "Fixed: Recurring download of assets on reload.",
-    ],
-    date: "May 4, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.5.9",
-    title: "Version ",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Added background fill types for media slides, fixed video issue, and more.",
-    changes: [
-      "Added background fill types for media slides.",
-      "Fixed issue with video not playing.",
-      "Fixed: Adjust songcard to allow hymns",
-    ],
-    date: "Apr 27, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.5.8",
-    title: "Version ",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description:
-      "Preview verses for song/hymn slides, fix: issue with double audio from media video",
-    changes: [
-      "Preview verses for song/hymn slides",
-      "Fix: issue with double audio from media video",
-    ],
-    date: "Apr 27, 2024",
-    latest: false,
-  },
-  {
-    version: "Beta v0.5.7",
-    title: "Version ",
-    image: "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
-    description: "Personal library.",
-    changes: ["Personal library", "Added search to library."],
-    date: "Apr 26, 2024",
-    latest: false,
   },
 ]
 
@@ -337,36 +292,191 @@ onMounted(() => {
 </script>
 
 <style scoped>
-.main-hero-img {
-  background: url("https://revaise.s3.us-east-2.amazonaws.com/website/hero-main.webp");
-  background-size: cover;
+.pricing-title {
+  font-size: clamp(44px, 5.2vw, 75px);
+  line-height: 0.96;
+  letter-spacing: -0.01em;
 }
-.img-wrapper.one {
-  background: url("https://revaise.s3.us-east-2.amazonaws.com/website/browser-first.webp")
-    no-repeat;
-  background-size: contain;
-  background-position: center;
-  width: 120%;
+.plan-name,
+.label-text,
+.price,
+.price span,
+.trusted-title {
+  font-family: var(--heading-font);
 }
-.img-wrapper.two {
-  background: url("https://revaise.s3.us-east-2.amazonaws.com/website/team-workflow.webp")
-    no-repeat;
-  background-size: contain;
-  background-position: center;
-  width: 120%;
+
+/* The glow is drawn at the design's 1440px width (1800px with its blurred
+   margins) and widens with the page. The fill below it carries on the white
+   with the same dark edges, then fades to dark at the very bottom. */
+.glow,
+.glow-fill {
+  width: max(125vw, 1800px);
 }
-.img-wrapper.three {
-  background: url("https://revaise.s3.us-east-2.amazonaws.com/website/offline-ready.webp")
-    no-repeat;
-  background-size: contain;
-  background-position: center;
-  width: 110%;
+.glow {
+  height: 801px;
 }
-.img-wrapper.four {
-  background: url("https://revaise.s3.us-east-2.amazonaws.com/website/actions.webp")
-    no-repeat;
-  background-size: contain;
-  background-position: center;
-  width: 120%;
+.glow-fill {
+  background:
+    linear-gradient(to bottom, rgba(16, 16, 16, 0) calc(100% - 170px), #101010),
+    linear-gradient(to right, #101010 0%, #101010 1%, #fff 11%, #fff 89%, #101010 99%, #101010 100%);
+}
+
+.plans {
+  width: calc(100% - 24px);
+  max-width: 1381px;
+}
+@media (min-width: 768px) {
+  .plans {
+    width: calc(100% - 60px);
+  }
+}
+
+/* ---- The comparison ---- */
+/* Narrow screens: each group's name across the top, the two plans beside each
+   other under it. Wider: the names get a column of their own on the left. */
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(26, 31, 46, 0.1);
+}
+.row.head {
+  border-top: 0;
+}
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cell.label {
+  grid-column: 1 / -1;
+  padding: 18px 16px 0;
+}
+@media (min-width: 768px) {
+  .cell.label {
+    grid-column: auto;
+    padding: 28px 24px 28px 56px;
+  }
+}
+.label-text {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #1a1f2e;
+}
+@media (min-width: 768px) {
+  .label-text {
+    font-size: 24px;
+  }
+}
+
+/* The Teams column is lavender all the way down. */
+.teams {
+  background: #f8edff;
+}
+/* Every other group is tinted, outside the Teams column. */
+.row.tinted {
+  background: #fdfaff;
+}
+.row.tinted .cell.teams {
+  background: #f8edff;
+}
+/* The group name sits on the white (or tint), not on the lavender. */
+.row .cell.label {
+  background: transparent;
+}
+
+.plan-cell {
+  align-items: center;
+  text-align: center;
+  padding: 24px 12px 28px;
+}
+@media (min-width: 768px) {
+  .plan-cell {
+    padding: 24px 24px 24px;
+  }
+  .head .plan-cell {
+    justify-content: flex-end;
+    padding-top: 24px;
+    padding-bottom: 30px;
+  }
+}
+.plan-name {
+  font-size: 24px;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .plan-name {
+    font-size: 28px;
+  }
+}
+
+.price-box {
+  display: grid;
+  place-items: center;
+  height: 64px;
+}
+@media (min-width: 768px) {
+  .price-box {
+    height: 80px;
+  }
+}
+.price {
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .price {
+    font-size: 64px;
+  }
+}
+.price-cents {
+  font-size: 0.45em;
+  vertical-align: 0.95em;
+  margin-left: 0.04em;
+}
+.plan-btn {
+  height: 40px;
+  font-size: 14px;
+}
+
+.features {
+  padding: 16px 12px 24px;
+  font-size: 14px;
+  line-height: 1.25;
+  color: #1a1f2e;
+}
+@media (min-width: 768px) {
+  .features {
+    padding: 28px 32px 30px;
+    font-size: 16px;
+  }
+}
+
+.trusted-title {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* The price blurs out and back in when the billing period changes. */
+.price-enter-active,
+.price-leave-active {
+  transition:
+    opacity 0.2s ease,
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+.price-enter-from,
+.price-leave-to {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(6px);
 }
 </style>

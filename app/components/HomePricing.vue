@@ -139,9 +139,8 @@
 
 <script setup>
 // "You can start for free": the Teams price on a ticket, with two cards that
-// slide out from behind it as you scroll. Prices come from the billing API
-// (the same plans as /pricing), shown in naira in Nigeria, pounds in the UK
-// and dollars elsewhere; until they load, the design's $10 stands in.
+// slide out from behind it as you scroll. Prices come from useTeamsPrice, the
+// same as /pricing.
 
 const HEART =
   "M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"
@@ -178,88 +177,14 @@ const sayFreeIsFree = () => {
 
 // ---- Prices ----
 
-const { plans } = usePricingPlans()
-const currency = ref("USD")
-const cycle = ref(0) // 0 monthly, 1 annual
+const { cycle, cycles, price: teamsPrice, bothPrices, planUrl } =
+  useTeamsPrice("home_pricing")
 
-const SYMBOLS = { USD: "$", NGN: "₦", GBP: "£" }
-const amountOf = (plan) => (plan.amountKobo ?? plan.amountCents ?? 0) / 100
-const isYearly = (plan) => /annual|yearly/i.test(plan.alias || "")
-const planFor = (yearly) =>
-  plans.value?.find(
-    (p) => p.currency === currency.value && isYearly(p) === yearly
-  ) || null
-
-const discount = computed(() => {
-  const monthly = planFor(false)
-  const yearly = planFor(true)
-  if (!monthly || !yearly) return "10% off"
-  const off = Math.round(
-    ((amountOf(monthly) * 12 - amountOf(yearly)) / (amountOf(monthly) * 12)) *
-      100
-  )
-  return off > 0 ? `${off}% off` : null
-})
-
-const cycles = computed(() => [
-  { key: "monthly", label: "Monthly" },
-  { key: "annual", label: "Annual", badge: discount.value },
-])
-
-const symbol = () => SYMBOLS[currency.value] || ""
-
-// "4999.99" becomes "₦4,999" with "99" set small beside it, as on /pricing.
-const split = (amount) => {
-  const cents = Math.round(amount * 100)
-  const whole = Math.floor(cents / 100)
-  const rest = cents % 100
-  return {
-    whole: `${symbol()}${whole.toLocaleString("en-US")}`,
-    cents: rest ? String(rest).padStart(2, "0") : "",
-  }
-}
-const money = (amount) => {
-  const { whole, cents } = split(amount)
-  return cents ? `${whole}.${cents}` : whole
-}
-
-// Annual shows what it comes to per month, with the yearly total underneath.
-const priceFor = (yearly) => {
-  const plan = planFor(yearly)
-  let parts
-  let billed
-  if (!plan) {
-    parts = { whole: yearly ? "$9" : "$10", cents: "" }
-    billed = yearly ? "Billed annually at $108" : "Billed monthly"
-  } else if (yearly) {
-    parts = split(amountOf(plan) / 12)
-    billed = `Billed annually at ${money(amountOf(plan))}`
-  } else {
-    parts = split(amountOf(plan))
-    billed = "Billed monthly"
-  }
-  // Longer amounts (naira) step down so they fit the ticket.
-  const length = parts.whole.length
+// Longer amounts (naira) step down so they fit the ticket.
+const price = computed(() => {
+  const length = teamsPrice.value.whole.length
   const size = length <= 4 ? "160px" : length <= 6 ? "128px" : "104px"
-  return { ...parts, billed, size }
-}
-const price = computed(() => priceFor(cycle.value === 1))
-
-// Only one billing period is on the ticket at a time, so both are spelled out
-// for screen readers and crawlers, who never press the toggle.
-const bothPrices = computed(() => {
-  const amount = (p) => (p.cents ? `${p.whole}.${p.cents}` : p.whole)
-  const monthly = priceFor(false)
-  const yearly = priceFor(true)
-  return `Teams plan: ${amount(monthly)} a month, billed monthly, or ${amount(yearly)} a month, ${yearly.billed.toLowerCase()}.`
-})
-
-const planUrl = computed(() => {
-  const plan = planFor(cycle.value === 1)
-  const query = plan ? `plan_id=${plan.alias}&` : ""
-  return mergeUtmsIntoUrl(
-    `https://app.cloudofworship.com/signup?${query}utm_source=marketing_website&utm_medium=home_pricing`
-  )
+  return { ...teamsPrice.value, size }
 })
 
 // ---- Scroll ----
@@ -389,21 +314,6 @@ let resizeObserver = null
 
 onMounted(() => {
   reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
-  watch(
-    plans,
-    (list) => {
-      if (!list?.length) return
-      const has = (c) => list.some((p) => p.currency === c)
-      currency.value =
-        zone === "Africa/Lagos" && has("NGN")
-          ? "NGN"
-          : zone === "Europe/London" && has("GBP")
-            ? "GBP"
-            : "USD"
-    },
-    { immediate: true }
-  )
   sectionHeight.value = section.value.offsetHeight
   onResize()
   measureTarget()

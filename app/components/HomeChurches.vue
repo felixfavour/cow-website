@@ -1,5 +1,9 @@
 <template>
-  <section ref="section" class="home-churches relative z-[2] bg-[#0C0F19] pb-20 pt-6 lg:pb-[114px] lg:pt-[58px]">
+  <section
+    ref="section"
+    class="home-churches relative z-[2]"
+    :class="light ? 'is-light' : 'bg-[#0C0F19] pb-20 pt-6 lg:pb-[114px] lg:pt-[58px]'"
+  >
     <div
       v-for="(row, r) in rows"
       :key="r"
@@ -51,6 +55,9 @@
 // left as you scroll down, the bottom row right). Hovering a church shows a
 // pastel card about it, tilted; moving to another church glides that card
 // across, changing colour and angle on the way.
+//
+// `light` sets the rows on a white page (/pricing): pale cards, dark logos.
+defineProps({ light: { type: Boolean, default: false } })
 const HEART =
   "M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"
 
@@ -306,6 +313,41 @@ onBeforeUnmount(() => {
 .church.on-light:hover .logo,
 .church.on-light:focus-visible .logo {
   mix-blend-mode: multiply;
+}
+
+/* ---- On a white page ---- */
+/* Pale cards with the logos in grey ink at rest. Multiplying drops each
+   logo's white background into the card; the few drawn white-on-black are
+   inverted first so they read as dark ink too. */
+.is-light .church {
+  background: #f8f8f8;
+}
+.is-light .church:hover,
+.is-light .church:focus-visible {
+  background: #fff;
+}
+.is-light .logo {
+  mix-blend-mode: multiply;
+}
+.is-light .on-light .logo {
+  filter: grayscale(1);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+.is-light .church:not(.on-light) .logo {
+  filter: grayscale(1) invert(1);
+}
+/* Those white-on-black logos show as drawn on a dark card under the pointer. */
+.is-light .church:not(.on-light):hover,
+.is-light .church:not(.on-light):focus-visible {
+  background: #1a1f2e;
+}
+.is-light .church:not(.on-light):hover .logo,
+.is-light .church:not(.on-light):focus-visible .logo {
+  filter: none;
+  mix-blend-mode: screen;
+}
+.is-light .hover-card {
+  box-shadow: 0 24px 50px -20px rgba(26, 31, 46, 0.35);
 }
 
 .hover-card {

@@ -146,6 +146,7 @@
 
     <!-- THE ENDS OF THE EARTH INITIATIVE: the artwork, as a section -->
     <section
+      id="initiative"
       ref="initiative"
       class="os-poster os-initiative relative overflow-hidden"
       :class="{ armed, shown }"

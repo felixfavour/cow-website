@@ -158,7 +158,13 @@ const rowCount = rowIndex + 1
 // The home page sets this to "light" once its hero has scrolled under the
 // light features section.
 const navTheme = useState("navTheme", () => "dark")
-const isDark = computed(() => route.path === "/" && navTheme.value !== "light")
+// Pages that stay dark under the bar all the way down.
+const DARK_ROUTES = ["/pricing"]
+const isDark = computed(
+  () =>
+    DARK_ROUTES.includes(route.path.replace(/(.)\/+$/, "$1")) ||
+    (route.path === "/" && navTheme.value !== "light")
+)
 
 // Pages that open on a brand-purple poster (the open source page). The bar
 // starts see-through there, with ink links and the black logo. The route sets
