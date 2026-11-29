@@ -1,5 +1,40 @@
 [
   {
+    "version": "v1.5.3",
+    "title": "Version Perseverance",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Nov 29, 2026",
+    "description": "Keep offscreen NDI outputs independent when they restart",
+    "changes": [
+      "Keep offscreen NDI outputs independent when they restart",
+      "Add offscreen NDI outputs for live, stage and slides behind a flag",
+      "Rename slides from their card in the schedule grid",
+      "Clear previous template motion when applying a new look",
+      "Improve error tracking and download recovery"
+    ]
+  },
+  {
+    "version": "v1.5.2",
+    "title": "Version Prudence",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Nov 25, 2026",
+    "description": "Update the song-use email roadmap",
+    "changes": [
+      "Update the song-use email roadmap",
+      "Update coverage for live output and streaming",
+      "Correct local video status and missing imports",
+      "Add slide templates and improve the slide editor",
+      "Make streaming and slide syncing more reliable",
+      "Track signup conversions for Google Ads switcher campaign",
+      "Add an audio mixer, local recording and record-only mode to desktop streaming",
+      "Stop the verse snapping back while you click through a song or Bible slide",
+      "Catch slide edits that collide after working offline",
+      "Move streaming into its own settings tab and drop YouTube from the names",
+      "Open the live, stage and slides windows on the screen you picked",
+      "Send audio with the stream and log what FFmpeg says"
+    ]
+  },
+  {
     "version": "v1.5.1",
     "title": "Version Hope",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
