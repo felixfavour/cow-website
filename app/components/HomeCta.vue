@@ -47,9 +47,12 @@
 // which inverts the giant headline where it passes over the letters; when the
 // pointer leaves, the disc drifts back to its place in the design.
 
+// `medium` is the utm_medium on the sign-up link, so each page keeps its own.
+const props = defineProps({ medium: { type: String, default: "home_cta" } })
+
 const { mergeUtmsIntoUrl } = useUtm()
 const signupUrl = mergeUtmsIntoUrl(
-  "https://app.cloudofworship.com/signup?utm_source=marketing_website&utm_medium=home_cta"
+  `https://app.cloudofworship.com/signup?utm_source=marketing_website&utm_medium=${props.medium}`
 )
 
 // Where the disc rests, as a share of the section (from the design).

@@ -1,9 +1,12 @@
 <template>
   <!--
     Where Teams money goes: a statement that writes itself in as you scroll.
-    No background of its own, so it sits on whatever the page puts behind it.
+    Plain white, edge to edge.
+    On desktop it is a full screen tall, with the statement in the middle.
   -->
-  <section class="home-mission relative pb-24 pt-28 xl:pb-[160px] xl:pt-[170px]">
+  <section
+    class="home-mission relative flex flex-col justify-center bg-white pb-24 pt-28 lg:min-h-[100svh] lg:py-[120px]"
+  >
     <div class="mx-auto flex max-w-[880px] flex-col items-center px-5">
       <RevealText
         as="h2"

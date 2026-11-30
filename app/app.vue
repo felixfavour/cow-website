@@ -3,7 +3,7 @@
     <!-- Horizon announcement paused for now; re-add <AnnouncementBanner /> to bring it back. -->
     <Navbar />
     <NuxtPage />
-    <Footer :class="{ 'footer-over': route.path === '/' }" />
+    <Footer :class="{ 'footer-over': footerOver }" />
     <CookieConsent />
   </div>
 </template>
@@ -19,6 +19,13 @@
 const SITE_URL = "https://cloudofworship.com"
 const route = useRoute()
 
+// Pages that end on the pinned "Sunday’s coming" section, which the footer
+// slides up over.
+const FOOTER_OVER_ROUTES = ["/", "/pricing"]
+const footerOver = computed(() =>
+  FOOTER_OVER_ROUTES.includes(route.path.replace(/(.)\/+$/, "$1"))
+)
+
 const canonical = computed(() => `${SITE_URL}${route.path.replace(/(.)\/+$/, "$1")}`)
 
 useHead({
@@ -31,7 +38,7 @@ useSeoMeta({ ogUrl: canonical })
 </script>
 
 <style>
-/* On the home page the footer slides up over the pinned last section: it is
+/* On the home and pricing pages the footer slides up over the pinned last section: it is
    pulled up a screen into the space the page leaves for it, and is at least a
    screen tall so it covers that section completely. */
 footer.footer-over {

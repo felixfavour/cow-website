@@ -1,148 +1,161 @@
 <template>
-  <div class="page pricing-page relative -mt-[60px] overflow-hidden bg-[#101010] md:-mt-[76px]">
-    <!-- HERO -->
-    <section class="relative px-5 pb-16 pt-[140px] text-center md:pb-[70px] md:pt-[236px]">
-      <RevealText
-        as="h1"
-        :lines="['Cloud of Worship is free', 'Yes, without watermarks!']"
-        by="words"
-        effect="focus"
-        immediate
-        :stagger="0.08"
-        class="pricing-title mx-auto font-bold text-white"
-      />
-      <p class="mx-auto mt-4 max-w-[440px] text-[16px] leading-[1.2] text-[#B7B7B7]">
-        We believe every congregation deserves access to quality and affordable
-        tools to enhance their worship experience.
-      </p>
-    </section>
-
-    <!-- PLANS -->
-    <section class="plans relative z-[1] mx-auto rounded-[28px] bg-[#F8F9FB] px-3 pb-10 pt-[35px] md:rounded-[48px] md:px-8 md:pb-[53px] lg:px-[66px]">
-      <div class="flex justify-center">
-        <PillTabs
-          v-model="cycle"
-          :tabs="cycles"
-          label="Billing period"
-          id-prefix="pricing-billing"
-          class="border border-[#9BA3B2] !bg-[#F8F9FB]"
-        />
-      </div>
-      <p class="sr-only">{{ bothPrices }}</p>
-
-      <div class="compare mt-[3px] overflow-hidden rounded-[24px] bg-white md:rounded-[36px]" role="table" aria-label="Compare plans">
-        <!-- Plan names -->
-        <div class="row head" role="row">
-          <div class="cell label hidden md:flex" role="columnheader">
-            <span class="label-text mt-auto">What’s included</span>
-          </div>
-          <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="columnheader">
-            <span
-              v-if="plan.teams"
-              class="badge mb-[6px] rounded-full bg-[#E5CBFF] px-[7px] py-[3px] text-[11px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#8A41C9]"
-            >
-              Recommended
-            </span>
-            <span class="plan-name font-bold text-[#1A1F2E]">{{ plan.name }}</span>
-            <span class="mt-1 max-w-[280px] text-[14px] leading-[1.25] text-[#1A1F2E] md:text-[16px]">
-              {{ plan.description }}
-            </span>
-          </div>
-        </div>
-
-        <!-- Prices -->
-        <div class="row" role="row">
-          <div class="cell label hidden md:flex" role="rowheader">
-            <span class="label-text my-auto">Plan</span>
-          </div>
-          <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="cell">
-            <div class="price-box">
-              <Transition name="price" mode="out-in">
-                <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]">
-                  <span class="sr-only">{{ plan.price.whole }}{{ plan.price.cents ? "." + plan.price.cents : "" }}</span>
-                  <span aria-hidden="true">{{ plan.price.whole }}</span
-                  ><span v-if="plan.price.cents" class="price-cents" aria-hidden="true">.{{ plan.price.cents }}</span>
-                </p>
-              </Transition>
-            </div>
-            <p class="mt-1 text-[12px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#6E7787]">
-              {{ plan.price.billed }}
-            </p>
-            <a :href="plan.url" class="pill-btn plan-btn mt-4 w-full max-w-[287px]">Get started</a>
-          </div>
-        </div>
-
-        <!-- Features, one row per group -->
-        <div
-          v-for="(group, i) in groups"
-          :key="group.label"
-          class="row"
-          :class="{ tinted: i % 2 === 0 }"
-          role="row"
-        >
-          <div class="cell label" role="rowheader">
-            <span class="label-text">{{ group.label }}</span>
-          </div>
-          <div
-            v-for="(items, p) in group.plans"
-            :key="p"
-            class="cell features"
-            :class="{ teams: p === 1 }"
-            role="cell"
-          >
-            <span class="sr-only">{{ plans[p].name }}:</span>
-            <ul class="flex flex-col gap-[18px] md:gap-5">
-              <li v-for="item in items" :key="item" class="flex items-start gap-[10px] md:gap-4">
-                <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
-                <span>{{ item }}</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
+  <div class="page pricing-page relative -mt-[60px] overflow-x-clip bg-[#101010] md:-mt-[76px]">
     <!--
-      Under the plans: a bowl of brand purple fading to white, rising from
-      behind the card. Its edges are blurred so they melt into the dark page at
-      the sides; the white carries on below it for as long as the page does,
-      then fades back to dark into the footer.
+      Everything above the last section in one opaque layer. That section is
+      pinned to the bottom of the screen from the start, so without this it
+      would show through and paint over the top of the page.
     -->
-    <div class="relative">
-      <svg
-        class="glow pointer-events-none absolute left-1/2 top-[-387px] -translate-x-1/2"
-        viewBox="-180 1799 1800 801"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="pricing-glow" x1="720" y1="1899" x2="720" y2="2646.59" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#8A41C9" />
-            <stop offset="0.444625" stop-color="#F6E8FF" />
-            <stop offset="0.513141" stop-color="#F8EDFF" />
-            <stop offset="0.549202" stop-color="#fff" />
-          </linearGradient>
-          <filter id="pricing-glow-blur" x="-180" y="1799" width="1800" height="1121" filterUnits="userSpaceOnUse">
-            <feGaussianBlur stdDeviation="50" />
-          </filter>
-        </defs>
-        <path
-          filter="url(#pricing-glow-blur)"
-          fill="url(#pricing-glow)"
-          d="M-80 1899L-30.7225 1923.76C459.062 2169.91 1038.33 2160.65 1520 1899V2820H-80V1899Z"
+    <div class="relative z-[1] bg-[#101010]">
+      <!-- HERO -->
+      <section class="relative px-5 pb-16 pt-[140px] text-center md:pb-[70px] md:pt-[236px]">
+        <RevealText
+          as="h1"
+          :lines="['Cloud of Worship is free', 'Yes, without watermarks!']"
+          by="words"
+          effect="focus"
+          immediate
+          :stagger="0.08"
+          class="pricing-title mx-auto font-bold text-white"
         />
-      </svg>
-      <div class="glow-fill pointer-events-none absolute bottom-0 left-1/2 top-[414px] -translate-x-1/2" aria-hidden="true"></div>
-
-      <!-- TRUSTED BY -->
-      <section class="relative pt-[120px] md:pt-[220px]">
-        <h2 class="trusted-title mb-8 text-center font-bold text-[#1A1F2E] md:mb-[34px]">Trusted By</h2>
-        <HomeChurches light />
+        <p class="mx-auto mt-4 max-w-[440px] text-[16px] leading-[1.2] text-[#B7B7B7]">
+          We believe every congregation deserves access to quality and affordable
+          tools to enhance their worship experience.
+        </p>
       </section>
 
-      <!-- Where Teams money goes -->
-      <HomeMission class="relative" />
+      <!-- PLANS -->
+      <section class="plans relative z-[1] mx-auto rounded-[28px] bg-[#F8F9FB] px-3 pb-10 pt-[35px] md:rounded-[48px] md:px-8 md:pb-[53px] lg:px-[66px]">
+        <div class="flex justify-center">
+          <PillTabs
+            v-model="cycle"
+            :tabs="cycles"
+            label="Billing period"
+            id-prefix="pricing-billing"
+            class="border border-[#9BA3B2] !bg-[#F8F9FB]"
+          />
+        </div>
+        <p class="sr-only">{{ bothPrices }}</p>
+
+        <div class="compare mt-[3px] overflow-hidden rounded-[24px] bg-white md:rounded-[36px]" role="table" aria-label="Compare plans">
+          <!-- Plan names -->
+          <div class="row head" role="row">
+            <div class="cell label hidden md:flex" role="columnheader">
+              <span class="label-text mt-auto">What’s included</span>
+            </div>
+            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="columnheader">
+              <span
+                v-if="plan.teams"
+                class="badge mb-[6px] rounded-full bg-[#E5CBFF] px-[7px] py-[3px] text-[11px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#8A41C9]"
+              >
+                Recommended
+              </span>
+              <span class="plan-name font-bold text-[#1A1F2E]">{{ plan.name }}</span>
+              <span class="mt-1 max-w-[280px] text-[14px] leading-[1.25] text-[#1A1F2E] md:text-[16px]">
+                {{ plan.description }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Prices -->
+          <div class="row" role="row">
+            <div class="cell label hidden md:flex" role="rowheader">
+              <span class="label-text my-auto">Plan</span>
+            </div>
+            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="cell">
+              <div class="price-box">
+                <Transition name="price" mode="out-in">
+                  <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]">
+                    <span class="sr-only">{{ plan.price.whole }}{{ plan.price.cents ? "." + plan.price.cents : "" }}</span>
+                    <span aria-hidden="true">{{ plan.price.whole }}</span
+                    ><span v-if="plan.price.cents" class="price-cents" aria-hidden="true">.{{ plan.price.cents }}</span>
+                  </p>
+                </Transition>
+              </div>
+              <p class="mt-1 text-[12px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#6E7787]">
+                {{ plan.price.billed }}
+              </p>
+              <a :href="plan.url" class="pill-btn plan-btn mt-4 w-full max-w-[287px]">Get started</a>
+            </div>
+          </div>
+
+          <!-- Features, one row per group -->
+          <div
+            v-for="(group, i) in groups"
+            :key="group.label"
+            class="row"
+            :class="{ tinted: i % 2 === 0 }"
+            role="row"
+          >
+            <div class="cell label" role="rowheader">
+              <span class="label-text">{{ group.label }}</span>
+            </div>
+            <div
+              v-for="(items, p) in group.plans"
+              :key="p"
+              class="cell features"
+              :class="{ teams: p === 1 }"
+              role="cell"
+            >
+              <span class="sr-only">{{ plans[p].name }}:</span>
+              <ul class="flex flex-col gap-[18px] md:gap-5">
+                <li v-for="item in items" :key="item" class="flex items-start gap-[10px] md:gap-4">
+                  <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
+                  <span>{{ item }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--
+        Under the plans: a bowl of brand purple fading to white, rising from
+        behind the card. Its edges are blurred so they melt into the dark page at
+        the sides; the white carries on below it for as long as the page does,
+        then fades back to dark into the footer.
+      -->
+      <div class="relative">
+        <svg
+          class="glow pointer-events-none absolute left-1/2 top-[-387px] -translate-x-1/2"
+          viewBox="-180 1799 1800 801"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="pricing-glow" x1="720" y1="1899" x2="720" y2="2646.59" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8A41C9" />
+              <stop offset="0.444625" stop-color="#F6E8FF" />
+              <stop offset="0.513141" stop-color="#F8EDFF" />
+              <stop offset="0.549202" stop-color="#fff" />
+            </linearGradient>
+            <filter id="pricing-glow-blur" x="-180" y="1799" width="1800" height="1121" filterUnits="userSpaceOnUse">
+              <feGaussianBlur stdDeviation="50" />
+            </filter>
+          </defs>
+          <path
+            filter="url(#pricing-glow-blur)"
+            fill="url(#pricing-glow)"
+            d="M-80 1899L-30.7225 1923.76C459.062 2169.91 1038.33 2160.65 1520 1899V2820H-80V1899Z"
+          />
+        </svg>
+        <div class="glow-fill pointer-events-none absolute bottom-0 left-1/2 top-[414px] -translate-x-1/2" aria-hidden="true"></div>
+
+        <!-- TRUSTED BY -->
+        <section class="relative pt-[120px] md:pt-[220px]">
+          <h2 class="trusted-title mb-8 text-center font-bold text-[#1A1F2E] md:mb-[34px]">Trusted By</h2>
+          <HomeChurches light />
+        </section>
+
+        <!-- Where Teams money goes -->
+        <HomeMission class="relative" />
+      </div>
     </div>
+
+    <!--
+      The home page's last section, pinned under the glow until it slides off,
+      then covered by the footer (see .footer-over in app.vue).
+    -->
+    <HomeCta medium="pricing_cta" />
   </div>
 </template>
 
@@ -307,7 +320,7 @@ onMounted(() => {
 
 /* The glow is drawn at the design's 1440px width (1800px with its blurred
    margins) and widens with the page. The fill below it carries on the white
-   with the same dark edges, then fades to dark at the very bottom. */
+   down to the end of the page; its sides sit outside the screen. */
 .glow,
 .glow-fill {
   width: max(125vw, 1800px);
@@ -316,19 +329,7 @@ onMounted(() => {
   height: 801px;
 }
 .glow-fill {
-  background:
-    linear-gradient(to bottom, rgba(16, 16, 16, 0) calc(100% - 170px), #101010),
-    linear-gradient(to right, #101010 0%, #101010 1%, #fff 11%, #fff 89%, #101010 99%, #101010 100%);
-}
-
-.plans {
-  width: calc(100% - 24px);
-  max-width: 1381px;
-}
-@media (min-width: 768px) {
-  .plans {
-    width: calc(100% - 60px);
-  }
+  background: #fff;
 }
 
 /* ---- The comparison ---- */
