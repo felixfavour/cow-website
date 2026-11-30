@@ -332,6 +332,16 @@ onMounted(() => {
   background: #fff;
 }
 
+.plans {
+  width: calc(100% - 24px);
+  max-width: 1381px;
+}
+@media (min-width: 768px) {
+  .plans {
+    width: calc(100% - 60px);
+  }
+}
+
 /* ---- The comparison ---- */
 /* Narrow screens: each group's name across the top, the two plans beside each
    other under it. Wider: the names get a column of their own on the left. */
