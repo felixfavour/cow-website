@@ -1,5 +1,35 @@
 [
   {
+    "version": "v1.5.5",
+    "title": "Version Honesty",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 1, 2026",
+    "description": "Launch the NDI renderer from installed Windows builds",
+    "changes": [
+      "Launch the NDI renderer from installed Windows builds"
+    ]
+  },
+  {
+    "version": "v1.5.4",
+    "title": "Version Honesty",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Nov 30, 2026",
+    "description": "Stop tracking docs/ROADMAP.md",
+    "changes": [
+      "Stop tracking docs/ROADMAP.md",
+      "Stop showing a failed-save toast when a runtime slide save hits a 409 conflict",
+      "Send the NDI renderer exit code and last output with NDI_START_FAILED",
+      "Keep reset and sign-in tokens out of PostHog page URLs",
+      "Point Google Ads tracking at the right account and track purchase conversions",
+      "Rename the Live Stream Settings tab to NDI / Live Stream Settings",
+      "Start offscreen NDI on Windows and send frames without alpha",
+      "Send the capture error text with NDI_START_FAILED",
+      "Redesign the payment success modal as Team Activated with light and dark looks",
+      "Save verse and song navigation as live position, not a slide revision",
+      "Refetch a failed chunk before reloading so a cached 404 cannot white-screen the app"
+    ]
+  },
+  {
     "version": "v1.5.3",
     "title": "Version Perseverance",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
