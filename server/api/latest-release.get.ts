@@ -1,5 +1,10 @@
 /**
- * The current desktop release, read from GitHub and cached.
+ * The current desktop release, read from our R2 mirror (GitHub as the
+ * fallback) and cached.
+ *
+ * The release pipeline publishes desktop-release.json to R2 after the
+ * installer is uploaded and checked, so the link it carries points at a file
+ * that exists. GitHub is only asked when R2 cannot be read.
  *
  * The /download page needs the exact installer URL, and that URL carries the
  * version in its filename (Cloud.of.Worship_1.1.1_x64-setup.exe), so there is
@@ -10,6 +15,11 @@
  * GitHub's unauthenticated rate limit (60/hour per IP) and out of any CORS
  * trouble. The cache means one upstream call per 30 minutes for the whole site.
  */
+
+/** Public base of the R2 mirror. Override with DOWNLOADS_BASE_URL. */
+const MIRROR_BASE = (
+  process.env.DOWNLOADS_BASE_URL || 'https://media.cloudofworship.com/desktop'
+).replace(/\/$/, '')
 
 const RELEASES_API =
   'https://api.github.com/repos/CoW-Labs/cloudofworship/releases/latest'
@@ -48,8 +58,35 @@ type GithubAsset = {
 const isWindowsInstaller = (asset: GithubAsset) =>
   asset.name.toLowerCase().endsWith('.exe')
 
+/** The mirror's own summary of the current release, or null if unreadable. */
+const readMirror = async (): Promise<DesktopRelease | null> => {
+  try {
+    const m = await $fetch<{
+      version?: string
+      publishedAt?: string
+      windows?: { url?: string; filename?: string; size?: number }
+    }>(`${MIRROR_BASE}/desktop-release.json`, { timeout: 5000 })
+
+    const w = m.windows
+    if (!m.version || !w?.url || !w.filename || !w.size) return null
+
+    return {
+      version: m.version,
+      publishedAt: m.publishedAt || null,
+      windows: { url: w.url, filename: w.filename, size: w.size },
+      fallbackUrl: RELEASES_PAGE,
+    }
+  } catch (error) {
+    console.error('Could not read the R2 release mirror:', error)
+    return null
+  }
+}
+
 export default defineCachedEventHandler(
   async (): Promise<DesktopRelease> => {
+    const mirrored = await readMirror()
+    if (mirrored) return mirrored
+
     try {
       const release = await $fetch<{
         tag_name?: string
