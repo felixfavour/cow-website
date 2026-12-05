@@ -73,7 +73,7 @@
   <url>
     <loc>https://cloudofworship.com/blog</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/4-simple-ways-churches-can-engage-young-people-through-media</loc>
@@ -573,7 +573,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/why-churches-are-moving-beyond-powerpoint-to-dedicated-presentation-software</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/why-daniel-chooses-cloud-of-worship-over-paid-church-presentation-software</loc>
@@ -613,7 +613,7 @@
   <url>
     <loc>https://cloudofworship.com/docs</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/adding-media</loc>
@@ -643,7 +643,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/editing-a-slide</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/importing-slides-from-pdf</loc>
@@ -653,7 +653,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/interlude-slides</loc>
@@ -673,7 +673,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/slide-backgrounds</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/slide-pairs</loc>
@@ -681,9 +681,14 @@
     <lastmod>2026-11-11</lastmod>
   </url>
   <url>
+    <loc>https://cloudofworship.com/docs/building-your-service/slide-templates</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
     <loc>https://cloudofworship.com/docs/building-your-service/slide-types</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/song-setlists</loc>
@@ -698,7 +703,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/control-center</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/layout-overview</loc>
@@ -718,17 +723,17 @@
   <url>
     <loc>https://cloudofworship.com/docs/control-center/quick-actions-reference</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/slide-schedule-pane</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/top-bar-and-live-preview</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/getting-started/creating-your-account</loc>
@@ -778,7 +783,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/going-live</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/going-live/livestream-output-obs-vmix</loc>
@@ -788,7 +793,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/going-live/multi-screen-setup</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/going-live/ndi-output</loc>
@@ -813,7 +818,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/going-live/streaming-to-youtube</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/post-mortems</loc>
@@ -888,7 +893,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/troubleshooting</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/troubleshooting/limitations-and-known-behaviours</loc>
@@ -908,6 +913,6 @@
   <url>
     <loc>https://cloudofworship.com/docs/troubleshooting/sync-and-team-problems</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>
