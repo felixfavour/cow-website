@@ -1,5 +1,16 @@
 [
   {
+    "version": "v1.5.6",
+    "title": "Version Humility",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 3, 2026",
+    "description": "Advert modal update",
+    "changes": [
+      "Advert modal update",
+      "Template canvas, hold-to-repeat font size, camera diagnostics, R2 updater mirror"
+    ]
+  },
+  {
     "version": "v1.5.5",
     "title": "Version Honesty",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
