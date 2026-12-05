@@ -22,6 +22,7 @@ lastUpdated: "2026-11-18"
 | **Countdown timers** | — | ✅ |
 | **Time slides** | — | ✅ |
 | **Interlude slides** | — | ✅ |
+| **Slide templates** | — | ✅ |
 | **Slide pairs** | — | ✅ |
 | **Using a teammate's camera** | — | ✅ |
 | **YouTube / Vimeo embeds** | — | ✅ |

@@ -12,7 +12,7 @@ lastUpdated: "2026-11-18"
 NDI sends your live display over the local network as a video source. Any NDI receiver on the same network (OBS, vMix, TriCaster, an NDI-capable switcher or monitor) can pick it up and use it like a camera input, with no capture card and no cable between machines.
 
 ::callout{type="important" title="This is the desktop app only"}
-The NDI section appears in **Settings → Display Settings** only when you are running the installed [desktop app](/docs/settings-and-shortcuts/desktop-app). In the browser, use the [livestream URL](/docs/going-live/livestream-output-obs-vmix) as a browser source instead.
+The NDI section appears in **Settings → NDI / Live Stream Settings** only when you are running the installed [desktop app](/docs/settings-and-shortcuts/desktop-app). In the browser, use the [livestream URL](/docs/going-live/livestream-output-obs-vmix) as a browser source instead.
 
 The desktop app currently ships for **Windows** only, so NDI output is a Windows feature today. The macOS notes below apply to the macOS build once it is released.
 ::
@@ -25,7 +25,7 @@ The desktop app currently ships for **Windows** only, so NDI output is a Windows
 
 ## Turning it on
 
-1. Open **Settings → Display Settings → NDI Live Output**.
+1. Open **Settings → NDI / Live Stream Settings → NDI Live Output**.
 2. Switch on **Broadcast live output over NDI**.
 3. Open the live display. Broadcasting starts as soon as the live window opens, and stops when you close it.
 
@@ -39,7 +39,7 @@ In your receiver, look for a source named **CoW Live Output** on the sending com
 
 ## Choose the quality
 
-Under **NDI quality** in Display Settings, pick the size and frame rate sent to receivers: 1080p at 30 or 60, or 4K at 30 or 60. It is never larger than your live window, and CoW never upscales. 4K and 60 frames per second need a wired gigabit network and a receiver that can keep up. Changes apply the next time NDI starts.
+Under **NDI quality** in NDI / Live Stream Settings, pick the size and frame rate sent to receivers: 1080p at 30 or 60, or 4K at 30 or 60. It is never larger than your live window, and CoW never upscales. 4K and 60 frames per second need a wired gigabit network and a receiver that can keep up. Changes apply the next time NDI starts.
 
 ## What the output looks like
 

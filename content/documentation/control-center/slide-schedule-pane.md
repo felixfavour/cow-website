@@ -4,7 +4,7 @@ seoTitle: "The Slide Schedule Pane"
 description: "Your running order. Every slide that's ready to go live, and the Blank and Go Live controls."
 category: "The Control Center"
 order: 4
-lastUpdated: "2026-09-03"
+lastUpdated: "2026-12-05"
 ---
 
 *Bottom-right pane.*
@@ -14,6 +14,10 @@ The Slide Schedule Pane shows all the slides that are ready to be promoted to th
 - a **small preview** of the slide,
 - a **unique slide name**,
 - a **slide type** badge (Text, Media, Song, Hymn, Setlist, Bible…).
+
+## Renaming a slide
+
+Click a slide's name on its card to rename it. Press **Enter** (or click away) to save, or **Esc** to cancel. Double-clicking the card still opens the slide.
 
 ## Promoting a slide
 

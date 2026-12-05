@@ -4,7 +4,7 @@ seoTitle: "Edit Slide Fonts, Size & Layout"
 description: "Change the font, size, lines per slide and background of a single slide, even while it's live."
 category: "Building Your Service"
 order: 12
-lastUpdated: "2026-11-18"
+lastUpdated: "2026-12-05"
 ---
 
 Select a slide in the Preview and Edit Content Pane:
@@ -16,7 +16,7 @@ Select a slide in the Preview and Edit Content Pane:
 | **Slide title and type badge** | Confirms what you're editing (for example "Hymn 61 · Hymn") |
 | **◀ Verse ▶** | Step through verses or stanzas |
 | **Font dropdown** | Typeface for this slide |
-| **− 90 +** | Font size percentage |
+| **− 90 +** | Font size percentage. Press and hold **−** or **+** to keep stepping |
 | **Lines** | Lines of content per slide |
 | **Fit each line on one row** | Song, setlist and hymn slides only. Shrinks the words just enough that no line wraps, instead of shrinking the whole verse to fit |
 | **Seek** | Video, audio, YouTube and Vimeo slides. Opens a track to jump to any point. For YouTube and Vimeo it reads the video's length and position from the player |

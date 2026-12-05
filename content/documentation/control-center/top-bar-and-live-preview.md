@@ -4,7 +4,7 @@ seoTitle: "Top Bar and Live Output Preview"
 description: "Rename and switch schedules, invite teammates, toggle the theme, open your account menu, and watch a mirror of the live screen."
 category: "The Control Center"
 order: 5
-lastUpdated: "2026-10-31"
+lastUpdated: "2026-12-05"
 ---
 
 ## The top bar
@@ -25,6 +25,8 @@ lastUpdated: "2026-10-31"
 *Top-right pane.* A miniature mirror of exactly what your congregation sees right now, with the slide title and a **LIVE** badge. The badge stays grey and still until the output actually reaches a screen: a live window, the Stage Display or a livestream page is open. It turns red once something is on air. When nothing is live it shows the blank or idle screen.
 
 Use the expand icon in its bottom-right corner to enlarge it.
+
+When nothing is live, the preview says **Pick one from your schedule. It shows here.**, with a short hint on how to go live.
 
 ## Related guides
 

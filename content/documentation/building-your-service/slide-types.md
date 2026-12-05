@@ -4,7 +4,7 @@ seoTitle: "Slide Types for Church Services"
 description: "Bible, Song, Song Setlist, Hymn, Text, Media, Countdown, Interlude, Camera and Presentation slides, and which Quick Action creates each one."
 category: "Building Your Service"
 order: 2
-lastUpdated: "2026-11-11"
+lastUpdated: "2026-12-05"
 ---
 
 | Type | Badge | Created by |
@@ -36,4 +36,5 @@ Any slide can also be flagged as an **overlay** (via **⋮ → Duplicate as Over
 - [Interlude slides](/docs/building-your-service/interlude-slides)
 - [Camera slides](/docs/building-your-service/camera-slides)
 - [Slide pairs](/docs/building-your-service/slide-pairs)
+- [Slide templates](/docs/building-your-service/slide-templates)
 - [Importing slides from a PDF](/docs/building-your-service/importing-slides-from-pdf)

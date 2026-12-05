@@ -1,10 +1,10 @@
 ---
 title: "Sync & Team Problems"
 seoTitle: "Fix Sync and Team Editing Problems"
-description: "Fix the offline banner, teammates' changes not showing up, slides you can't edit, and slides that didn't upload after working offline."
+description: "Fix the offline banner, teammates' changes not showing up, slides you can't edit, and slides that didn't upload after working offline, and the "This slide has two versions" box."
 category: "Troubleshooting"
 order: 4
-lastUpdated: "2026-11-03"
+lastUpdated: "2026-12-05"
 ---
 
 Cloud of Worship (CoW) syncs every change to your church in real time. When something looks out of step between two computers, work through the matching section below.
@@ -20,6 +20,16 @@ If the banner keeps coming back, check the computer's Wi-Fi or network cable. Fo
 1. **Check for the offline banner** on both computers. Changes can't arrive until both are online.
 2. **Check you're on the same schedule.** Changes only appear in the schedule they were made in. The schedule name is in the [top bar](/docs/control-center/top-bar-and-live-preview).
 3. **Run Refresh Slides.** Search for it in the [Quick Actions Pane](/docs/control-center/quick-actions-pane) to re-fetch every slide from the server.
+
+## "This slide has two versions"
+
+This appears when you edit a slide offline, or at the same time as a teammate, and both changes reach the server. Your edit is safe on your computer. The box shows **Mine** and **Theirs** side by side.
+
+- **Keep mine** saves your version over the other one.
+- **Keep theirs** takes the teammate's version and drops yours.
+- **Resolve later** closes the box. A **Resolve slide conflicts** button stays at the bottom right until you choose.
+
+If both previews show the same text, the difference is in another setting, such as the font or background. Moving through verses or songs never causes this box.
 
 ## Slides I made offline aren't on other computers
 

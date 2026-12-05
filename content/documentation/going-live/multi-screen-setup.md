@@ -4,7 +4,7 @@ seoTitle: "Projector & Second Screen Setup"
 description: "Assign your projector as the Live display and a second monitor as the Stage display from Display Settings."
 category: "Going Live"
 order: 3
-lastUpdated: "2026-11-18"
+lastUpdated: "2026-12-05"
 featured: true
 ---
 
@@ -29,6 +29,8 @@ If the Control Center has ended up on the wrong monitor, click **Move to primary
 | **Let a team member's phone control this output** | On by default. Lets someone on a phone pick this device and take slides live on the screen it is driving, but only while the live window is open here. Stored on this computer only. See [using CoW on your phone](/docs/teams-and-collaboration/using-cloud-of-worship-on-your-phone) |
 
 ## Secondary Screens
+
+In the desktop app, a window set to open fullscreen opens full screen on the screen you assigned it, not on the screen the Control Center is on.
 
 CoW detects connected monitors and lists each with its label and resolution. Each screen can be assigned one of three roles:
 

@@ -7,7 +7,7 @@ order: 2
 lastUpdated: "2026-11-20"
 ---
 
-Open settings with **Cmd/Ctrl + ,**, the avatar menu, or the **Open App Settings** quick action. Eleven sections:
+Open settings with **Cmd/Ctrl + ,**, the avatar menu, or the **Open App Settings** quick action. Eleven sections, and a twelfth in the desktop app:
 
 ## Account/Profile Settings
 Your profile and, for admins, your church's details.
@@ -22,9 +22,12 @@ Your plan, subscription status, **Cancel Subscription** and **Billing History** 
 Your plan, billing and payment method. If a payment has failed, a banner offers **Retry payment** and **Update payment method**. See [Plans](/docs/teams-and-collaboration/plans-free-vs-teams#if-a-payment-fails). The default **Look and Feel** for new slides: **Default font**, **Default font size** (50–150%), **Default slide alignment (padding up to 200 on every side)**, **Uppercase text**, **Outlined text**, **Bold text**.
 
 ## Display Settings
-**Control Center** screen info · **Live Window Settings** (Open in fullscreen mode; Close live window when this tab or window is closed; **Let a team member's phone control this output**) · **Secondary Screens** (pick which monitor is the Live display; Refresh screens) · **NDI Live Output** (desktop app only, with an **NDI quality** choice, see [NDI output](/docs/going-live/ndi-output)) · **Stream to YouTube (beta)** (desktop app only, rolling out gradually, see [Streaming to YouTube](/docs/going-live/streaming-to-youtube)). See [Multi-screen setup](/docs/going-live/multi-screen-setup), [using CoW on your phone](/docs/teams-and-collaboration/using-cloud-of-worship-on-your-phone) and [NDI output](/docs/going-live/ndi-output).
+**Control Center** screen info · **Live Window Settings** (Open in fullscreen mode; Close live window when this tab or window is closed; **Let a team member's phone control this output**) · **Secondary Screens** (pick which monitor is the Live display; Refresh screens). See [Multi-screen setup](/docs/going-live/multi-screen-setup) and [using CoW on your phone](/docs/teams-and-collaboration/using-cloud-of-worship-on-your-phone).
 
 **Let a team member's phone control this output** is on by default and is stored on that computer only. It lets someone on a phone pick this device and take slides live on the screen it is driving, but only while the live window is open here, and you can see who is controlling it above the slide schedule.
+
+## NDI / Live Stream Settings
+*Desktop app only.* **NDI Live Output** with an **NDI quality** choice (see [NDI output](/docs/going-live/ndi-output)), and **Live stream (beta)** with **YouTube stream key**, **Stream when I go live**, **Audio source**, **Stream quality**, **Check before streaming** and **Send a test pattern instead** (rolling out gradually, see [Streaming to YouTube](/docs/going-live/streaming-to-youtube)).
 
 ## Microphone Settings
 **Active Microphone**, **Available Microphones**, **Use as default**. Shows **Microphone access denied** if the browser blocks it.

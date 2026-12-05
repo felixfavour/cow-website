@@ -12,9 +12,9 @@ Click **Go Live** in the Slide Schedule Pane header. It opens a small menu:
 
 | Option | What it does |
 |--------|--------------|
-| **Open live window** | Opens another browser window with the live display. Drag this to your projector |
+| **Open live window** | Opens another browser window with the live display. Drag this to your projector. With **Stream when I go live** on, it also starts your stream |
 | **Open stage display** | Opens the confidence monitor for musicians and speakers. Teams, see [Stage Display](/docs/going-live/stage-display) |
-| **Go live on YouTube** | Desktop app only, rolling out gradually. Opens the live display and streams it to YouTube once. See [Streaming to YouTube](/docs/going-live/streaming-to-youtube) |
+| **Go live and stream** | Desktop app only, rolling out gradually. Opens the live display and streams it to YouTube once. Hidden when **Stream when I go live** is on, because **Open live window** already does it. See [Streaming to YouTube](/docs/going-live/streaming-to-youtube) |
 | **Copy livestream link** | A link for OBS, vMix or similar software. Free churches get 5 sessions, see [Livestream output](/docs/going-live/livestream-output-obs-vmix) |
 | **Copy stage display link** | Opens the stage display on any phone, tablet or TV. Teams, see [Stage Display](/docs/going-live/stage-display#on-a-phone-tablet-or-tv) |
 
