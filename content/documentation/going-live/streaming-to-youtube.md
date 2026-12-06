@@ -61,7 +61,7 @@ If the live window sits on another desktop, a **Live window hidden: video frozen
 
 ### The mixer
 
-Click **Mixer** at the right of the status bar. It has a level slider, a mute button and a meter for two sources: your **microphone** and the **sound CoW plays** (video slides, songs and other media). The bottom meter, **On the stream**, shows what viewers hear. Mixer levels stay on this computer.
+Click **Mixer** at the right of the status bar. It has a level slider, a mute button and a meter for two sources: your **microphone** and the **sound CoW plays** (video slides, songs and other media). The bottom meter, **On the stream**, shows what viewers hear. Mixer levels stay on this computer. The mixer sets the sound sent to the stream only. For sound over NDI, see [NDI Live Output](/docs/going-live/ndi-output#sound-over-ndi).
 
 Ending the broadcast closes the live window. That covers **Stop** in settings, **End Live Session** and stopping from the system. Closing the live window stops the stream. CoW keeps the computer awake while it streams.
 

@@ -4,7 +4,7 @@ seoTitle: "Send Slides over NDI"
 description: "Publish the live display as an NDI source on your local network, so OBS, vMix, TriCaster or any NDI receiver can pick up your slides without a capture card."
 category: "Going Live"
 order: 8
-lastUpdated: "2026-11-18"
+lastUpdated: "2026-12-06"
 ---
 
 *Free feature. Desktop app only.*
@@ -52,6 +52,20 @@ Under **NDI quality** in NDI / Live Stream Settings, pick the size and frame rat
 
 The feed is exactly what the live display shows, so blank screen, alerts, backgrounds and overlays all come through.
 
+## Sound over NDI
+
+NDI carries the sound Cloud of Worship plays, such as a video slide or a song track. It does not carry your microphone, and it does not pick up anything else on the computer.
+
+That sound goes to your receiver. It does not play on this computer's speakers. The live display plays to the speakers, and the NDI feed is a separate copy, so playing both would sound twice.
+
+::callout{type="warning" title="Silent speakers? Check NDI only when I go live"}
+With **NDI only when I go live** switched on in **Settings → NDI / Live Stream Settings**, Go Live starts NDI without opening a display window. Your receiver gets the sound, and the room speakers stay silent, because nothing is playing to them.
+
+If the room needs to hear the video or song, switch that setting off, or open the live display yourself.
+::
+
+A slide set to **muted** is silent on NDI and on the speakers. The **Stage Display** output has no sound at all.
+
 ## Reading the status panel
 
 The panel under the toggle is the honest state of the broadcast.
@@ -84,6 +98,7 @@ Worry about it only when the badge stays on while something is visibly moving on
 | *NDI live output requires Windows 10 version 1903 or newer* | Update Windows |
 | *This computer's CPU is not supported…* | The NDI runtime cannot run on that processor. There is no workaround on that machine |
 | **Broadcasting** but **Receivers: 0** | The receiver cannot discover the source. See below |
+| The receiver has sound but the room speakers are silent | Switch off **NDI only when I go live**, or open the live display. See [Sound over NDI](#sound-over-ndi) |
 
 ### The receiver cannot find CoW Live Output
 
