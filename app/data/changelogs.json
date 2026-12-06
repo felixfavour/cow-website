@@ -1,5 +1,34 @@
 [
   {
+    "version": "v1.5.8",
+    "title": "Version Prudence",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 6, 2026",
+    "description": "Minor updates",
+    "changes": [
+      "Minor updates",
+      "Let the Quick Actions promo open the church's Selah year in review"
+    ]
+  },
+  {
+    "version": "v1.5.7",
+    "title": "Version Zeal",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 5, 2026",
+    "description": "Format live output and save Windows downloads patch",
+    "changes": [
+      "Format live output and save Windows downloads patch",
+      "Improve template slide previews and output fitting",
+      "Add a transparent slide background that passes through the livestream browser source",
+      "Expire the cached Christmas splash after an hour and update template tests",
+      "Templates intro and a how-to-go-live hint on the empty live output",
+      "Pin the live indicator, dim video backgrounds, add Christmas lights template",
+      "Make quick search suggestions land on their action",
+      "Send is_saturday_church to PostHog person data",
+      "Gate Christmas startup splash with PostHog"
+    ]
+  },
+  {
     "version": "v1.5.6",
     "title": "Version Humility",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
