@@ -266,11 +266,16 @@ article pre {
   border-radius: 12px;
   font-size: 0.85rem;
   line-height: 1.6;
-  white-space: pre;
+  /* Wrap long lines (keeps indentation) so templates stay readable on phones
+     instead of being cut off behind a sideways scroll. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   -webkit-overflow-scrolling: touch;
 }
 
 article pre code {
+  white-space: inherit;
+  overflow-wrap: inherit;
   font-size: inherit;
   color: #3b0764;
   background: none;

@@ -73,3 +73,9 @@ bun run preview
 ```
 
 Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+
+## Blog formatting rules
+
+- Fenced code blocks wrap long lines on every screen size (`article pre` in `app/pages/blog/[id].vue`). Never switch it back to `white-space: pre` or sideways scrolling: on phones, text past the edge is cut off and readers miss it.
+- Use a fenced block only for copy-paste text such as templates. Keep lines short and indent with two spaces.
+- Check every new post at 390px wide before publishing. Code blocks and tables must not clip any text.
