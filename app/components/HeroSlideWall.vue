@@ -1,25 +1,23 @@
 <template>
-  <canvas ref="canvas" class="hero-slide-wall" :class="{ ready }" aria-hidden="true" />
+  <canvas
+    ref="canvas"
+    class="hero-slide-wall"
+    :class="{ ready, grabbable, dragging }"
+    aria-hidden="true"
+    @pointerdown="startDrag"
+    @pointermove="movePointer"
+    @pointerup="endDrag"
+    @pointercancel="endDrag"
+    @lostpointercapture="endDrag"
+    @pointerleave="grabbable = false"
+  />
 </template>
 
 <script setup>
-// A ribbon of real Cloud of Worship slides running through space like film
-// past a camera, drawn with plain WebGL (no library).
-//
-// The slides sit edge to edge on a band wound nearly twice round an upright
-// helix, facing out from its axis. The spiral stands in the space right of
-// the headline and runs from below the bottom of the screen to above the top,
-// so its ends never show: the band comes up from the bottom of the hero,
-// passes close to the camera on each turn, where the slides are big enough to
-// read, and climbs out under the navbar. It arrives by twirling in from the
-// bottom of the hero, its leading slide winding up round the spiral, fast at
-// first and slowing as it lands. After that the film runs along the band:
-// slowly on its own, and with the scroll. The
-// scroll is eased rather than followed exactly, so a stepped mouse wheel
-// still reads as one smooth run.
-//
-// The band is rebuilt on the CPU every frame (a few hundred vertices), which
-// keeps the shaders trivial.
+// Individual Cloud of Worship slides travel along an upright helix in WebGL.
+// Each panel turns with the helix, facing the camera as it passes in front.
+// The slides sweep in from below, then move with idle drift, eased page
+// scroll and horizontal pointer dragging.
 
 const IMAGES = [
   "oceans-song-slide",
@@ -37,9 +35,12 @@ const IMAGES = [
 // The band. A slide is one unit wide and keeps its 16:9 shape.
 const SLIDE_W = 1
 const SLIDE_H = (SLIDE_W * 9) / 16
-const SLIDE_GAP = 0.02
+const SLIDE_GAP = 0.22
 const PITCH = SLIDE_W + SLIDE_GAP
-const COLS = 16 // segments along each slide, so it bends smoothly with the band
+const PANEL_COLS = 10
+const PANEL_ROWS = 6
+const PANEL_BEND_X = 0.14 // how far the left and right edges recede
+const PANEL_BEND_Y = 0.07 // how far the top and bottom edges recede
 
 // The helix: its radius, and how far it climbs along its axis per radian (one
 // turn climbs a little under two slides' height, leaving room between turns
@@ -79,6 +80,10 @@ const INTRO_SECONDS = 2.2 // the band twirls in from the bottom over this long..
 const INTRO_CURVE = [0.25, 0, 0.05, 1]
 const SCROLL_RUN = 8 // run over the hero's whole scroll
 const SMOOTHING = 0.22 // seconds for the eased scroll to catch up
+const RESTING_BEND = 0.18 // share of the full curvature at rest
+const FULL_BEND_SPEED = 2.4 // band units per second from scroll or drag
+const BEND_IN = 0.09 // seconds to build the bend
+const BEND_OUT = 0.46 // ease back more gradually when the input slows
 
 // Shading: a soft light from the upper left, the back of the band in shadow,
 // and fog towards the background with distance.
@@ -147,6 +152,8 @@ const props = defineProps({
 
 const canvas = ref(null)
 const ready = ref(false)
+const grabbable = ref(false)
+const dragging = ref(false)
 
 let gl = null
 let generation = 0
@@ -168,6 +175,11 @@ let loaded = false
 
 let introStart = -1
 let scroll = 0 // the eased scroll progress
+let drift = 0
+let dragOffset = 0
+let previousDragOffset = 0
+let bendAmount = RESTING_BEND
+let drag = null
 let aspect = 1
 let pixelScale = 1
 let slowFrames = 0
@@ -197,15 +209,11 @@ const OUT = tilt([0, 0, 1]) // from the axis to the front of the band
 const ACROSS = tilt([1, 0, 0])
 
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-const normalize = (v) => {
-  const l = Math.hypot(...v) || 1
-  return v.map((c) => c / l)
-}
 
 // The band sampled evenly by angle, then indexed by distance along it. Each
-// sample holds the centre line relative to the front (angle 0), the outward normal and
-// the slides' up direction, flattened as [x, y, z, nx, ny, nz, ux, uy, uz].
-const band = new Float32Array((SAMPLES + 1) * 9)
+// sample holds the centre line relative to the front (angle 0) and the
+// outward normal, flattened as [x, y, z, nx, ny, nz].
+const band = new Float32Array((SAMPLES + 1) * 6)
 const lengths = new Float32Array(SAMPLES + 1)
 let bandLength = 0
 const buildBand = () => {
@@ -214,17 +222,13 @@ const buildBand = () => {
     const phi = FROM + ((TO - FROM) * i) / SAMPLES
     const c = Math.cos(phi)
     const s = Math.sin(phi)
-    // Height up the axis, and how fast it changes with the angle.
+    // The height climbs faster at both ends to carry the slides offscreen.
     const below = Math.min(phi, 0)
     const above = Math.max(phi - 2 * Math.PI, 0)
     const height = CLIMB * phi + EXIT * (above * above - below * below)
-    const rise = CLIMB + 2 * EXIT * (above - below)
     const point = [0, 1, 2].map((k) => AXIS[k] * height + RADIUS * (c * OUT[k] + s * ACROSS[k] - OUT[k]))
     const normal = [0, 1, 2].map((k) => c * OUT[k] + s * ACROSS[k])
-    const along = [0, 1, 2].map((k) => AXIS[k] * rise + RADIUS * (c * ACROSS[k] - s * OUT[k]))
-    // Up is normal × along, so the slides read the right way round from outside.
-    const up = normalize(cross(normal, normalize(along)))
-    band.set([...point, ...normal, ...up], i * 9)
+    band.set([...point, ...normal], i * 6)
     lengths[i] = previous ? lengths[i - 1] + Math.hypot(...point.map((v, k) => v - previous[k])) : 0
     previous = point
   }
@@ -245,7 +249,7 @@ const locate = (s) => {
   sample.i = lo
   sample.t = (s - lengths[lo]) / (lengths[hi] - lengths[lo] || 1)
 }
-const at = (k) => band[sample.i * 9 + k] + (band[(sample.i + 1) * 9 + k] - band[sample.i * 9 + k]) * sample.t
+const at = (k) => band[sample.i * 6 + k] + (band[(sample.i + 1) * 6 + k] - band[sample.i * 6 + k]) * sample.t
 
 // ---- Layout ----
 
@@ -305,10 +309,30 @@ const compile = (type, source) => {
 // Every slide on the band at once, at most, with room for one cut in two by
 // each end.
 const MAX_SLIDES = Math.ceil(bandLength / PITCH) + 3
-const STRIP = 2 * (COLS + 1) // vertices per slide
 const FLOATS = 7 // x, y, z, u, v, shade, keep
-const vertices = new Float32Array(MAX_SLIDES * STRIP * FLOATS)
-const strips = [] // { image, count } per slide drawn this frame
+const ROW_POINTS = PANEL_COLS + 1
+const PANEL_POINTS = ROW_POINTS * (PANEL_ROWS + 1)
+const PANEL_INDICES = PANEL_COLS * PANEL_ROWS * 6
+const vertices = new Float32Array(MAX_SLIDES * PANEL_POINTS * FLOATS)
+const indices = new Uint16Array(MAX_SLIDES * PANEL_INDICES)
+const slideImages = [] // texture index for each slide drawn this frame
+for (let i = 0, index = 0; i < MAX_SLIDES; i++) {
+  for (let row = 0; row < PANEL_ROWS; row++) {
+    for (let col = 0; col < PANEL_COLS; col++) {
+      const top = i * PANEL_POINTS + row * ROW_POINTS + col
+      const bottom = top + ROW_POINTS
+      indices.set([top, bottom, top + 1, top + 1, bottom, bottom + 1], index)
+      index += 6
+    }
+  }
+}
+
+// Walk the same outline used for rendering when checking where a drag starts.
+const panelOutline = []
+for (let col = 0; col <= PANEL_COLS; col++) panelOutline.push(col)
+for (let row = 1; row <= PANEL_ROWS; row++) panelOutline.push(row * ROW_POINTS + PANEL_COLS)
+for (let col = PANEL_COLS - 1; col >= 0; col--) panelOutline.push(PANEL_ROWS * ROW_POINTS + col)
+for (let row = PANEL_ROWS - 1; row > 0; row--) panelOutline.push(row * ROW_POINTS)
 
 const loadTexture = (src) => {
   const entry = { texture: gl.createTexture(), loadedAt: 0, generation }
@@ -406,6 +430,9 @@ const init = () => {
     gl.vertexAttribPointer(attributes[name], size, gl.FLOAT, false, stride, offset)
     offset += size * 4
   }
+  buffers.indices = gl.createBuffer()
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers.indices)
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW)
 
   for (const name of ["uLens", "uTex", "uLoaded", "uBg", "uFade"]) {
     uniforms[name] = gl.getUniformLocation(program, name)
@@ -489,18 +516,15 @@ const introLag = () => {
   return (bandLength + PITCH) * (1 - introEase(t))
 }
 
-// How far the film has run along the band: its own drift and the scroll.
-const filmRun = () => (reducedMotion ? 0 : DRIFT * time) + scroll * SCROLL_RUN
-
-// Lays every slide on the band into `vertices`, in camera space, with its
-// shading worked out here rather than in the shader.
-const buildStrips = () => {
+// The centre stays upright while the surface bows gently away toward all
+// four edges. The curve reads more strongly as a panel turns sideways.
+const buildPanels = () => {
   const lag = introLag()
-  const run = filmRun() - lag
+  const run = drift + scroll * SCROLL_RUN + dragOffset - lag
   const lead = bandLength + PITCH - lag // where the band is cut off
   const fogFrom = -front[2] + FOG_FROM
   const fogTo = -front[2] + FOG_TO
-  strips.length = 0
+  slideImages.length = 0
   let v = 0
   // Slide k starts at k * PITCH + run along the band.
   const first = Math.floor(-run / PITCH) - 1
@@ -510,46 +534,49 @@ const buildStrips = () => {
     const from = Math.max(start, 0)
     const to = Math.min(start + SLIDE_W, bandLength, lead)
     if (to <= from) continue
-    for (let c = 0; c <= COLS; c++) {
-      const s = from + ((to - from) * c) / COLS
-      locate(s)
-      const cx = at(0) + front[0]
-      const cy = at(1) + front[1]
-      const cz = at(2) + front[2]
-      const nx = at(3)
-      const ny = at(4)
-      const nz = at(5)
-      const ux = at(6)
-      const uy = at(7)
-      const uz = at(8)
-      // Facing the camera, the slide takes the light; its back stays in shadow.
-      const distance = Math.hypot(cx, cy, cz)
-      const facing = -(nx * cx + ny * cy + nz * cz) / distance
-      const lit = 0.88 + 0.14 * Math.max(nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2], 0)
-      const shade = facing > 0 ? (0.45 + 0.55 * Math.min(facing / 0.5, 1)) * lit : BACK
-      const fog = Math.min(Math.max((distance - fogFrom) / (fogTo - fogFrom), 0), 1)
-      const ends = Math.min(s / END_FADE, (bandLength - s) / END_FADE, 1)
-      const keep = (1 - fog * fog * (3 - 2 * fog)) * Math.max(ends, 0)
-      const u = (s - start) / SLIDE_W
-      // The top edge, then the bottom.
-      for (let side = 1; side >= -1; side -= 2) {
-        const h = (side * SLIDE_H) / 2
-        vertices[v++] = cx + ux * h
-        vertices[v++] = cy + uy * h
-        vertices[v++] = cz + uz * h
+    const centre = Math.min(Math.max(start + SLIDE_W / 2, 0), bandLength)
+    locate(centre)
+    const cx = at(0) + front[0]
+    const cy = at(1) + front[1]
+    const cz = at(2) + front[2]
+    const nx = at(3)
+    const ny = at(4)
+    const nz = at(5)
+    const [ux, uy, uz] = AXIS
+    const [rx, ry, rz] = cross(AXIS, [nx, ny, nz])
+    // Facing the camera, the slide takes the light; its back stays in shadow.
+    const distance = Math.hypot(cx, cy, cz)
+    const facing = -(nx * cx + ny * cy + nz * cz) / distance
+    const lit = 0.88 + 0.14 * Math.max(nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2], 0)
+    const shade = facing > 0 ? (0.45 + 0.55 * Math.min(facing / 0.5, 1)) * lit : BACK
+    const fog = Math.min(Math.max((distance - fogFrom) / (fogTo - fogFrom), 0), 1)
+    const visibility = 1 - fog * fog * (3 - 2 * fog)
+    for (let row = 0; row <= PANEL_ROWS; row++) {
+      const t = 1 - row / PANEL_ROWS
+      const h = (t - 0.5) * SLIDE_H
+      const bendY = PANEL_BEND_Y * (2 * t - 1) ** 2
+      for (let col = 0; col <= PANEL_COLS; col++) {
+        const s = from + ((to - from) * col) / PANEL_COLS
+        const x = s - centre
+        const u = (s - start) / SLIDE_W
+        const bend = bendAmount * (PANEL_BEND_X * (2 * u - 1) ** 2 + bendY)
+        const ends = Math.min(s / END_FADE, (bandLength - s) / END_FADE, 1)
+        vertices[v++] = cx + rx * x + ux * h - nx * bend
+        vertices[v++] = cy + ry * x + uy * h - ny * bend
+        vertices[v++] = cz + rz * x + uz * h - nz * bend
         vertices[v++] = u
-        vertices[v++] = side > 0 ? 1 : 0
+        vertices[v++] = t
         vertices[v++] = shade
-        vertices[v++] = keep
+        vertices[v++] = visibility * Math.max(ends, 0)
       }
     }
-    strips.push({ image: ((k % IMAGES.length) + IMAGES.length) % IMAGES.length, count: STRIP })
+    slideImages.push(((k % IMAGES.length) + IMAGES.length) % IMAGES.length)
   }
   return v
 }
 
 const draw = () => {
-  const used = buildStrips()
+  const used = buildPanels()
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
   gl.uniform2f(uniforms.uLens, focal / aspect, focal)
   gl.uniform2f(uniforms.uFade, fade[0], fade[1])
@@ -557,13 +584,84 @@ const draw = () => {
   gl.bufferSubData(gl.ARRAY_BUFFER, 0, vertices.subarray(0, used))
   gl.activeTexture(gl.TEXTURE0)
   const now = performance.now()
-  strips.forEach((strip, i) => {
-    const tex = textures[strip.image]
+  slideImages.forEach((image, i) => {
+    const tex = textures[image]
     gl.bindTexture(gl.TEXTURE_2D, tex.texture)
     // Each slide fades in from grey as its image arrives.
     gl.uniform1f(uniforms.uLoaded, tex.loadedAt ? Math.min((now - tex.loadedAt) / 500, 1) : 0)
-    gl.drawArrays(gl.TRIANGLE_STRIP, i * STRIP, strip.count)
+    gl.drawElements(gl.TRIANGLES, PANEL_INDICES, gl.UNSIGNED_SHORT, i * PANEL_INDICES * indices.BYTES_PER_ELEMENT)
   })
+}
+
+// The canvas fills the hero. Only the projected panels should catch a drag,
+// including when they stack above the copy on a narrow layout.
+const isOverSlide = ({ clientX, clientY }) => {
+  if (!ready.value || props.covered || !gl || gl.isContextLost()) return false
+  const area = canvas.value.getBoundingClientRect()
+  const x = ((clientX - area.left) / area.width) * 2 - 1
+  const y = 1 - ((clientY - area.top) / area.height) * 2
+  if (x <= fade[0] || Math.abs(x) > 1 || Math.abs(y) > 1) return false
+
+  return slideImages.some((_, i) => {
+    const offset = i * PANEL_POINTS
+    const last = (offset + panelOutline.at(-1)) * FLOATS
+    let prevX = (vertices[last] * focal) / (-vertices[last + 2] * aspect)
+    let prevY = (vertices[last + 1] * focal) / -vertices[last + 2]
+    let inside = false
+    for (const point of panelOutline) {
+      const a = (offset + point) * FLOATS
+      const scale = focal / -vertices[a + 2]
+      const px = (vertices[a] * scale) / aspect
+      const py = vertices[a + 1] * scale
+      // Count crossings of a horizontal ray from the pointer.
+      if ((py > y) !== (prevY > y) && x < px + ((y - py) * (prevX - px)) / (prevY - py)) inside = !inside
+      prevX = px
+      prevY = py
+    }
+    return inside
+  })
+}
+
+const startDrag = (event) => {
+  if (drag || event.button !== 0 || event.pointerType === "touch" || !isOverSlide(event)) return
+  const el = canvas.value
+  event.preventDefault()
+  el.setPointerCapture(event.pointerId)
+  drag = {
+    id: event.pointerId,
+    x: event.clientX,
+    offset: dragOffset,
+    // Match the on-screen speed of a panel passing in front of the camera.
+    unitsPerPixel: (-2 * front[2]) / (focal * el.clientHeight),
+  }
+  dragging.value = true
+}
+
+const movePointer = (event) => {
+  if (event.pointerType === "touch") return
+  if (!drag) {
+    grabbable.value = isOverSlide(event)
+    return
+  }
+  if (event.pointerId !== drag.id) return
+  dragOffset = drag.offset + (event.clientX - drag.x) * drag.unitsPerPixel
+  // Slow renderers keep their still frame, but can redraw on explicit input.
+  if (still && !frame) {
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      draw()
+    })
+  }
+}
+
+const endDrag = (event) => {
+  if (!drag || (event && event.pointerId !== drag.id)) return
+  const { id } = drag
+  drag = null
+  dragging.value = false
+  grabbable.value = event?.type === "pointerup" && isOverSlide(event)
+  const el = canvas.value
+  if (el.hasPointerCapture(id)) el.releasePointerCapture(id)
 }
 
 const tick = (now) => {
@@ -573,8 +671,24 @@ const tick = (now) => {
   const dt = Math.min(seconds, 0.05)
   if (dt <= 0) return
   time += dt
+  if (!drag && !reducedMotion) drift += DRIFT * dt
   watchFrameRate(seconds)
-  scroll += (props.progress - scroll) * (reducedMotion ? 1 : 1 - Math.exp(-dt / SMOOTHING))
+  if (!running) return
+  const scrollStep = (props.progress - scroll) * (reducedMotion ? 1 : 1 - Math.exp(-dt / SMOOTHING))
+  scroll += scrollStep
+
+  // Use only drag and eased scroll travel. The entrance and idle drift
+  // keep the resting bend, even while the panels are moving.
+  const travel = Math.abs(scrollStep * SCROLL_RUN) + Math.abs(dragOffset - previousDragOffset)
+  previousDragOffset = dragOffset
+  if (reducedMotion) {
+    bendAmount = RESTING_BEND
+  } else {
+    const activity = Math.min(1, travel / (dt * FULL_BEND_SPEED))
+    const target = RESTING_BEND + (1 - RESTING_BEND) * activity
+    const easing = target > bendAmount ? BEND_IN : BEND_OUT
+    bendAmount += (target - bendAmount) * (1 - Math.exp(-dt / easing))
+  }
   draw()
 }
 
@@ -589,19 +703,29 @@ const start = () => {
 const stop = () => {
   running = false
   cancelAnimationFrame(frame)
+  frame = 0
+  previousDragOffset = dragOffset
+  bendAmount = RESTING_BEND
 }
 
 const sync = () => {
+  const active = visible && !props.covered && !props.held && !document.hidden
+  if (!active) {
+    endDrag()
+    grabbable.value = false
+  }
   if (still) {
     stop()
     if (ready.value) drawStill()
     return
   }
-  visible && !props.covered && !props.held && !document.hidden ? start() : stop()
+  active ? start() : stop()
 }
 
 const onContextLost = (e) => {
   e.preventDefault()
+  endDrag()
+  grabbable.value = false
   stop()
 }
 
@@ -682,6 +806,7 @@ onBeforeUnmount(() => {
   const el = canvas.value
   if (idleHandle && "cancelIdleCallback" in window) window.cancelIdleCallback(idleHandle)
   else clearTimeout(idleHandle)
+  endDrag()
   stop()
   clearTimeout(readyTimer)
   resizeObserver?.disconnect()
@@ -701,9 +826,17 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   opacity: 0;
+  pointer-events: none;
   transition: opacity 0.15s ease; /* short, so the fast twirl-in shows at full strength */
 }
 .hero-slide-wall.ready {
   opacity: 1;
+  pointer-events: auto;
+}
+.hero-slide-wall.grabbable {
+  cursor: grab;
+}
+.hero-slide-wall.dragging {
+  cursor: grabbing;
 }
 </style>
