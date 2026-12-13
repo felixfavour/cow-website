@@ -1,5 +1,24 @@
 [
   {
+    "version": "v1.5.10",
+    "title": "Version Sincerity",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 12, 2026",
+    "description": "Updated PH events",
+    "changes": [
+      "Updated PH events",
+      "Tidy the template modal and mobile jump-to-latest, update demos",
+      "Add a mic chime and live waveform to Pillar dictation",
+      "Let Pillar change the words on existing text and interlude slides",
+      "Show a slide's new background at once and upload it in the background",
+      "Give slides Pillar adds the template look it was asked for",
+      "Add a copy of a Library slide Pillar picks, without saving it to the Library again",
+      "Add none of a change when one of its slides can't be built",
+      "Build scripture in the Bible version Pillar was asked for",
+      "Build the video and live time slides Pillar adds"
+    ]
+  },
+  {
     "version": "v1.5.9",
     "title": "Version Hope",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
