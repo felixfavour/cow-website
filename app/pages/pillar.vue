@@ -6,7 +6,7 @@ import PillarMorph from "../components/PillarMorph.vue"
 const description =
   "Share your service plan and Pillar finds the songs and Scripture, then builds your slides. An agent for church teams."
 useSeoMeta({
-  title: "Pillar: the agent that builds your slides | Cloud of Worship",
+  title: "Pillar: the agent that builds your slides",
   description,
   ogTitle: "Pillar: the agent that builds your slides",
   ogDescription: description,
