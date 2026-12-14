@@ -1,5 +1,19 @@
 [
   {
+    "version": "v1.5.11",
+    "title": "Version Stewardship",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 13, 2026",
+    "description": "Give schedule starters their looks and interludes, and hold Escape only while a modal is open",
+    "changes": [
+      "Give schedule starters their looks and interludes, and hold Escape only while a modal is open",
+      "Tidy modal dismissal and billing search",
+      "Preserve live countdowns and confirm draft saves",
+      "Stop stacked modals closing each other, plus pillar and settings search work",
+      "Give slides already in the schedule a template's look, and move them"
+    ]
+  },
+  {
     "version": "v1.5.10",
     "title": "Version Sincerity",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
