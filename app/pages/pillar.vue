@@ -318,17 +318,20 @@ h1 {
   overflow: hidden;
   width: 1.06em;
   height: 0.65em;
-  border-radius: 0.14em;
-  border: 1px solid #e7c3ff80;
+  border-radius: 999px;
+  border: 0;
   background: #4d2478;
   color: white;
 }
 .demo-preview img {
+  /* Poster is a 9:16 frame: zoom in so only the top of the mascot and its
+     eyes show inside the pill. */
   position: absolute;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
+  width: 1.6em;
+  max-width: none;
+  height: auto;
+  left: -0.27em;
+  top: -0.34em;
   opacity: 0.78;
 }
 .demo-preview svg {
@@ -365,9 +368,7 @@ h1 {
   gap: 0.16em;
 }
 .task span {
-  background: linear-gradient(160deg, #efdbff, #bd81ff);
-  background-clip: text;
-  color: transparent;
+  color: #b77bff;
   padding: 0.06em 0;
 }
 .swap-enter-active span,
