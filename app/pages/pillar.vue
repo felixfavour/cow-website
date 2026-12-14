@@ -4,13 +4,16 @@ import { PhArrowRight, PhX, PhPlay, PhCheck } from "@phosphor-icons/vue"
 import PillarSky from "../components/PillarSky.vue"
 import PillarMorph from "../components/PillarMorph.vue"
 const description =
-  "Pillar is a presentation agent for churches. Share your service plan and Pillar finds the songs and Scripture and builds your slides."
+  "Share your service plan and Pillar finds the songs and Scripture, then builds your slides. An agent for church teams."
 useSeoMeta({
-  title: "Pillar | Cloud of Worship",
+  title: "Pillar: the agent that builds your slides | Cloud of Worship",
   description,
-  ogTitle: "Turn your service plan into Sunday’s slides",
+  ogTitle: "Pillar: the agent that builds your slides",
   ogDescription: description,
+  ogSiteName: "Cloud of Worship",
+  ogType: "website",
 })
+useOgCard("pillar")
 const paused = ref(false),
   modal = ref(false),
   dialog = ref(),
