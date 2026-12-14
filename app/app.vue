@@ -1,9 +1,9 @@
 <template>
   <div>
     <!-- Horizon announcement paused for now; re-add <AnnouncementBanner /> to bring it back. -->
-    <Navbar />
+    <Navbar v-if="!isPillar" />
     <NuxtPage />
-    <Footer :class="{ 'footer-over': footerOver }" />
+    <Footer v-if="!isPillar" :class="{ 'footer-over': footerOver }" />
     <CookieConsent />
   </div>
 </template>
@@ -18,6 +18,7 @@
  */
 const SITE_URL = "https://cloudofworship.com"
 const route = useRoute()
+const isPillar = computed(() => /^\/pillar\/?$/i.test(route.path))
 
 // Pages that end on the pinned "Sunday’s coming" section, which the footer
 // slides up over.
