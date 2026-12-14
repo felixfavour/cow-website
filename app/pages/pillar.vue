@@ -118,7 +118,7 @@ async function submit() {
             aria-label="Play the Pillar demo"
             @click="playDemo"
           >
-            <img src="/videos/pillar-demo-poster.webp" alt="" />
+            <img src="https://media.cloudofworship.com/open/marketing/pillar-demo-poster.webp" alt="" />
             <PhPlay weight="fill" />
           </button>
           <span aria-hidden="true">agent that</span>
@@ -150,11 +150,11 @@ async function submit() {
     >
       <video
         ref="player"
-        src="/videos/pillar-demo-15s.mp4"
+        src="https://media.cloudofworship.com/open/marketing/pillar-demo-15s.mp4"
         controls
         playsinline
         preload="none"
-        poster="/videos/pillar-demo-poster.webp"
+        poster="https://media.cloudofworship.com/open/marketing/pillar-demo-poster.webp"
         aria-label="Pillar product demo"
       />
       <button
