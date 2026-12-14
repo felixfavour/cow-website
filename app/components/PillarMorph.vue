@@ -62,13 +62,13 @@ onUnmounted(() => {
         class="mic detail"
         d="M71 124V156a89 89 0 0 0 178 0V124 M160 245V290 M110 290H210"
         fill="none"
-        stroke="#c490f8"
+        stroke="#fff"
         stroke-width="18"
         stroke-linecap="round"
       />
       <path
         class="screen detail"
-        stroke="#c490f8"
+        stroke="#fff"
         stroke-width="17"
         stroke-linecap="round"
         d="M160 223V274M103 274H217"
@@ -129,7 +129,7 @@ onUnmounted(() => {
           d="M99 248h122c12 0 20 8 23 20 2 7-2 11-10 12H87c-8-1-12-5-10-12 3-12 11-20 22-20z"
         />
       </g>
-      <path ref="body" fill="url(#clay)" :d="shapes[0]" />
+      <path ref="body" :fill="index === 0 ? 'url(#clay)' : '#fff'" :d="shapes[0]" />
       <g class="flutes">
         <g fill="url(#flute)">
           <path d="M102 114q4-8 8 0l-5 130q-5 7-8 0z" />
