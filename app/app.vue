@@ -18,7 +18,9 @@
  */
 const SITE_URL = "https://cloudofworship.com"
 const route = useRoute()
-const isPillar = computed(() => /^\/pillar\/?$/i.test(route.path))
+// Match on the route name, not the path: pillar.cloudofworship.com serves this
+// page at "/" (see router.options.ts), so the path alone can't identify it.
+const isPillar = computed(() => route.name === "pillar")
 
 // Pages that end on the pinned "Sunday’s coming" section, which the footer
 // slides up over.
@@ -27,7 +29,9 @@ const footerOver = computed(() =>
   FOOTER_OVER_ROUTES.includes(route.path.replace(/(.)\/+$/, "$1"))
 )
 
-const canonical = computed(() => `${SITE_URL}${route.path.replace(/(.)\/+$/, "$1")}`)
+const canonical = computed(() =>
+  isPillar.value ? `${SITE_URL}/pillar` : `${SITE_URL}${route.path.replace(/(.)\/+$/, "$1")}`
+)
 
 useHead({
   link: [{ rel: "canonical", href: canonical, key: "canonical" }],
