@@ -241,22 +241,7 @@ async function submit() {
   place-items: center;
   min-height: max(100svh, 670px);
   color: #fffaf6;
-  background:
-    radial-gradient(
-      ellipse 56% 31% at 51% 115%,
-      #ffb288 0%,
-      #fa6c8b 37%,
-      transparent 86%
-    ),
-    radial-gradient(
-      ellipse 80% 46% at 48% 111%,
-      #e572ff 0%,
-      #6922ba 46%,
-      transparent 87%
-    ),
-    radial-gradient(ellipse at 50% 56%, #25113e 0%, #11091e 47%, #08070d 88%);
-  --dx: 0px;
-  --dy: 0px;
+  background: #08070d;
 }
 header,
 .glass,
