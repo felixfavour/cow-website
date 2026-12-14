@@ -24,6 +24,13 @@ const paused = ref(false),
   joined = ref(false),
   pending = ref(false),
   error = ref(false)
+const tasks = [
+  "plans Sunday’s service.",
+  "finds song lyrics.",
+  "adds Bible verses.",
+  "builds your slides.",
+]
+const task = ref(0)
 let media
 function motion() {
   paused.value = media.matches
@@ -43,11 +50,14 @@ async function submit() {
   pending.value = true
   error.value = false
   try {
-    const result = await $fetch("/api/pillar-waitlist", {
-      method: "POST",
-      body: { email: email.value.trim() },
-      timeout: 12000,
-    })
+    const result = await $fetch(
+      "https://api.cloudofworship.com/api/v1/pillar/waitlist",
+      {
+        method: "POST",
+        body: { email: email.value.trim() },
+        timeout: 12000,
+      },
+    )
     if (!result?.joined) throw Error()
     joined.value = true
   } catch {
@@ -76,9 +86,24 @@ async function submit() {
       </button>
     </header>
     <section>
-      <PillarMorph :paused="paused || modal" />
-      <div class="identity">Pillar <span>✦</span> Presentation agent</div>
-      <h1>Turn your service plan<br /><span>into Sunday’s slides.</span></h1>
+      <PillarMorph :paused="paused || modal" @change="task = $event" />
+      <h1
+        aria-label="Pillar, the agent that plans Sunday’s service, finds song lyrics, adds Bible verses and builds your slides."
+      >
+        <span aria-hidden="true">Pillar, the agent that</span>
+        <span class="tasks" aria-hidden="true">
+          <Transition name="swap">
+            <span :key="task" class="task"
+              ><span
+                v-for="(word, i) in tasks[task].split(' ')"
+                :key="i"
+                :style="{ '--order': i }"
+                >{{ word }}</span
+              ></span
+            >
+          </Transition>
+        </span>
+      </h1>
       <button class="pill-btn join" @click="show">
         {{ joined ? "You’re on the waitlist" : "Join the waitlist"
         }}<PhArrowRight :size="21" weight="bold" />
@@ -229,28 +254,49 @@ section {
   margin: 0 auto;
   padding: 76px 0 92px;
 }
-.identity {
-  font-size: 16px;
-  letter-spacing: 0.015em;
-  color: #ead7ff;
-  font-weight: 500;
-  margin: 18px 0 16px;
-}
-.identity span {
-  color: #c480ff;
-  padding: 0 6px;
-}
 h1 {
   font-weight: 800;
   font-size: min(9.4vw, 11vh, 124px);
   line-height: 0.98;
   letter-spacing: 0.002em;
-  margin: 10px 0 22px;
+  margin: 26px 0 16px;
 }
-h1 span {
-  background: linear-gradient(145deg, #f3deff 5%, #ce9eff 48%, #ae6eff);
+
+.tasks {
+  display: grid;
+  place-items: center;
+  white-space: nowrap;
+}
+.task {
+  grid-area: 1/1;
+  display: flex;
+  gap: 0.16em;
+}
+.task span {
+  background: linear-gradient(160deg, #efdbff, #bd81ff);
   background-clip: text;
   color: transparent;
+  padding: 0.06em 0;
+}
+.swap-enter-active span,
+.swap-leave-active span {
+  transition:
+    opacity 0.28s,
+    transform 0.38s,
+    filter 0.3s;
+  transition-delay: calc(var(--order) * 55ms);
+}
+.swap-enter-active span {
+  transition-delay: calc(160ms + var(--order) * 70ms);
+}
+.swap-enter-from span,
+.swap-leave-to span {
+  opacity: 0;
+  filter: blur(7px);
+  transform: translateY(0.22em);
+}
+.swap-leave-to span {
+  transform: translateY(-0.22em);
 }
 p {
   font-size: clamp(17px, 1.4vw, 21px);
@@ -362,11 +408,9 @@ dialog a {
   .pillar {
     min-height: max(100svh, 590px);
   }
-  .identity {
-    font-size: 14px;
-  }
+
   h1 {
-    font-size: 10.25vw;
+    font-size: 10vw;
     line-height: 1.04;
   }
   .join {

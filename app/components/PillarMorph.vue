@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch, onMounted, onUnmounted } from "vue"
 const props = defineProps({ paused: Boolean })
+const emit = defineEmits(["change"])
 const names = ["Pillar", "Microphone", "Bible", "Projection screen"]
 const index = ref(0),
   body = ref()
@@ -17,9 +18,10 @@ let interval,
   frame,
   current = points[0]
 function next() {
-  clearInterval(interval)
+  clearTimeout(interval)
   cancelAnimationFrame(frame)
   index.value = (index.value + 1) % names.length
+  emit("change", index.value)
   const target = points[index.value],
     start = current,
     at = performance.now()
@@ -38,13 +40,13 @@ function next() {
   schedule()
 }
 function schedule() {
-  clearInterval(interval)
-  if (!props.paused) interval = setInterval(next, 3700)
+  clearTimeout(interval)
+  if (!props.paused) interval = setTimeout(next, 3100)
 }
 onMounted(schedule)
 watch(() => props.paused, schedule)
 onUnmounted(() => {
-  clearInterval(interval)
+  clearTimeout(interval)
   cancelAnimationFrame(frame)
 })
 </script>
@@ -56,32 +58,21 @@ onUnmounted(() => {
     @click="next"
   >
     <svg viewBox="0 0 320 320" aria-hidden="true">
-      <g
+      <path
         class="mic detail"
+        d="M71 124V156a89 89 0 0 0 178 0V124 M160 245V290 M110 290H210"
         fill="none"
-        stroke="url(#violet)"
-        stroke-width="16"
+        stroke="#c490f8"
+        stroke-width="18"
         stroke-linecap="round"
-      >
-        <path d="M76 121 V153 A84 84 0 0 0 244 153 V121 M160 237V286" />
-      </g>
-      <g class="book detail">
-        <path
-          fill="#7743b6"
-          stroke="#a673e4"
-          stroke-width="7"
-          stroke-linejoin="round"
-          d="M12 85Q92 59 160 108Q228 59 308 85V254Q233 235 160 269Q87 235 12 254Z"
-        />
-      </g>
-      <g
+      />
+      <path
         class="screen detail"
-        stroke="#b588e5"
-        stroke-width="11"
+        stroke="#c490f8"
+        stroke-width="17"
         stroke-linecap="round"
-      >
-        <path d="M160 222V268M112 294L160 260L208 294" fill="none" />
-      </g>
+        d="M160 223V274M103 274H217"
+      />
       <defs>
         <linearGradient
           id="violet"
@@ -183,59 +174,21 @@ onUnmounted(() => {
           d="M146 50a15 15 0 0 1 29 0 12 12 0 0 1 1 24h-30a12 12 0 0 1 0-24z"
         />
       </g>
-      <g
-        class="mic detail"
-        stroke="#74459f"
-        stroke-width="9"
-        stroke-linecap="round"
-      >
-        <path
-          v-for="n in 3"
-          :key="n"
-          :d="'M109 ' + (59 + n * 19) + 'h25 M186 ' + (59 + n * 19) + 'h25'"
-        />
-        <g stroke="#e6bbff">
-          <path
-            v-for="n in 3"
-            :key="n"
-            class="bar"
-            :style="{ animationDelay: n * -0.26 + 's' }"
-            :d="'M' + (12 + n * 15) + ' 135v33 M' + (308 - n * 15) + ' 135v33'"
-          />
-        </g>
-      </g>
+
       <g class="book detail">
-        <path d="M160 95V253" stroke="#9265ba" stroke-width="4" />
-        <path d="M229 63L251 63V145L240 133L229 145Z" fill="#8941ce" />
+        <path d="M160 93V257" stroke="#321549" stroke-width="9" />
         <path
-          d="M90 108V177M66 131H114"
-          stroke="#fff8ff"
+          d="M92 111V181M67 135H117"
+          stroke="#562d88"
           stroke-width="14"
           stroke-linecap="round"
         />
-        <path
-          d="M53 201Q92 194 130 210M188 210Q225 194 269 201"
-          fill="none"
-          stroke="#9661c3"
-          stroke-width="6"
-          stroke-linecap="round"
-        />
       </g>
-      <g class="screen detail">
-        <rect x="43" y="80" width="234" height="139" rx="8" fill="#381764" />
-        <circle cx="216" cy="123" r="24" fill="#ffcc96" />
-        <path
-          d="M43 195L98 128L174 211L221 159L277 211V219H43"
-          fill="url(#violet)"
-        />
-        <path d="M43 181L115 213L150 178L198 219H43" fill="#753abd" />
-        <path
-          d="M64 104H145M64 119H116"
-          stroke="white"
-          stroke-width="7"
-          stroke-linecap="round"
-        />
-      </g>
+      <path
+        class="screen detail"
+        fill="#562d88"
+        d="M139 106L203 148L139 190Z"
+      />
       <g class="face">
         <g class="eyes">
           <g class="eye-art">
@@ -303,24 +256,11 @@ svg {
   transform: scale(1);
   transition-delay: 0.18s;
 }
-.morph:not(.form0) :is(.arms, .flutes),
-.form2 :is(.base, .cap),
-.form1 .cap,
-.form3 .face {
+
+.morph:not(.form0) :is(.arms, .flutes, .base, .cap, .face) {
   opacity: 0;
-  transform: scale(0.2);
-}
-.form1 .base {
-  transform: translateY(62px) scale(0.72, 0.54);
-}
-.form2 .face {
-  transform: translate(62px, 5px) scale(0.8);
-}
-.form3 .cap {
-  transform: translateY(-66px) scale(1.3, 0.36);
-}
-.form3 .base {
-  transform: translateY(30px) scale(1.46, 0.34);
+  transform: scale(0.35);
+  transition-duration: 0.29s;
 }
 .eye-art {
   transform-origin: 160px 155px;
@@ -329,10 +269,6 @@ svg {
 .form0 .raised-arm {
   transform-origin: 211px 181px;
   animation: wave 1.6s ease-in-out;
-}
-.bar {
-  transform-origin: 160px 150px;
-  animation: beat 0.68s infinite alternate;
 }
 @keyframes drift {
   50% {
@@ -358,14 +294,6 @@ svg {
   45%,
   85% {
     transform: rotate(-12deg);
-  }
-}
-@keyframes beat {
-  from {
-    transform: scaleY(0.3);
-  }
-  to {
-    transform: scaleY(2.1);
   }
 }
 .paused,

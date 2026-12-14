@@ -53,32 +53,6 @@ onMounted(() => {
         ctx.fill()
       }
     }
-    ctx.globalCompositeOperation = "lighter"
-    const ink = ctx.createLinearGradient(0, 0, w, 0)
-    ;["#b294ff", "#813aff", "#eb8cff", "#ffa379", "#ac57ff", "#8669ff"].forEach(
-      (c, i) => ink.addColorStop(i / 5, c),
-    )
-    ctx.strokeStyle = ink
-    for (let i = 0; i < 96; i++) {
-      const f = i / 95
-      ctx.globalAlpha = 0.055 + 0.21 * (1 - f) ** 5
-      ctx.lineWidth = i < 3 ? 1 : 0.65
-      ctx.beginPath()
-      for (let j = 0; j <= 160; j++) {
-        const a = j / 160
-        const wave =
-          0.88 -
-          0.24 * (2 * a - 1) ** 2 +
-          0.072 * sin(a * 6.28 + time * 0.38 + f * 2) +
-          0.048 * sin(a * 10 - time * 0.29 + f * 3) +
-          f * 0.19
-        const lift = (y - 0.5) * 0.2 * Math.exp(-15 * (a - x) ** 2)
-        ctx.lineTo(w * a, h * (wave + lift))
-      }
-      ctx.stroke()
-    }
-    ctx.globalCompositeOperation = "source-over"
-    ctx.globalAlpha = 1
   }
   function reset() {
     cancelAnimationFrame(frame)
