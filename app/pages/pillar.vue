@@ -1,12 +1,6 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue"
-import {
-  PhArrowRight,
-  PhX,
-  PhPause,
-  PhPlay,
-  PhCheck,
-} from "@phosphor-icons/vue"
+import { PhArrowRight, PhX, PhPlay, PhCheck } from "@phosphor-icons/vue"
 import PillarSky from "../components/PillarSky.vue"
 import PillarMorph from "../components/PillarMorph.vue"
 const description =
@@ -31,6 +25,36 @@ const tasks = [
   "builds your slides.",
 ]
 const task = ref(0)
+const demo = ref()
+const player = ref()
+const demoOpen = ref(false)
+
+function playDemo(event) {
+  const start = event.currentTarget.getBoundingClientRect()
+  demoOpen.value = true
+  demo.value.showModal()
+  const end = demo.value.getBoundingClientRect()
+  if (!paused.value) {
+    demo.value.animate(
+      [
+        {
+          transformOrigin: "top left",
+          transform: `translate(${start.left - end.left}px, ${start.top - end.top}px) scale(${start.width / end.width}, ${start.height / end.height})`,
+        },
+        { transformOrigin: "top left", transform: "none" },
+      ],
+      { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" },
+    )
+  }
+  player.value.play().catch(() => {})
+}
+
+function stopDemo() {
+  player.value.pause()
+  player.value.currentTime = 0
+  demoOpen.value = false
+}
+
 let media
 function motion() {
   paused.value = media.matches
@@ -68,8 +92,8 @@ async function submit() {
 }
 </script>
 <template>
-  <main class="pillar" :class="{ still: paused || modal }">
-    <PillarSky :paused="paused || modal" />
+  <main class="pillar" :class="{ still: paused || modal || demoOpen }">
+    <PillarSky :paused="paused || modal || demoOpen" />
     <header>
       <a href="/"
         ><img
@@ -77,20 +101,28 @@ async function submit() {
           width="166"
           alt="Cloud of Worship"
       /></a>
-      <button
-        class="glass circle"
-        :aria-label="paused ? 'Play animation' : 'Pause animation'"
-        @click="paused = !paused"
-      >
-        <component :is="paused ? PhPlay : PhPause" weight="fill" :size="15" />
-      </button>
     </header>
     <section>
-      <PillarMorph :paused="paused || modal" @change="task = $event" />
+      <PillarMorph
+        :paused="paused || modal || demoOpen"
+        @change="task = $event"
+      />
       <h1
-        aria-label="Pillar, the agent that plans Sunday’s service, finds song lyrics, adds Bible verses and builds your slides."
+        aria-label="Pillar, agent that plans Sunday’s service, finds song lyrics, adds Bible verses and builds your slides."
       >
-        <span aria-hidden="true">Pillar, the agent that</span>
+        <span class="intro">
+          <span aria-hidden="true">Pillar,</span>
+          <button
+            class="demo-preview"
+            type="button"
+            aria-label="Play the Pillar demo"
+            @click="playDemo"
+          >
+            <img src="/videos/pillar-demo-poster.webp" alt="" />
+            <PhPlay weight="fill" />
+          </button>
+          <span aria-hidden="true">agent that</span>
+        </span>
         <span class="tasks" aria-hidden="true">
           <Transition name="swap">
             <span :key="task" class="task"
@@ -109,6 +141,31 @@ async function submit() {
         }}<PhArrowRight :size="21" weight="bold" />
       </button>
     </section>
+    <dialog
+      ref="demo"
+      class="demo-dialog"
+      aria-label="Pillar demo"
+      @close="stopDemo"
+      @click.self="demo.close()"
+    >
+      <video
+        ref="player"
+        src="/videos/pillar-demo-15s.mp4"
+        controls
+        playsinline
+        preload="none"
+        poster="/videos/pillar-demo-poster.webp"
+        aria-label="Pillar product demo"
+      />
+      <button
+        type="button"
+        class="close circle glass"
+        aria-label="Close demo"
+        @click="demo.close()"
+      >
+        <PhX :size="18" />
+      </button>
+    </dialog>
     <dialog
       ref="dialog"
       aria-labelledby="pillar-title"
@@ -262,6 +319,56 @@ h1 {
   margin: 26px 0 16px;
 }
 
+.intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.16em;
+  white-space: nowrap;
+}
+.demo-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 1.06em;
+  height: 0.65em;
+  border-radius: 0.14em;
+  border: 1px solid #e7c3ff80;
+  background: #4d2478;
+  color: white;
+}
+.demo-preview img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.78;
+}
+.demo-preview svg {
+  position: relative;
+  width: 0.21em;
+  height: 0.21em;
+  filter: drop-shadow(0 1px 4px #140822);
+}
+.demo-preview:hover img {
+  opacity: 1;
+}
+.demo-dialog {
+  width: min(88vw, 47svh);
+  overflow: hidden;
+  background: #10091b;
+}
+.demo-dialog video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9/16;
+  background: #10091b;
+}
+.demo-dialog .close {
+  z-index: 1;
+}
 .tasks {
   display: grid;
   place-items: center;
