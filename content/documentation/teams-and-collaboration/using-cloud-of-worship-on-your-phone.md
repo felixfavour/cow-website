@@ -4,14 +4,24 @@ seoTitle: "Control Slides from Your Phone"
 description: "Build slides, switch schedules and drive the projector at the media desk from a phone, without taking over anyone else's screen."
 category: "Teams & Collaboration"
 order: 4
-lastUpdated: "2026-09-16"
+lastUpdated: "2026-12-18"
 ---
 
-*Teams feature.*
+*Free for every plan.* Everything that is free on the laptop is free on the phone. Only driving another computer's screen is a **Teams** feature.
 
 Open `app.cloudofworship.com` on a phone and you get a full operator, laid out for a small screen. Not a viewer, not a remote with three buttons: the same Control Center, the same Quick Actions, the same schedule.
 
 This is for the moments that do not happen at the media desk. The pastor changes the closing song. A scripture is needed that was not in the plan. The person who knows the software is currently leading worship.
+
+## Your first Sunday
+
+A new phone signup gets a short first run:
+
+1. **Name this service.**
+2. **Add a worship song.** Search by title or a line you remember, and CoW splits it into slides.
+3. **Add a scripture.** Type a reference like John 3:16 and it becomes slides, verse by verse.
+
+It ends with **Sunday's ready**, once every slide has synced. Then send the schedule to the church laptop with **Email me the link**, or copy the link.
 
 ## The layout
 

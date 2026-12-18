@@ -4,7 +4,7 @@ seoTitle: "Keyboard Shortcuts"
 description: "The full shortcut sheet, grouped the same way as in-app: general, slide schedule, live and stage display, and slide styling."
 category: "Settings, Shortcuts & Offline"
 order: 1
-lastUpdated: "2026-09-03"
+lastUpdated: "2026-12-18"
 featured: true
 ---
 
@@ -20,6 +20,7 @@ Open the full reference sheet any time by pressing **`?`**, **Cmd/Ctrl + H**, or
 |----------|--------|
 | **Cmd/Ctrl + K** | Search actions, songs, scriptures, and anything else |
 | **`/`** | Jump to the quick actions search |
+| **Esc** | Close the dialog on top. With several open, each press closes one |
 | **`?`** | Open the shortcuts sheet |
 | **Cmd/Ctrl + Shift + S** | Open the schedules list |
 | **Cmd/Ctrl + ,** | Open app settings |

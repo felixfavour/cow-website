@@ -4,7 +4,7 @@ seoTitle: "Quick Actions Reference"
 description: "Every action available in the Quick Actions Pane, grouped by what it does, with the plan it needs."
 category: "The Control Center"
 order: 6
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-18"
 ---
 
 Actions marked **Teams** require a Teams subscription. Teams-only actions stay visible in the Quick Actions Pane rather than being hidden. Many of them open on the Free plan so you can try them, and ask you to upgrade only when you create the slide. See [Trying Teams features on Free](/docs/teams-and-collaboration/plans-free-vs-teams#trying-teams-features-on-free).
@@ -50,6 +50,7 @@ Actions marked **Teams** require a Teams subscription. Teams-only actions stay v
 | **Promote Slide to Live** | Push the selected slide to the live output | Free |
 | **Add Banners/Alert** | Notify your audience without disruption | Teams |
 | **Remove Alert** | Remove current alert | Teams |
+| **Add Overlay** | A name, clock, logo or line of text over the live slide. Rolling out gradually. See [Alerts and overlays](/docs/going-live/alerts-and-overlays) | Teams |
 
 Typing a duration such as *5 min countdown* offers instant actions for both the live output and the Stage Display. Stage clock actions appear on the presentation computer, not on the phone operator screen. See [Countdown timers](/docs/building-your-service/countdown-timers).
 

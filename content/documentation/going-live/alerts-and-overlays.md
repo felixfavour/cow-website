@@ -4,7 +4,7 @@ seoTitle: "Church Alerts & Lower-Third Overlays"
 description: "Put a scrolling alert or a lower-third overlay on screen without disturbing the slide underneath. Teams features."
 category: "Going Live"
 order: 6
-lastUpdated: "2026-11-11"
+lastUpdated: "2026-12-18"
 ---
 
 Sometimes you need to tell the room something without taking the lyrics or the sermon point off the screen: a parent needed at the children's church, a car blocking the gate, a reminder about the next event. Alerts and overlays sit **on top of** the live slide, so the service carries on underneath.
@@ -43,27 +43,44 @@ Search for **Remove Alert** in the Quick Actions Pane to clear the banner in one
 
 ## Overlays (Teams)
 
-An **overlay** shows a slide *on top of* the current live slide instead of replacing it. Use it for lower-thirds such as a speaker's name, a giving reminder, or a countdown to the next part of the service.
+::callout{type="note" title="Rolling out gradually"}
+This is the new overlays panel. It is being switched on for churches in stages. Until it reaches your church, you'll see the older alert panel and **Duplicate as Overlay** on text and countdown slides, with position and size under **Settings → Other Settings**.
+::
+
+An **overlay** sits on top of the live slide and stays put while slides change. Use it for a speaker's name, a clock, a countdown to the next part of the service, your logo or a standing reminder. Up to **4** can be on screen at once.
 
 ### Make an overlay
 
-Overlays are made from **text slides** (with the full-text or heading-and-subtitle layout) and **countdown slides**.
+1. Click **Add Overlay** in the [Quick Actions Pane](/docs/control-center/quick-actions-pane). Searching *lower third*, *name*, *clock* or *logo* finds it too.
+2. Choose a type:
 
-1. Create the slide first. See [Text slides](/docs/building-your-service/text-slides) or [Countdown timers](/docs/building-your-service/countdown-timers).
-2. Open the slide's **⋮** menu and choose **Duplicate as Overlay**.
+| Type | Use it for |
+|------|------------|
+| **Text** | A name and role, a welcome, a reminder |
+| **Clock** | The time, kept current. Add an optional label |
+| **Countdown** | Counts down to zero. Set the **Minutes** and an optional label such as *Starts in* |
+| **Logo** | Your church's logo in a corner. Upload an image, GIF or video |
+| **Alert** | A scrolling banner. Pick its **Edge** (**Top** or **Bottom**), **Speed** and **Alert colour** |
 
-### Show and clear an overlay
+3. Pick a **Style** for text, clock and countdown: **Card**, **Bar** or **Plain**.
+4. Under **Size and position**, choose where it sits on the screen and how big it is.
+5. Under **Show on**, choose the outputs: **Projector** (this is also your live stream), **Slides-only display** and **NDI**.
+6. Set **Hide by itself** if you want it to go away on its own: **Never**, **15 seconds**, **30 seconds**, **1 minute**, **2 minutes** or **5 minutes**. A new text overlay starts on **30 seconds**, since a name or welcome is said and gone. Every other type starts on **Never**.
+7. Click **Show on screen**. If it is already on screen, the button reads **Update on screen**.
 
-- **Double-click** the overlay slide in your schedule to show it, or select it and click **Show Overlay**.
-- Click the overlay in the live preview, or **Clear Overlay**, to take it off.
+Overlays you make are saved to **Your overlays**, so you can show them again with a click. The panel shows how many are up, for example *2 of 4 on screen*. An overlay saved while you're offline stays on this computer until you reconnect.
 
-### Overlay settings
+### Take an overlay down
 
-In **Settings → Other Settings**:
+Under the live preview an **On screen** tray lists every overlay that is up. Click the **×** on a chip to hide it, or **Clear all from live** in the panel. An eye-slash on a chip means it isn't on the projector.
 
-- **Position**: top left, top middle, top right, middle, bottom left, bottom middle or bottom right.
-- **Size** of the overlay box.
-- **Decorative overlay**: an optional seasonal effect, such as **Falling Snow**.
+### Logos with a see-through background
+
+After you upload a logo, **Remove background** can make one colour see-through, live on every output: **Off**, **Auto**, **Black**, **White** or **Green**. **Auto** reads the colour around the logo's edges. It works best on a plain background, and the preview shows what is removed.
+
+### Screen effects
+
+**Settings → Other Settings → Effects** keeps the optional **Screen effect**, such as **Falling Snow**. Overlay position and size now live on each overlay.
 
 ::callout{type="tip" title="Livestreaming?"}
 Alerts and overlays are part of the live output, so they also appear in [OBS or vMix](/docs/going-live/livestream-output-obs-vmix). Keep alerts meant only for the room short, or clear them before a stream segment.

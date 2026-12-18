@@ -4,7 +4,7 @@ seoTitle: "Settings Reference"
 description: "All eleven settings sections: profile, subscription, display, microphone, slides, backgrounds, blank screen, Bible versions, storage, performance and other."
 category: "Settings, Shortcuts & Offline"
 order: 2
-lastUpdated: "2026-11-20"
+lastUpdated: "2026-12-18"
 ---
 
 Open settings with **Cmd/Ctrl + ,**, the avatar menu, or the **Open App Settings** quick action. Eleven sections, and a twelfth in the desktop app:
@@ -27,7 +27,7 @@ Your plan, billing and payment method. If a payment has failed, a banner offers 
 **Let a team member's phone control this output** is on by default and is stored on that computer only. It lets someone on a phone pick this device and take slides live on the screen it is driving, but only while the live window is open here, and you can see who is controlling it above the slide schedule.
 
 ## NDI / Live Stream Settings
-*Desktop app only.* **NDI Live Output** with an **NDI quality** choice (see [NDI output](/docs/going-live/ndi-output)), and **Live stream (beta)** with **YouTube stream key**, **Stream when I go live**, **Audio source**, **Stream quality**, **Check before streaming** and **Send a test pattern instead** (rolling out gradually, see [Streaming to YouTube](/docs/going-live/streaming-to-youtube)).
+*Desktop app only.* **NDI live output** with an **NDI quality** choice (see [NDI output](/docs/going-live/ndi-output)), and **Live stream (beta)** with **YouTube stream key**, **Stream when I go live**, **Audio source**, **Stream quality**, **Check before streaming** and **Send a test pattern instead** (beta, see [Streaming to YouTube](/docs/going-live/streaming-to-youtube)).
 
 ## Microphone Settings
 **Active Microphone**, **Available Microphones**, **Use as default**. Shows **Microphone access denied** if the browser blocks it.

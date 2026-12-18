@@ -4,7 +4,7 @@ seoTitle: "Slide Backgrounds: Images & Video"
 description: "Add an image, video, colour or gradient behind a slide, tune blur and brightness, and pick how media fills the screen."
 category: "Building Your Service"
 order: 13
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-18"
 ---
 
 Click **Background** in the slide editor. Five sections:
@@ -22,6 +22,8 @@ Click **Background** in the slide editor. Five sections:
 Every picker for image, video, colour and gradient also has a **Transparent** choice. A transparent slide leaves its background empty, so the [livestream link](/docs/going-live/livestream-output-obs-vmix) in OBS or vMix passes through only your words and you can put them over your own video.
 
 **Fill types:** Fit · Stretch · Crop · Crop (Top) · Crop (Bottom)
+
+A background you pick or drop shows on the slide at once. An **Uploading** bar, with a percentage, shows on the slide card and in the editor's Background tab while it goes to the cloud. If it fails, the card says **Stayed behind** and offers **Retry**.
 
 ## Upload limits depend on your plan
 

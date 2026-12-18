@@ -1,8 +1,14 @@
 <template>
   <div class="page">
     <!-- HERO: pinned while the light horizon scrolls up over it -->
-    <div ref="stage" class="hero-stage relative h-[230svh] -mt-[60px] md:-mt-[76px]">
-      <section class="hero sticky top-0 h-[100svh] overflow-hidden bg-[#101010]" :class="{ entering, mounted }">
+    <div
+      ref="stage"
+      class="hero-stage relative h-[230svh] -mt-[60px] md:-mt-[76px]"
+    >
+      <section
+        class="hero sticky top-0 h-[100svh] overflow-hidden bg-[#101010]"
+        :class="{ entering, mounted }"
+      >
         <HeroSlideWall
           :clear-to="heroText"
           :progress="progress"
@@ -31,14 +37,21 @@
                     fill="currentColor"
                   />
                 </svg>
-                <span class="badge-text">Top-rated open source tool · {{ trustpilot.rating.toFixed(1) }} on Trustpilot</span>
-                <PhCaretRight class="badge-arrow" weight="bold" aria-hidden="true" />
+                <span class="badge-text"
+                  >Top-rated open source tool ·
+                  {{ trustpilot.rating.toFixed(1) }} on Trustpilot</span
+                >
+                <PhCaretRight
+                  class="badge-arrow"
+                  weight="bold"
+                  aria-hidden="true"
+                />
               </a>
             </div>
             <RevealText
               ref="heading"
               as="h1"
-              :lines="['Run your church', 'media projection easily']"
+              :lines="['Better sundays', 'usually start here']"
               by="words"
               effect="focus"
               immediate
@@ -60,7 +73,9 @@
                 />
               </div>
             </div>
-            <div class="exit-slot -mx-6 mt-[44px] px-6 pt-[8px] pb-[26px] -mb-[26px]">
+            <div
+              class="exit-slot -mx-6 mt-[44px] px-6 pt-[8px] pb-[26px] -mb-[26px]"
+            >
               <a
                 ref="cta"
                 :href="
@@ -133,7 +148,7 @@ const heroText = ref(null)
 const stage = ref(null)
 
 const subcopy =
-  "Your sub-1000 church congregation doesn't need overly complex software or overburdened volunteers."
+  "Your sub-1000 church congregation doesn't need overly complex software."
 
 // On load the headline, then the subtext, come into focus word by word (see
 // the delays and staggers on their RevealText).
@@ -189,7 +204,9 @@ const update = () => {
   const items = [badge.value, ...lines, subtext.value, cta.value]
   items.forEach((item, i) => {
     if (!item) return
-    const t = clamp01((progress.value - EXIT_START - i * EXIT_STAGGER) / EXIT_LENGTH)
+    const t = clamp01(
+      (progress.value - EXIT_START - i * EXIT_STAGGER) / EXIT_LENGTH
+    )
     const eased = t * t * (3 - 2 * t)
     item.style.transform = eased ? `translateY(${-118 * eased}%)` : ""
   })
@@ -248,7 +265,12 @@ useHead({
             operatingSystem: "Web browser, Windows",
             publisher: { "@id": `${SITE_URL}/#organization` },
             offers: [
-              { "@type": "Offer", name: "Starter", price: "0", priceCurrency: "USD" },
+              {
+                "@type": "Offer",
+                name: "Starter",
+                price: "0",
+                priceCurrency: "USD",
+              },
               {
                 "@type": "Offer",
                 name: "Teams",
@@ -285,7 +307,9 @@ onMounted(() => {
   mounted.value = true
   entranceTimer = setTimeout(() => (entering.value = false), ENTRANCE_MS)
   textTimer = setTimeout(() => (textSettled.value = true), TEXT_MS)
-  lines = heading.value ? [...heading.value.$el.querySelectorAll(".reveal-line-inner")] : []
+  lines = heading.value
+    ? [...heading.value.$el.querySelectorAll(".reveal-line-inner")]
+    : []
   update()
   window.addEventListener("scroll", onScroll, { passive: true })
   window.addEventListener("resize", onScroll)
@@ -417,7 +441,11 @@ onBeforeUnmount(() => {
   inset: 1px;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 55%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
   pointer-events: none;
 }
 .hero-badge:hover {

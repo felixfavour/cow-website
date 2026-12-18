@@ -4,7 +4,7 @@ seoTitle: "Add Videos & Images to Church Slides"
 description: "Display images, video or audio from your files, or embed a YouTube or Vimeo video."
 category: "Building Your Service"
 order: 6
-lastUpdated: "2026-11-18"
+lastUpdated: "2026-12-18"
 ---
 
 ![Media picker](https://media.cloudofworship.com/open/marketing/docs/media-upload.webp)
@@ -12,7 +12,7 @@ lastUpdated: "2026-11-18"
 **Add Media** has two tabs:
 
 - **Files**: drag and drop, paste from your file explorer, or click to browse images, video and audio.
-- **YouTube/Vimeo**: paste a video URL to embed. YouTube and Vimeo embeds are a **Teams** feature.
+- **YouTube/Vimeo**: paste a video URL to embed. YouTube and Vimeo embeds are a **Teams** feature. A paused embed starts when it reaches the live window.
 
 ::callout{type="warning" title="Add media ahead of the service"}
 Media is stored locally first and uploaded in the background. Adding a large video right before it's needed is risky. Add media ahead of the service where you can.

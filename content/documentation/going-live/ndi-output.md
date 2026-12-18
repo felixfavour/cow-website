@@ -4,7 +4,7 @@ seoTitle: "Send Slides over NDI"
 description: "Publish the live display as an NDI source on your local network, so OBS, vMix, TriCaster or any NDI receiver can pick up your slides without a capture card."
 category: "Going Live"
 order: 8
-lastUpdated: "2026-12-06"
+lastUpdated: "2026-12-19"
 ---
 
 *Free feature. Desktop app only.*
@@ -25,17 +25,21 @@ The desktop app currently ships for **Windows** only, so NDI output is a Windows
 
 ## Turning it on
 
-1. Open **Settings → NDI / Live Stream Settings → NDI Live Output**.
+1. Open **Settings → NDI / Live Stream Settings**. The **NDI live output** section is at the top.
 2. Switch on **Broadcast live output over NDI**.
 3. Open the live display. Broadcasting starts as soon as the live window opens, and stops when you close it.
 
 If the live window is not open yet when you flip the toggle, you will see *"NDI will start with the live window"*. That is expected. Open the live display and it begins on its own.
+
+![The NDI live output section: Broadcast live output over NDI, NDI quality and the broadcast status](/images/guide/ndi-live-stream-settings.webp)
 
 In your receiver, look for a source named **CoW Live Output** on the sending computer.
 
 ::callout{type="tip" title="The preference stays on this machine"}
 **Broadcast live output over NDI** is stored on that computer only. It never syncs to your account or to your teammates, so turning it on at the church laptop will not turn it on for someone at home.
 ::
+
+On Windows, NDI is drawn inside the app, so a camera in a [slide pair](/docs/building-your-service/slide-pairs) shows on NDI and in your live preview at the same time. With no receiver connected, NDI slows to one frame a second.
 
 ## Choose the quality
 

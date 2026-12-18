@@ -37,4 +37,5 @@ Any slide can also be flagged as an **overlay** (via **⋮ → Duplicate as Over
 - [Camera slides](/docs/building-your-service/camera-slides)
 - [Slide pairs](/docs/building-your-service/slide-pairs)
 - [Slide templates](/docs/building-your-service/slide-templates)
+- [Pillar](/docs/building-your-service/pillar): build slides by chatting
 - [Importing slides from a PDF](/docs/building-your-service/importing-slides-from-pdf)
