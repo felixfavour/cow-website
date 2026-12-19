@@ -3,10 +3,13 @@
     <!-- HERO -->
     <div class="inner !max-w-[1400px] pt-4 md:pt-8">
       <div
-        class="relative overflow-hidden rounded-[28px] md:rounded-[32px] bg-gradient-to-br from-purple-50 via-white to-[#FFE9E8] border border-purple-100/60 px-5 py-12 md:py-20 text-center"
+        class="relative rounded-[28px] md:rounded-[32px] bg-gradient-to-br from-purple-50 via-white to-[#FFE9E8] border border-purple-100/60 px-5 py-12 md:py-20 text-center"
       >
-        <div class="pointer-events-none absolute -top-24 -left-16 w-72 h-72 rounded-full bg-purple-200/40 blur-3xl" aria-hidden="true" />
-        <div class="pointer-events-none absolute -bottom-28 -right-10 w-80 h-80 rounded-full bg-[#FF8980]/20 blur-3xl" aria-hidden="true" />
+        <!-- Clip the blobs here, not on the card, so the search dropdown can extend past the card -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]" aria-hidden="true">
+          <div class="absolute -top-24 -left-16 w-72 h-72 rounded-full bg-purple-200/40 blur-3xl" />
+          <div class="absolute -bottom-28 -right-10 w-80 h-80 rounded-full bg-[#FF8980]/20 blur-3xl" />
+        </div>
 
         <div class="relative max-w-[760px] mx-auto">
           <div class="secondary-font text-md lg:text-lg text-[#C94136] font-bold mb-3">Help Center</div>

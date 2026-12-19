@@ -176,13 +176,25 @@ const describe = (id: string) => {
   return { href, article, category }
 }
 
+const SNIPPET_LENGTH = 130
+
+// Cut on word boundaries at both ends so a result never starts or stops mid-word.
 const snippetFor = (content: string, words: string[]) => {
   if (!content) return ''
   const lower = content.toLowerCase()
   const idx = Math.min(...words.map((w) => lower.indexOf(w)).filter((i) => i >= 0), Number.POSITIVE_INFINITY)
-  if (!Number.isFinite(idx)) return content.slice(0, 140)
-  const start = Math.max(0, idx - 50)
-  return (start > 0 ? '…' : '') + content.slice(start, start + 150).trim()
+  let start = Number.isFinite(idx) ? Math.max(0, idx - 40) : 0
+  if (start > 0) {
+    const space = content.indexOf(' ', start)
+    if (space !== -1 && space < idx) start = space + 1
+  }
+  let end = start + SNIPPET_LENGTH
+  if (end < content.length) {
+    const space = content.lastIndexOf(' ', end)
+    if (space > start) end = space
+  }
+  const text = content.slice(start, end).trim()
+  return (start > 0 ? '…' : '') + text + (end < content.length ? '…' : '')
 }
 
 const results = computed<SearchResult[]>(() => {

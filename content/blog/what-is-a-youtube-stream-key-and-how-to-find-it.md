@@ -4,6 +4,7 @@ seoTitle: "What Is a YouTube Stream Key? How to Find, Copy and Reset It"
 docs: "/docs/going-live/streaming-to-youtube"
 author: Favour Felix
 author_img: /images/author/favour.jpeg
+cover: /images/blog/youtube-studio-stream-key.webp
 created: December 16, 2026 9:00 AM UTC
 updated: December 16, 2026 9:00 AM UTC
 paragraph: "Your YouTube stream key tells YouTube which channel your church service belongs to. Here is where to find it, how to keep it safe and what to do if it leaks."
