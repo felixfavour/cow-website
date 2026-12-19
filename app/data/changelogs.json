@@ -1,5 +1,28 @@
 [
   {
+    "version": "v1.5.12",
+    "title": "Version Devotion",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 18, 2026",
+    "description": "Refresh the Windows installer and stream health display",
+    "changes": [
+      "Refresh the Windows installer and stream health display",
+      "Reduce Pillar photo memory use and track processing timeouts",
+      "Show several overlays at once from a saved library, with styles, colour keying and the on-screen tray, on every output",
+      "Save a stream key per destination so a YouTube key is never sent to Facebook or a custom server",
+      "Give Pillar a voice bar in place of the waveform and keep a history of its drafts",
+      "Let the desktop stream go to Facebook or any RTMP server, not only YouTube",
+      "Explain each stream bar readout on hover, show how long the stream has run, and open live streaming to every desktop church",
+      "Stop the search shimmer and thumbnail backdrop filters from repainting the operator window",
+      "Encode Windows streams on the GPU and bring the audio mixer to Windows",
+      "Start a paused YouTube or Vimeo embed on the live window and let the live output panel grow wider",
+      "Link the stream key guide from the stream key setting",
+      "Keep desktop streams steady on a slow upload and close the live window cleanly",
+      "Keep the mobile first-run card above the bottom bar",
+      "Let pillar change setlists, run alerts, stage countdowns and new schedules, and ask before editing the live slide"
+    ]
+  },
+  {
     "version": "v1.5.11",
     "title": "Version Stewardship",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
