@@ -1,55 +1,71 @@
 ---
 title: "Alerts & Overlays"
 seoTitle: "Church Alerts & Lower-Third Overlays"
-description: "Put a scrolling alert or a lower-third overlay on screen without disturbing the slide underneath. Teams features."
+description: "Put a scrolling alert or an overlay such as a name, clock, timer or logo on screen without disturbing the slide underneath. Teams features."
 category: "Going Live"
 order: 6
-lastUpdated: "2026-12-18"
+lastUpdated: "2026-12-20"
 ---
 
 Sometimes you need to tell the room something without taking the lyrics or the sermon point off the screen: a parent needed at the children's church, a car blocking the gate, a reminder about the next event. Alerts and overlays sit **on top of** the live slide, so the service carries on underneath.
 
+::callout{type="note" title="Rolling out gradually"}
+Alerts and overlays now share one panel, **Add Overlay**. It is being switched on for churches in stages. Until it reaches your church, you'll see the older **Add Banners/Alert** panel, described at the end of the alerts section, and **Duplicate as Overlay** on text and countdown slides.
+::
+
 | | Alert | Overlay |
 |---|-------|---------|
-| **Looks like** | A coloured banner that scrolls across the top or bottom | A text or countdown box placed anywhere on screen, like a lower-third |
-| **Made from** | The **Add Banners/Alert** panel | An existing text or countdown slide |
-| **Best for** | Short, urgent notices | Speaker names, a countdown to the next segment, a standing reminder |
+| **Looks like** | A coloured banner that scrolls across the top or bottom | A text, clock, timer or logo box placed anywhere on screen, like a lower-third |
+| **Made in** | **Add Banners/Alert**, which opens **Add Overlay** on **Alert** | **Add Overlay** |
+| **Best for** | Short, urgent notices | Speaker names, a timer to the next segment, your logo, a standing reminder |
 | **Plan** | Teams | Teams |
 
-Free churches can open the alert panel to try it; sending an alert live needs [Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
+Free churches can open the panel to try it; showing something live needs [Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
 
 ## Alerts (Teams)
 
-![Alert configuration](https://media.cloudofworship.com/open/marketing/docs/alert-form.webp)
+An alert is one of the overlay types, so it is made in the same panel and counts toward the **4** overlays that can be on screen at once.
+
+![The Add Overlay panel on Alert, with the edge, speed and colour options, Show on, Hide by itself and the Show on screen button](/images/guide/alert-panel.webp)
 
 ### Send an alert
 
-1. Click **Add Banners/Alert** in the [Quick Actions Pane](/docs/control-center/quick-actions-pane).
-2. Pick a **Banner color**.
-3. Choose an **Alert position**: **Top** or **Bottom**.
-4. Type **Your alert content**.
-5. Set the scroll **Speed** with the slider, from **Slow** to **Fast**.
-6. Click **Send alert to LIVE**.
+1. Click **Add Banners/Alert** in the [Quick Actions Pane](/docs/control-center/quick-actions-pane). The panel opens on **Alert**. You can also click **Add Overlay** and pick **Alert**.
+2. Type **Your alert**, up to 280 characters.
+3. Open **Edge, speed and colour**. Choose **Top** or **Bottom** for the **Edge**, set the **Speed** from **Slow** to **Fast**, and pick an **Alert colour**. The colours are deep tones, so white words stay easy to read.
+4. Under **Show on**, choose the outputs: **Projector** (this is also your live stream), **Slides-only display** and **NDI**.
+5. Set **Hide by itself** if you want it to clear on its own: **Never**, **15 seconds**, **30 seconds**, **1 minute**, **2 minutes** or **5 minutes**. An alert starts on **Never**.
+6. Click **Show on screen**. Click **Save** instead to keep it for later without showing it.
 
-The alert scrolls across the [Live Display](/docs/going-live/opening-the-live-display) over whatever slide is showing.
+The alert scrolls across the [Live Display](/docs/going-live/opening-the-live-display) over whatever slide is showing. Its chip appears in the **On screen** tray under the live preview.
 
-### The alert schedule
+### Send an alert again
 
-Alerts you've sent are kept in an **Alert schedule** at the top of the panel, so you can send the same notice again with one click instead of retyping it. Only one alert is live at a time, marked with the live dot. The counter shows how many you've saved out of your limit of 30.
+Alerts you show or save are kept in **Your overlays** at the top of the panel, marked **LIVE** while they're up. Click one to show it again, or the pencil to change it, instead of retyping. The panel shows how many are up, for example *1 of 4 on screen*.
 
 ### Remove an alert
 
-Search for **Remove Alert** in the Quick Actions Pane to clear the banner in one click.
+- Click the **×** on its chip in the **On screen** tray.
+- Click **Clear all from live** in the panel. This takes down every overlay.
+- Search for **Remove Alert** in the Quick Actions Pane. This clears alerts only.
+
+### The older alert panel
+
+Until the new panel reaches your church, **Add Banners/Alert** opens the older panel instead:
+
+1. Pick a **Banner color** and an **Alert position**, **Top** or **Bottom**.
+2. Type **Your alert content** and set the **Speed**.
+3. Click **Send alert to LIVE**.
+
+Alerts you've sent are kept in an **Alert schedule** at the top, so you can send one again with a click. Only one alert is live at a time, marked with the live dot. The counter shows how many you've saved out of your limit of 30. **Remove Alert** clears the banner.
 
 ## Overlays (Teams)
 
-::callout{type="note" title="Rolling out gradually"}
-This is the new overlays panel. It is being switched on for churches in stages. Until it reaches your church, you'll see the older alert panel and **Duplicate as Overlay** on text and countdown slides, with position and size under **Settings → Other Settings**.
-::
-
-An **overlay** sits on top of the live slide and stays put while slides change. Use it for a speaker's name, a clock, a countdown to the next part of the service, your logo or a standing reminder. Up to **4** can be on screen at once.
+An **overlay** sits on top of the live slide and stays put while slides change. Use it for a speaker's name, a clock, a timer to the next part of the service, your logo or a standing reminder. Up to **4** can be on screen at once.
 
 ### Make an overlay
+
+![The Add Overlay panel on Text, with Your overlays, the five types and the three styles](/images/guide/overlay-panel.webp)
 
 1. Click **Add Overlay** in the [Quick Actions Pane](/docs/control-center/quick-actions-pane). Searching *lower third*, *name*, *clock* or *logo* finds it too.
 2. Choose a type:
@@ -58,11 +74,11 @@ An **overlay** sits on top of the live slide and stays put while slides change. 
 |------|------------|
 | **Text** | A name and role, a welcome, a reminder |
 | **Clock** | The time, kept current. Add an optional label |
-| **Countdown** | Counts down to zero. Set the **Minutes** and an optional label such as *Starts in* |
+| **Timer** | Counts down to zero. Set the **Minutes** and an optional label such as *Starts in* |
 | **Logo** | Your church's logo in a corner. Upload an image, GIF or video |
-| **Alert** | A scrolling banner. Pick its **Edge** (**Top** or **Bottom**), **Speed** and **Alert colour** |
+| **Alert** | A scrolling banner. See [Alerts](#alerts-teams) above |
 
-3. Pick a **Style** for text, clock and countdown: **Card**, **Bar** or **Plain**.
+3. Pick a **Style** for text, clock and timer: **Card**, **Bar** or **Plain**.
 4. Under **Size and position**, choose where it sits on the screen and how big it is.
 5. Under **Show on**, choose the outputs: **Projector** (this is also your live stream), **Slides-only display** and **NDI**.
 6. Set **Hide by itself** if you want it to go away on its own: **Never**, **15 seconds**, **30 seconds**, **1 minute**, **2 minutes** or **5 minutes**. A new text overlay starts on **30 seconds**, since a name or welcome is said and gone. Every other type starts on **Never**.

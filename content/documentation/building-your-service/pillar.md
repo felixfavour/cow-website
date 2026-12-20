@@ -39,7 +39,7 @@ Pillar can:
 | **Add text, countdown, interlude and time slides** | Including video slides |
 | **Change what is already there** | Swap a song, change the words on a text slide or an interlude's heading, restyle a slide with a [template](/docs/building-your-service/slide-templates), or move slides |
 | **Build and change setlists** | Add, remove or reorder songs in a setlist |
-| **Run alerts and stage countdowns** | An alert can go on the congregation's screen now, or be saved in Alerts for you to send. A stage countdown shows on the Stage Display only |
+| **Run alerts and stage countdowns** | An alert can go on the congregation's screen now, or be saved in **Your overlays** for you to show (in **Alerts** on the older panel). A stage countdown shows on the Stage Display only |
 | **Start a new schedule** | Empty, and it opens in place of the current one. Free churches keep to the schedule limit |
 | **Answer how-to questions** | It searches the help docs |
 
