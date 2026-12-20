@@ -1,5 +1,19 @@
 [
   {
+    "version": "v1.5.13",
+    "title": "Version Humility",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 19, 2026",
+    "description": "Stop desktop checkout failing without a Paystack key, and tidy mobile schedule templates",
+    "changes": [
+      "Stop desktop checkout failing without a Paystack key, and tidy mobile schedule templates",
+      "Turn the Pillar send arrow into a paper plane when there's something to send",
+      "Lighter quick action icons and smoother live bar and button changes",
+      "Add a top banner for promos and renewal reminders, and date the Christmas splash",
+      "Show photo previews in Pillar and open new chats instantly"
+    ]
+  },
+  {
     "version": "v1.5.12",
     "title": "Version Devotion",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
