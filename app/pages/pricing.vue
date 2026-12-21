@@ -36,13 +36,20 @@
         </div>
         <p class="sr-only">{{ bothPrices }}</p>
 
-        <div class="compare mt-[3px] overflow-hidden rounded-[24px] bg-white md:rounded-[36px]" role="table" aria-label="Compare plans">
+        <!-- With three plans the table scrolls sideways on a phone rather than squeezing. -->
+        <div class="compare-scroll mt-[3px]" :class="{ wide: plans.length > 2 }">
+        <div
+          class="compare overflow-hidden rounded-[24px] bg-white md:rounded-[36px]"
+          :style="{ '--plans': plans.length }"
+          role="table"
+          aria-label="Compare plans"
+        >
           <!-- Plan names -->
           <div class="row head" role="row">
             <div class="cell label hidden md:flex" role="columnheader">
               <span class="label-text mt-auto">What’s included</span>
             </div>
-            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="columnheader">
+            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams, plus: plan.plus }" role="columnheader">
               <span
                 v-if="plan.teams"
                 class="badge mb-[6px] rounded-full bg-[#E5CBFF] px-[7px] py-[3px] text-[11px] font-medium uppercase leading-[16px] tracking-[0.04em] text-[#8A41C9]"
@@ -51,7 +58,10 @@
               </span>
               <span class="plan-name font-bold text-[#1A1F2E]">{{ plan.name }}</span>
               <span class="mt-1 max-w-[280px] text-[14px] leading-[1.25] text-[#1A1F2E] md:text-[16px]">
-                {{ plan.description }}
+                <template v-for="(part, k) in withPillarLink(plan.description)" :key="k"
+                  ><NuxtLink v-if="part.link" to="/pillar" class="pillar-link">{{ part.text }}</NuxtLink
+                  ><template v-else>{{ part.text }}</template></template
+                >
               </span>
             </div>
           </div>
@@ -61,7 +71,7 @@
             <div class="cell label hidden md:flex" role="rowheader">
               <span class="label-text my-auto">Plan</span>
             </div>
-            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams }" role="cell">
+            <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams, plus: plan.plus }" role="cell">
               <div class="price-box">
                 <Transition name="price" mode="out-in">
                   <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]">
@@ -90,21 +100,27 @@
               <span class="label-text">{{ group.label }}</span>
             </div>
             <div
-              v-for="(items, p) in group.plans"
-              :key="p"
+              v-for="(plan, p) in plans"
+              :key="plan.key"
               class="cell features"
-              :class="{ teams: p === 1 }"
+              :class="{ teams: plan.teams, plus: plan.plus }"
               role="cell"
             >
-              <span class="sr-only">{{ plans[p].name }}:</span>
+              <span class="sr-only">{{ plan.name }}:</span>
               <ul class="flex flex-col gap-[18px] md:gap-5">
-                <li v-for="item in items" :key="item" class="flex items-start gap-[10px] md:gap-4">
+                <li v-for="item in group.plans[p]" :key="item" class="flex items-start gap-[10px] md:gap-4">
                   <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
-                  <span>{{ item }}</span>
+                  <span>
+                    <template v-for="(part, k) in withPillarLink(item)" :key="k"
+                      ><NuxtLink v-if="part.link" to="/pillar" class="pillar-link">{{ part.text }}</NuxtLink
+                      ><template v-else>{{ part.text }}</template></template
+                    >
+                  </span>
                 </li>
               </ul>
             </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -167,8 +183,18 @@ import pricing from "~/data/pricing.json"
 useOgCard("pricing")
 
 const { mergeUtmsIntoUrl } = useUtm()
-const { cycle, cycles, symbol, price, bothPrices, planUrl, usdMonthlyLabel } =
-  useTeamsPrice("pricing_table")
+const {
+  cycle,
+  cycles,
+  symbol,
+  price,
+  bothPrices,
+  planUrl,
+  usdMonthlyLabel,
+  hasPlus,
+  plusPrice,
+  plusUrl,
+} = useTeamsPrice("pricing_table")
 
 // The price in the description is the live one from the billing API. Until the
 // plans load (a crawler that doesn't run scripts, or a refused server fetch)
@@ -196,6 +222,13 @@ useSeoMeta({
 })
 
 
+// "Pillar" in a plan or feature line links to its page.
+const withPillarLink = (text) =>
+  text
+    .split(/(Pillar)/)
+    .filter(Boolean)
+    .map((part) => ({ text: part, link: part === "Pillar" }))
+
 const plans = computed(() => [
   {
     key: "starter",
@@ -214,15 +247,49 @@ const plans = computed(() => [
     price: price.value,
     url: planUrl.value,
   },
+  // Only while the API lists Plus, which it does while the Plus checkout
+  // switch is on.
+  ...(hasPlus.value
+    ? [
+        {
+          key: "plus",
+          plus: true,
+          name: "Teams Plus",
+          description:
+            "For churches that want the most from Pillar, with more people and more storage.",
+          price: plusPrice.value,
+          url: plusUrl.value,
+        },
+      ]
+    : []),
 ])
 
-// What each plan includes, Starter first. Teams lists only what it adds.
-const groups = [
+// What each plan includes: Starter, Teams, then Teams Plus. Teams and Plus list
+// only what they add. The Plus list only shows while Plus is on sale.
+const groups = computed(() => [
   {
     label: "Best for",
     plans: [
       ["Churches with a single steward"],
       ["Churches needing collaboration tools for multiple stewards"],
+      ["Churches that want the most from Pillar, with more people and more storage"],
+    ],
+  },
+  {
+    label: "Pillar & Streaming",
+    plans: [
+      ["Livestream URL for OBS or vMix (5 sessions)"],
+      [
+        "Everything in Starter plus",
+        "Pillar, your planning partner",
+        "Livestream URL for OBS or vMix, including to YouTube, with no session limit",
+      ],
+      [
+        "Everything in Teams plus",
+        "Pillar at full strength, with a bigger allowance",
+        "Turn photos of your notes into slides with Pillar",
+        "Go live on YouTube straight from Cloud of Worship, with no other software",
+      ],
     ],
   },
   {
@@ -239,6 +306,10 @@ const groups = [
         "Everything in Starter plus",
         "Sermon transcription with voice commands (3 hours a week, unused minutes roll over)",
       ],
+      [
+        "Everything in Teams plus",
+        "Sermon transcription with voice commands (6 hours a week)",
+      ],
     ],
   },
   {
@@ -254,6 +325,7 @@ const groups = [
         "Access growing library (12,000+ songs)",
         "Create dynamic text slides",
       ],
+      ["Everything in Teams"],
     ],
   },
   {
@@ -275,6 +347,7 @@ const groups = [
         "Dynamic countdown slides",
         "Stage display with service timer",
       ],
+      ["Everything in Teams"],
     ],
   },
   {
@@ -283,12 +356,12 @@ const groups = [
       ["Real-time sync", "Up to 5 service schedules"],
       [
         "Everything in Starter plus",
-        "Workspace invitations for team members",
+        "Workspace invitations for up to 8 people",
         "Live editing across multiple devices",
         "Mobile operator app for phones and tablets",
         "Unlimited service schedules",
-        "Livestream URL for OBS, vMix & streaming software",
       ],
+      ["Everything in Teams plus", "Up to 12 people in your workspace (8 on Teams)"],
     ],
   },
   {
@@ -304,9 +377,10 @@ const groups = [
         "Free storage (up to 500MB)",
       ],
       ["Everything in Starter plus", "Slide templates", "Free storage up to 10GB"],
+      ["Everything in Teams plus", "Free storage up to 20GB"],
     ],
   },
-]
+])
 
 onMounted(() => {
   if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
@@ -358,7 +432,7 @@ onMounted(() => {
    other under it. Wider: the names get a column of their own on the left. */
 .row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--plans, 2), minmax(0, 1fr));
   border-top: 1px solid rgba(26, 31, 46, 0.1);
 }
 .row.head {
@@ -366,9 +440,26 @@ onMounted(() => {
 }
 @media (min-width: 768px) {
   .row {
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.78fr) repeat(var(--plans, 2), minmax(0, 1fr));
   }
 }
+/* Three plans: on a phone the table scrolls sideways instead of squeezing. */
+.compare-scroll.wide {
+  overflow-x: auto;
+  border-radius: 24px;
+}
+.compare-scroll.wide .compare {
+  min-width: 640px;
+}
+@media (min-width: 768px) {
+  .compare-scroll.wide {
+    overflow-x: visible;
+  }
+  .compare-scroll.wide .compare {
+    min-width: 0;
+  }
+}
+
 
 .cell {
   display: flex;
@@ -407,6 +498,19 @@ onMounted(() => {
 }
 .row.tinted .cell.teams {
   background: #f8edff;
+}
+/* Teams Plus is white, so Teams stays the one lavender column. */
+.plus,
+.row.tinted .cell.plus {
+  background: #fff;
+}
+.pillar-link {
+  text-decoration: underline;
+  text-decoration-color: rgba(138, 65, 201, 0.6);
+  text-underline-offset: 3px;
+}
+.pillar-link:hover {
+  color: #8a41c9;
 }
 /* The group name sits on the white (or tint), not on the lavender. */
 .row .cell.label {

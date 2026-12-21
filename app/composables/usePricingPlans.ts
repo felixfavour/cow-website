@@ -19,7 +19,9 @@ export const usePricingPlans = () => {
         process.env.NUXT_PUBLIC_API_URL || "https://api.cloudofworship.com"
 
       try {
-        const response = await fetch(`${apiUrl}/api/v1/billing/plans`, {
+        // Asks for Plus as well. The API lists it only while the Plus checkout
+        // switch is on, so asking is safe when it is off: Teams comes back alone.
+        const response = await fetch(`${apiUrl}/api/v1/billing/plans?tiers=teams_plus`, {
           // Browsers ignore this and send their own Origin.
           headers: import.meta.server
             ? { Origin: "https://cloudofworship.com" }
