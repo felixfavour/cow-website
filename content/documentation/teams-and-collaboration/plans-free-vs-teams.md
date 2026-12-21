@@ -31,7 +31,7 @@ lastUpdated: "2026-11-18"
 | **Livestream URL (OBS / vMix)** | 5 sessions | Unlimited |
 | **Stage Display and stage display link** | — | ✅ |
 | **Using CoW on a phone** | — | ✅ |
-| **Cloud storage** | 100 MB | 5 GB |
+| **Cloud storage** | 500 MB | 10 GB |
 | **Background image upload** | 3 MB | 10 MB |
 | **Background video upload** | 250 MB | Unlimited |
 

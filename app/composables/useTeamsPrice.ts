@@ -1,6 +1,8 @@
 // The Teams price as the home page and /pricing show it: from the billing API,
 // in naira in Nigeria, pounds in the UK and dollars elsewhere, monthly or
-// annual. Until the plans load, the design's $10 stands in.
+// annual. Nothing here is hard-coded: until the plans load there is no price
+// to show, because any stand-in would be wrong the moment a billing switch
+// changes what the API returns.
 //
 // `medium` is the utm_medium on the sign-up link, so each page keeps its own.
 
@@ -29,7 +31,7 @@ export const useTeamsPrice = (medium: string) => {
   const discount = computed(() => {
     const monthly = planFor(false)
     const yearly = planFor(true)
-    if (!monthly || !yearly) return "10% off"
+    if (!monthly || !yearly) return null
     const off = Math.round(
       ((amountOf(monthly) * 12 - amountOf(yearly)) / (amountOf(monthly) * 12)) * 100
     )
@@ -61,13 +63,7 @@ export const useTeamsPrice = (medium: string) => {
   // Annual shows what it comes to per month, with the yearly total underneath.
   const priceFor = (yearly: boolean) => {
     const plan = planFor(yearly)
-    if (!plan) {
-      return {
-        whole: yearly ? "$9" : "$10",
-        cents: "",
-        billed: yearly ? "Billed annually at $108" : "Billed monthly",
-      }
-    }
+    if (!plan) return { whole: "…", cents: "", billed: "" }
     if (yearly) {
       return {
         ...split(amountOf(plan) / 12),
@@ -81,12 +77,26 @@ export const useTeamsPrice = (medium: string) => {
   // Only one billing period shows at a time, so both are spelled out for
   // screen readers and crawlers, who never press the toggle.
   const bothPrices = computed(() => {
+    if (!planFor(false) || !planFor(true)) return ""
     const amount = (p: { whole: string; cents: string }) =>
       p.cents ? `${p.whole}.${p.cents}` : p.whole
     const monthly = priceFor(false)
     const yearly = priceFor(true)
     return `Teams plan: ${amount(monthly)} a month, billed monthly, or ${amount(yearly)} a month, ${yearly.billed.toLowerCase()}.`
   })
+
+  // The monthly Teams price in dollars, for page descriptions and structured
+  // data, which stay in one currency whoever is reading. Null until the plans
+  // load, so callers leave the number out rather than guess it.
+  const usdMonthly = computed(() => {
+    const plan = (plans.value as Plan[] | null)?.find(
+      (p) => p.currency === "USD" && !isYearly(p)
+    )
+    return plan ? amountOf(plan) : null
+  })
+  const usdMonthlyLabel = computed(() =>
+    usdMonthly.value === null ? null : `$${usdMonthly.value.toFixed(2)}`
+  )
 
   const planUrl = computed(() => {
     const plan = planFor(cycle.value === 1)
@@ -114,5 +124,5 @@ export const useTeamsPrice = (medium: string) => {
     )
   })
 
-  return { cycle, cycles, symbol, price, bothPrices, planUrl }
+  return { cycle, cycles, symbol, price, bothPrices, planUrl, usdMonthly, usdMonthlyLabel }
 }

@@ -163,8 +163,23 @@
 import { PhSealCheck } from "@phosphor-icons/vue"
 import pricing from "~/data/pricing.json"
 
-const description =
-  "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. Teams adds collaboration from $24.99 a month. Compare plans."
+
+useOgCard("pricing")
+
+const { mergeUtmsIntoUrl } = useUtm()
+const { cycle, cycles, symbol, price, bothPrices, planUrl, usdMonthlyLabel } =
+  useTeamsPrice("pricing_table")
+
+// The price in the description is the live one from the billing API. Until the
+// plans load (a crawler that doesn't run scripts, or a refused server fetch)
+// it says nothing about price rather than a number that may be stale.
+const description = computed(
+  () =>
+    "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. " +
+    (usdMonthlyLabel.value
+      ? `Teams adds collaboration from ${usdMonthlyLabel.value} a month. Compare plans.`
+      : "Teams adds collaboration for your whole team. Compare plans.")
+)
 
 useHead({
   title: "Pricing: Free Church Presentation Software | Cloud of Worship",
@@ -180,10 +195,6 @@ useSeoMeta({
   ogLocale: "en_US",
 })
 
-useOgCard("pricing")
-
-const { mergeUtmsIntoUrl } = useUtm()
-const { cycle, cycles, symbol, price, bothPrices, planUrl } = useTeamsPrice("pricing_table")
 
 const plans = computed(() => [
   {
@@ -290,9 +301,9 @@ const groups = [
         "Community access",
         "Auto-sync with cloud",
         "Frequent updates",
-        "Free storage (up to 100MB)",
+        "Free storage (up to 500MB)",
       ],
-      ["Everything in Starter plus", "Slide templates", "Free storage up to 5GB"],
+      ["Everything in Starter plus", "Slide templates", "Free storage up to 10GB"],
     ],
   },
 ]

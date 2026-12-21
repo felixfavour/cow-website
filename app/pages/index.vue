@@ -141,7 +141,6 @@
 
 <script setup>
 import { PhCaretRight } from "@phosphor-icons/vue"
-import pricing from "~/data/pricing.json"
 import { trustpilot } from "~/data/trustpilot"
 const { mergeUtmsIntoUrl } = useUtm()
 const heroText = ref(null)
@@ -226,9 +225,30 @@ const seoDescription =
   "Free, browser-based presentation software for churches under 1,000. Put scripture, songs, hymns and videos on screen in seconds, even when the Wi-Fi drops."
 
 const SITE_URL = "https://cloudofworship.com"
-const teamsMonthly = String(pricing.plans.teams.prices.USD)
+// The Teams price in the structured data is the live one from the billing API.
+// Until it loads the Teams offer is left out, because an offer needs a price
+// and a guessed one would go stale when a billing switch changes it.
+const { usdMonthly } = useTeamsPrice("home_pricing")
+const teamsOffer = computed(() => {
+  if (usdMonthly.value === null) return []
+  const price = String(usdMonthly.value)
+  return [
+    {
+      "@type": "Offer",
+      name: "Teams",
+      price,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        unitCode: "MON",
+      },
+    },
+  ]
+})
 
-useHead({
+useHead(() => ({
   title: seoTitle,
   script: [
     {
@@ -271,25 +291,14 @@ useHead({
                 price: "0",
                 priceCurrency: "USD",
               },
-              {
-                "@type": "Offer",
-                name: "Teams",
-                price: teamsMonthly,
-                priceCurrency: "USD",
-                priceSpecification: {
-                  "@type": "UnitPriceSpecification",
-                  price: teamsMonthly,
-                  priceCurrency: "USD",
-                  unitCode: "MON",
-                },
-              },
+              ...teamsOffer.value,
             ],
           },
         ],
       }),
     },
   ],
-})
+}))
 useSeoMeta({
   title: seoTitle,
   ogTitle: seoTitle,

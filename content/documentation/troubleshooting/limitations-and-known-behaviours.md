@@ -43,7 +43,7 @@ Changing default font, size or alignment won't restyle slides you already create
 
 ## Upload size caps
 
-Free: images up to **3 MB**, videos up to **250 MB**, **100 MB** total cloud storage. Teams: **10 MB** images, unlimited video size, **5 GB** storage. Watch your usage in **Settings → Storage Settings**.
+Free: images up to **3 MB**, videos up to **250 MB**, **500 MB** total cloud storage. Teams: **10 MB** images, unlimited video size, **10 GB** storage. Watch your usage in **Settings → Storage Settings**.
 
 ## Media uploads in the background
 

@@ -314,7 +314,7 @@ const freePlan = {
     "Growing community",
     "Auto-sync with cloud",
     "Frequent updates (view changelog)",
-    "Free storage (up to 100MB)",
+    "Free storage (up to 500MB)",
   ],
   highlighted: false,
   isFree: true,

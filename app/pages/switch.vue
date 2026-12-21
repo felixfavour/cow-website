@@ -231,7 +231,11 @@ const moves = [
   },
 ]
 
-const faqs = [
+// The price in the plan answer is the live one from the billing API, so the
+// FAQ (and its search-engine copy) changes with the billing switches.
+const { usdMonthlyLabel } = useTeamsPrice("switch_faq")
+
+const faqs = computed(() => [
   {
     question: "Can I import my existing songs and slides?",
     answer:
@@ -240,7 +244,9 @@ const faqs = [
   {
     question: "Does the free plan really have no watermark or time limit?",
     answer:
-      'Yes. The free plan is for one operator, indefinitely, with no watermark. Teams adds multi-operator collaboration and starts at $6.99/month, see <a href="/pricing">pricing</a>.',
+      `Yes. The free plan is for one operator, indefinitely, with no watermark. Teams adds multi-operator collaboration${
+        usdMonthlyLabel.value ? ` and starts at ${usdMonthlyLabel.value}/month` : ""
+      }, see <a href="/pricing">pricing</a>.`,
   },
   {
     question: "What happens if our internet drops mid-service?",
@@ -267,7 +273,7 @@ const faqs = [
     answer:
       'Yes, and we don\'t leave you reading a manual at 8:45 on Sunday morning. Cash Baptist Church once messaged us mid-rehearsal about a stuck slide; we had it sorted before the sound check finished. Ask us anything in our <a href="DISCORD_URL_PLACEHOLDER">Discord community</a>, or work through the Help Center\'s step-by-step guides for rebuilding a service, setting up the Bible and song library, and running your first Sunday.',
   },
-]
+])
 
 const toggleFaq = (e) => {
   const d = e.currentTarget.parentElement
@@ -310,7 +316,7 @@ const track = (event, props) => {
   window.gtag?.("event", event, props)
 }
 
-useHead({
+useHead(() => ({
   title: "ProPresenter, EasyWorship & Proclaim Alternative | Cloud of Worship",
   script: [
     {
@@ -318,7 +324,7 @@ useHead({
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: faqs.map((faq) => ({
+        mainEntity: faqs.value.map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer },
@@ -326,7 +332,7 @@ useHead({
       }),
     },
   ],
-})
+}))
 useSeoMeta({
   title: "ProPresenter, EasyWorship & Proclaim Alternative | Cloud of Worship",
   ogTitle: "A Free, Browser-Based Alternative to ProPresenter, EasyWorship & Proclaim",
