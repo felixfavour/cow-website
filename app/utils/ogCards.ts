@@ -29,6 +29,7 @@ export const OG_CARDS = {
   contact: { file: "contact", eyebrow: "Contact", accent: "Talk to us.", title: "We reply to every church that writes in." },
   wallOfLove: { file: "wall-of-love", eyebrow: "Wall of Love", accent: "What churches say", title: "after moving their Sunday to Cloud of Worship." },
   changelog: { file: "changelog", eyebrow: "Changelog", accent: "Every release,", title: "every fix, shipped in the open." },
+  roadmap: { file: "roadmap", eyebrow: "Roadmap", accent: "Product Roadmap.", title: "See what's next." },
   privacy: { file: "privacy-policy", eyebrow: "Legal", accent: "Privacy Policy.", title: "How we handle your church's data." },
   terms: { file: "terms-of-service", eyebrow: "Legal", accent: "Terms of Service.", title: "The agreement behind your account." },
 

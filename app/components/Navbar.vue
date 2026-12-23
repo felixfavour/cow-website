@@ -138,6 +138,7 @@ const links = [
       { label: "Help center", href: "/docs" },
       { label: "Blog", href: "/blog" },
       { label: "Changelog", href: "/changelog" },
+      { label: "Roadmap", href: "/roadmap" },
       { label: "Wall of love", href: "/wall-of-love" },
     ],
   },

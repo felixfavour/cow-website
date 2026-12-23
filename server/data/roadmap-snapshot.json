@@ -1,0 +1,258 @@
+[
+  {
+    "id": "82339d717f",
+    "title": "Transcript overlays",
+    "note": "Put the live transcript over your screen, made the same way you make a slide.",
+    "stage": "later",
+    "type": "Bible",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "4b6ba7d224",
+    "title": "Instant Bible slides in a pair",
+    "note": "Choose to show the new verse on screen the moment it changes.",
+    "stage": "later",
+    "type": "Bible",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "dcdaaca5fb",
+    "title": "Pair backgrounds that stay put",
+    "note": "Set a slide pair's background once and it stays.",
+    "stage": "later",
+    "type": "Camera",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "9effe0930e",
+    "title": "Verse text beside the reference",
+    "note": "A setting to show the words of the verse with its reference.",
+    "stage": "later",
+    "type": "Bible",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "263b0caadc",
+    "title": "Templates in your church's colours",
+    "note": "Recolour any slide template to match your church's look.",
+    "stage": "later",
+    "type": "Text",
+    "added": "2026-12-20"
+  },
+  {
+    "id": "1407d95dd9",
+    "title": "Connect YouTube in one click",
+    "note": "Go live from the desktop app without copying a stream key.",
+    "stage": "later",
+    "type": "Live",
+    "added": "2026-12-16"
+  },
+  {
+    "id": "6814125ecf",
+    "title": "Songs in more languages",
+    "note": "More of the song library in the languages your church sings in.",
+    "stage": "later",
+    "type": "Song",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "ecdbfefd08",
+    "title": "Share templates between churches",
+    "note": "Pass a template or theme you love to another church.",
+    "stage": "later",
+    "type": "Text",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "d92d6a2b24",
+    "title": "Sharper streams from Windows",
+    "note": "Stream in up to 4K from a Windows computer.",
+    "stage": "later",
+    "type": "Live",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "b44f9c65ba",
+    "title": "Credits page",
+    "note": "See the open source tools that help run your service.",
+    "stage": "next",
+    "type": "App",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "9bf61340d9",
+    "title": "Your church's cloud in one place",
+    "note": "See your storage, sermons, uploads and team from one button.",
+    "stage": "next",
+    "type": "Media",
+    "added": "2026-12-03"
+  },
+  {
+    "id": "541e59088e",
+    "title": "More cloud storage",
+    "note": "More room for your media, and a clear view of what you've used.",
+    "stage": "next",
+    "type": "Media",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "406f94edbf",
+    "title": "Browse and reuse everything",
+    "note": "Find anything you've uploaded, revisit sermon moments and see your most used songs.",
+    "stage": "next",
+    "type": "Media",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "12e9514b0e",
+    "title": "A better phone experience",
+    "note": "Smoother remote control and slide making from your phone.",
+    "stage": "next",
+    "type": "App",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "dd09c16ca8",
+    "title": "PowerPoint upload",
+    "note": "Drop in a PowerPoint file as it is. No PDF export first.",
+    "stage": "now",
+    "type": "Presentation",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "6d84c83e33",
+    "title": "Stream to YouTube",
+    "note": "Go live on YouTube straight from the desktop app.",
+    "stage": "testing",
+    "type": "Live",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "7bebdbe076",
+    "title": "Pillar, your slide helper",
+    "note": "Say what Sunday looks like and Pillar builds the schedule for you to check.",
+    "stage": "testing",
+    "type": "Pillar",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "d51cae6301",
+    "title": "Try it without signing up",
+    "note": "Open Cloud of Worship and project a service before you make an account.",
+    "stage": "testing",
+    "type": "App",
+    "added": "2026-12-19"
+  },
+  {
+    "id": "053159b9c0",
+    "title": "Stream beyond YouTube",
+    "note": "Send your service to Facebook or a streaming server of your own.",
+    "stage": "testing",
+    "type": "Live",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "4934ae380d",
+    "title": "Upload progress, seek and volume",
+    "note": "See when a file is ready, jump to any moment and set the volume.",
+    "stage": "shipped",
+    "type": "Media",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "a583b11b76",
+    "title": "Easier sermon transcription",
+    "note": "Follow the sermon as it's preached and get verse suggestions sooner.",
+    "stage": "shipped",
+    "type": "Bible",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "178a3dc732",
+    "title": "Smoother desktop updates",
+    "note": "The desktop app stays up to date with less fuss.",
+    "stage": "shipped",
+    "type": "App",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "699323809b",
+    "title": "Pin library favourites",
+    "note": "Keep the songs and slides you use most one click away.",
+    "stage": "shipped",
+    "type": "Song",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "869fc4e394",
+    "title": "Interlude themes",
+    "note": "Match an interlude to your church's look in a few clicks.",
+    "stage": "shipped",
+    "type": "Interlude",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "ec6b08808f",
+    "title": "A Go Live screen that guides you",
+    "note": "No more blank screen. It shows you what to click first.",
+    "stage": "shipped",
+    "type": "Live",
+    "added": "2026-12-04"
+  },
+  {
+    "id": "b214e74237",
+    "title": "See-through output over NDI",
+    "note": "Lay lyrics and lower thirds over your camera in your video mixer.",
+    "stage": "shipped",
+    "type": "Live",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "da49dadefa",
+    "title": "Slide templates",
+    "note": "Start from a designed slide, or give your songs and scripture a new look.",
+    "stage": "shipped",
+    "type": "Text",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "683cc562a9",
+    "title": "Better overlays",
+    "note": "Put something over a live slide quickly, and show several at once.",
+    "stage": "shipped",
+    "type": "Text",
+    "added": "2026-11-30"
+  },
+  {
+    "id": "3d80470fce",
+    "title": "15,000+ songs, with translations",
+    "note": "Show lyrics with a translation under each line.",
+    "stage": "shipped",
+    "type": "Song",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "b82b13ff9d",
+    "title": "Camera slides and slide pairs",
+    "note": "Put a camera beside or over any slide, and share it with your team.",
+    "stage": "shipped",
+    "type": "Camera",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "bd1864ab42",
+    "title": "EasyWorship import and NDI output",
+    "note": "Bring your songs with you, and send slides to your video mixer.",
+    "stage": "shipped",
+    "type": "Song",
+    "added": "2026-11-16"
+  },
+  {
+    "id": "1a87f8be4d",
+    "title": "Interlude slides",
+    "note": "An animated slide for the quiet moments between parts of a service.",
+    "stage": "shipped",
+    "type": "Interlude",
+    "added": "2026-11-16"
+  }
+]

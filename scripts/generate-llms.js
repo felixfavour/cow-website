@@ -229,6 +229,13 @@ const PAGE_DEFINITIONS = [
     file: "app/pages/changelog.vue",
   },
   {
+    url: `${BASE_URL}/roadmap`,
+    title: "Roadmap",
+    description:
+      "What is being built now in Cloud of Worship, what is next and what has shipped.",
+    file: "app/pages/roadmap.vue",
+  },
+  {
     url: `${BASE_URL}/wall-of-love`,
     title: "Wall of Love",
     description:
@@ -289,6 +296,7 @@ ${docsLines}
 
 - [Blog](${BASE_URL}/blog): Guides, tutorials, comparisons, and updates for church media teams.
 - [Changelog](${BASE_URL}/changelog): Release notes and version history for the Cloud of Worship app.
+- [Roadmap](${BASE_URL}/roadmap): What is being built now in Cloud of Worship, what is next and what has shipped.
 - [Wall of Love](${BASE_URL}/wall-of-love): Testimonials and stories from churches using Cloud of Worship.
 - [Open Source](${BASE_URL}/open-source): Why Cloud of Worship's code is public, and what the AGPLv3 license allows.
 - [Contact](${BASE_URL}/contact): Reach the team via WhatsApp community, feature requests, feedback, or email.

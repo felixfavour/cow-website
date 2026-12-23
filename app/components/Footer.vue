@@ -104,11 +104,7 @@ const groups = [
     title: "Resources",
     links: [
       { label: "Blogs & Guides", href: "/blog" },
-      {
-        label: "Roadmap",
-        href: "https://cloudofworshippers.featurebase.app/roadmap",
-        external: true,
-      },
+      { label: "Roadmap", href: "/roadmap" },
       { label: "What’s New!", href: "/changelog" },
       { label: "Open Source", href: "/open-source" },
     ],

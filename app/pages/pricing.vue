@@ -59,7 +59,7 @@
               <span class="plan-name font-bold text-[#1A1F2E]">{{ plan.name }}</span>
               <span class="mt-1 max-w-[280px] text-[14px] leading-[1.25] text-[#1A1F2E] md:text-[16px]">
                 <template v-for="(part, k) in withPillarLink(plan.description)" :key="k"
-                  ><NuxtLink v-if="part.link" to="/pillar" class="pillar-link">{{ part.text }}</NuxtLink
+                  ><a v-if="part.link" href="/pillar" class="pillar-link">{{ part.text }}</a
                   ><template v-else>{{ part.text }}</template></template
                 >
               </span>
@@ -112,7 +112,7 @@
                   <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
                   <span>
                     <template v-for="(part, k) in withPillarLink(item)" :key="k"
-                      ><NuxtLink v-if="part.link" to="/pillar" class="pillar-link">{{ part.text }}</NuxtLink
+                      ><a v-if="part.link" href="/pillar" class="pillar-link">{{ part.text }}</a
                       ><template v-else>{{ part.text }}</template></template
                     >
                   </span>
