@@ -1,5 +1,25 @@
 [
   {
+    "version": "v1.5.15",
+    "title": "Version Forgiveness",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 23, 2026",
+    "description": "Add the new mobile slide editor, verse numbers, highlights and pair transitions",
+    "changes": [
+      "Add the new mobile slide editor, verse numbers, highlights and pair transitions",
+      "Add colour themes for slide templates, shared with interludes",
+      "Offer to install the app on phones, and open saved files first so it loads on weak Wi-Fi",
+      "Read Bible references however they are typed in Quick Actions, and label ranges past a chapter's end by the verses shown",
+      "Add a delay control to the audio mixer to line the voice up with the picture",
+      "Re-read the streaming rule before Go Live decides, show the quoted price in the upgrade window, and update outdated tests",
+      "Add Teams Plus to the upgrade window in its original style and simplify the subscription settings",
+      "Count the phone number towards completing the profile",
+      "Open the slide rename field again, show why a verification code failed, and keep emails and names out of sign-in events",
+      "Follow the streaming tier switch and refresh it before a stream starts",
+      "Add the Teams Plus plan"
+    ]
+  },
+  {
     "version": "v1.5.14",
     "title": "Version Faith",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
