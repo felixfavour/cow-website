@@ -77,7 +77,7 @@
   <url>
     <loc>https://cloudofworship.com/blog</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/4-simple-ways-churches-can-engage-young-people-through-media</loc>
@@ -592,7 +592,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/why-churches-are-moving-beyond-powerpoint-to-dedicated-presentation-software</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/why-daniel-chooses-cloud-of-worship-over-paid-church-presentation-software</loc>
@@ -632,7 +632,7 @@
   <url>
     <loc>https://cloudofworship.com/docs</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/adding-media</loc>
@@ -800,6 +800,11 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://cloudofworship.com/docs/going-live/audio-video-delay</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
     <loc>https://cloudofworship.com/docs/going-live/blank-screen</loc>
     <changefreq>monthly</changefreq>
     <lastmod>2026-09-03</lastmod>
@@ -807,7 +812,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/going-live</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/going-live/livestream-output-obs-vmix</loc>
