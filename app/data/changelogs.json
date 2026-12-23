@@ -1,5 +1,20 @@
 [
   {
+    "version": "v1.5.14",
+    "title": "Version Faith",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 20, 2026",
+    "description": "Add guest mode with song search, entry toast and migration to an account",
+    "changes": [
+      "Add guest mode with song search, entry toast and migration to an account",
+      "Add an About section to the church profile",
+      "Keep the feature intro button pinned in view on short windows",
+      "Glide restored Pillar messages in one after another instead of all at once",
+      "Send sign-ups with an existing email to log-in with it filled in",
+      "Let promos open any quick action or show no button, and open a bare Bible book on click"
+    ]
+  },
+  {
     "version": "v1.5.13",
     "title": "Version Humility",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
