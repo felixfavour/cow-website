@@ -636,7 +636,7 @@
   <url>
     <loc>https://cloudofworship.com/docs</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/adding-media</loc>
@@ -676,7 +676,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/interlude-slides</loc>
@@ -716,7 +716,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/slide-types</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/song-setlists</loc>
@@ -731,12 +731,12 @@
   <url>
     <loc>https://cloudofworship.com/docs/control-center</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/layout-overview</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/preview-and-edit-pane</loc>
@@ -746,12 +746,12 @@
   <url>
     <loc>https://cloudofworship.com/docs/control-center/quick-actions-pane</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/quick-actions-reference</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/control-center/slide-schedule-pane</loc>
@@ -761,7 +761,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/control-center/top-bar-and-live-preview</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/getting-started/creating-your-account</loc>
@@ -771,12 +771,12 @@
   <url>
     <loc>https://cloudofworship.com/docs/getting-started</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/getting-started/joining-an-existing-church</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-09-03</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/getting-started/signing-in-and-password-recovery</loc>
@@ -876,7 +876,7 @@
   <url>
     <loc>https://cloudofworship.com/docs/settings-and-shortcuts</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/settings-and-shortcuts/installing-cloud-of-worship</loc>
@@ -896,32 +896,37 @@
   <url>
     <loc>https://cloudofworship.com/docs/settings-and-shortcuts/settings-reference</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/teams-and-collaboration</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/teams-and-collaboration/plans-free-vs-teams</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/teams-and-collaboration/sermon-transcription</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/teams-and-collaboration/using-cloud-of-worship-on-your-phone</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/teams-and-collaboration/working-as-a-team</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/docs/teams-and-collaboration/your-church-cloud</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/troubleshooting/account-and-sign-in-problems</loc>
