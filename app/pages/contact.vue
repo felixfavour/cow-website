@@ -70,7 +70,7 @@
       </li>
       <li>
         <a
-          href="https://cloudofworshippers.featurebase.app/?b=66115a9ce6ad5fcf02873784"
+          :href="REQUEST_URL"
           class="rounded-3xl shadow-lg border border-gray-200 p-8 text-center group hover:border-purple-400 transition-all min-h-[150px] grid place-items-center"
         >
           <svg
