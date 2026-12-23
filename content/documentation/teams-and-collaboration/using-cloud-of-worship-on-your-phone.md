@@ -3,8 +3,8 @@ title: "Using Cloud of Worship on Your Phone"
 seoTitle: "Control Slides from Your Phone"
 description: "Build slides, switch schedules and drive the projector at the media desk from a phone, without taking over anyone else's screen."
 category: "Teams & Collaboration"
-order: 4
-lastUpdated: "2026-12-23"
+order: 5
+lastUpdated: "2026-12-24"
 ---
 
 *Free for every plan.* Everything that is free on the laptop is free on the phone. Only driving another computer's screen is a **Teams** feature.

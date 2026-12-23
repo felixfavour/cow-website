@@ -4,14 +4,14 @@ seoTitle: "Quick Actions Reference"
 description: "Every action available in the Quick Actions Pane, grouped by what it does, with the plan it needs."
 category: "The Control Center"
 order: 6
-lastUpdated: "2026-12-18"
+lastUpdated: "2026-12-24"
 ---
 
 Actions marked **Teams** require a Teams subscription. Teams-only actions stay visible in the Quick Actions Pane rather than being hidden. Many of them open on the Free plan so you can try them, and ask you to upgrade only when you create the slide. See [Trying Teams features on Free](/docs/teams-and-collaboration/plans-free-vs-teams#trying-teams-features-on-free).
 
 ## Content creation
 
-![Quick Actions on the left of the Control Center](https://media.cloudofworship.com/open/marketing/docs/control-center.webp)
+![Quick Actions on the left of the Control Center](/images/guide/control-center.webp)
 
 | Action | What it does | Plan |
 |--------|---------------|------|
@@ -64,6 +64,10 @@ Typing a duration such as *5 min countdown* offers instant actions for both the 
 | **Select Slides** | Enter bulk selection mode | Free |
 | **Refresh Slides** | Re-fetch slides from the server (force sync) | Free |
 | **Upload Offline Slides** | Sync locally saved slides to the cloud | Free |
+| **Open Cloud** | Your church's uploads, sermons, storage and team | Free |
+| **Manage Cloud Uploads** | See or delete files you've added | Free |
+| **Read Past Sermons** | Go back over what was preached | Free |
+| **Check Cloud Storage** | See how much space is left | Free |
 | **Invite to Workspace** | Invite teammates | Teams |
 
 ## App and account

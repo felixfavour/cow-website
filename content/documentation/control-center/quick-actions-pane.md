@@ -4,7 +4,7 @@ seoTitle: "Quick Actions: Search Everything"
 description: "Every tool in CoW, presented in an easy-to-search format. One search box covers actions, the Bible, your songs, your library and the hymnal."
 category: "The Control Center"
 order: 2
-lastUpdated: "2026-11-11"
+lastUpdated: "2026-12-24"
 ---
 
 *Left pane.*
@@ -22,7 +22,7 @@ The full list is in the [Quick Actions reference](/docs/control-center/quick-act
 
 Type into the search box and CoW searches your **actions, the Bible, your songs, your library and the hymnal simultaneously**.
 
-![The Quick Actions panel with its search field](https://media.cloudofworship.com/open/marketing/docs/control-center.webp)
+![The Quick Actions panel with its search field](/images/guide/control-center.webp)
 
 It understands what you type:
 

@@ -3,8 +3,8 @@ title: "Sermon Transcription"
 seoTitle: "Live Sermon Transcription"
 description: "Turn your microphone into a live note-taker that surfaces relevant Bible passages automatically as you preach. A Teams feature."
 category: "Teams & Collaboration"
-order: 2
-lastUpdated: "2026-12-23"
+order: 3
+lastUpdated: "2026-12-24"
 ---
 
 *Teams feature, with 10 free minutes on Free. In beta.* Open with **Transcribe Sermon**.
@@ -40,6 +40,10 @@ On Teams, a notice appears when you have **10 minutes** and again at **2 minutes
 ![The transcription panel with Transcripts and Scriptures tabs](https://media.cloudofworship.com/open/marketing/docs/transcription.webp)
 
 Choose your input in **Settings → Microphone Settings**, which lists **Available Microphones** and lets you mark one **Use as default**. If the browser blocks access you'll see **"Microphone access denied"**. Grant mic permission in your browser's site settings.
+
+## Reading it later
+
+Past sermons are kept in [your church's Cloud](/docs/teams-and-collaboration/your-church-cloud#sermons), where you can read them back and add a title and preacher.
 
 ## Related toggles
 

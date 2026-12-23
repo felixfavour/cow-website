@@ -4,7 +4,7 @@ seoTitle: "Control Center Layout Overview"
 description: "The Control Center is divided into three panes: Quick Actions, Preview and Edit Content, and the Slide Schedule."
 category: "The Control Center"
 order: 1
-lastUpdated: "2026-09-03"
+lastUpdated: "2026-12-24"
 featured: true
 ---
 
@@ -16,7 +16,7 @@ The Cloud of Worship interface is divided into three main sections:
 
 Each section is designed to simplify controlling your church's on-screen projection and let you multitask effectively.
 
-![The three-pane Control Center](https://media.cloudofworship.com/open/marketing/docs/control-center.webp)
+![The three-pane Control Center](/images/guide/control-center.webp)
 
 ## Resizing the panes
 
@@ -29,7 +29,7 @@ The left and right panes are **resizable**. Drag the divider between panes and C
 | **Quick Actions** | Every tool and action, searchable | [Quick Actions Pane](/docs/control-center/quick-actions-pane) |
 | **Preview and Edit Content** | Modify, edit and format slides before they go live | [Preview and Edit Pane](/docs/control-center/preview-and-edit-pane) |
 | **Slide Schedule** | Your running order. Click a slide to take it live | [Slide Schedule Pane](/docs/control-center/slide-schedule-pane) |
-| **Top bar and Live Output Preview** | Schedule switching, invites, theme, account, and a mirror of the live screen | [Top Bar & Live Preview](/docs/control-center/top-bar-and-live-preview) |
+| **Top bar and Live Output Preview** | Schedule switching, the Cloud, theme, account, and a mirror of the live screen | [Top Bar & Live Preview](/docs/control-center/top-bar-and-live-preview) |
 
 ::callout{type="important"}
 Slides appear in the Slide Schedule as soon as they're added, but they **will not go live until you explicitly promote them** to the Live Display.

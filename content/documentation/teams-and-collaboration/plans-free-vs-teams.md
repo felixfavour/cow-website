@@ -3,8 +3,8 @@ title: "Plans: Free, Teams and Teams Plus"
 seoTitle: "Free, Teams and Teams Plus Compared"
 description: "What's included on the Free plan, what Teams and Teams Plus unlock, and how your plan is tied to your church."
 category: "Teams & Collaboration"
-order: 3
-lastUpdated: "2026-12-23"
+order: 4
+lastUpdated: "2026-12-24"
 ---
 
 | | Free | Teams |

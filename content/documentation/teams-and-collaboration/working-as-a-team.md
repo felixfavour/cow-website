@@ -4,7 +4,7 @@ seoTitle: "Edit Slides Together as a Team"
 description: "CoW is real-time collaborative. Invite teammates, see what syncs live, and understand slide locking."
 category: "Teams & Collaboration"
 order: 1
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 featured: true
 ---
 
@@ -12,21 +12,23 @@ CoW is real-time collaborative. Everyone signed into the same church works on th
 
 ## Inviting people
 
-![The Control Center workspace](https://media.cloudofworship.com/open/marketing/docs/control-center.webp)
+![The Team screen in the Cloud, with the invite box and member list](/images/guide/cloud-team.webp)
 
-Click **Invite** in the top bar. You can:
+Click **Cloud** in the top bar, then **Team**. You can:
 
-- Enter **email addresses** (comma-separated) and click **Send Invite**, or
+- Enter **email addresses** (comma-separated) and click **Send invite**, or
 - Click **Copy invite link** to share a join link. It changes to **"Copied!"** to confirm.
 
 Teams has room for **8 people**, and Teams Plus for **12**.
+
+The Team screen is part of [your church's Cloud](/docs/teams-and-collaboration/your-church-cloud).
 
 Existing members are listed with their role, **Admin** or **Member**. The person who created the church is the Admin.
 
 Invitees land on the [dedicated join page](/docs/getting-started/joining-an-existing-church).
 
 ::callout{type="important"}
-**Invite to Workspace** is a Teams feature. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
+Inviting people needs Teams. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
 ::
 
 ## What syncs live

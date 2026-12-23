@@ -4,7 +4,7 @@ seoTitle: "Settings Reference"
 description: "All eleven settings sections: profile, subscription, display, microphone, slides, backgrounds, blank screen, Bible versions, storage, performance and other."
 category: "Settings, Shortcuts & Offline"
 order: 2
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 ---
 
 Open settings with **Cmd/Ctrl + ,**, the avatar menu, or the **Open App Settings** quick action. Eleven sections, and a twelfth in the desktop app:
@@ -53,6 +53,8 @@ Default background per slide type: colour, gradient, or image. **Slide pairs** c
 
 ## Storage Settings
 **Cloud storage used** against your plan's limit, a breakdown of stored media groups by size, removal options, and **Upload videos to cloud** (on by default; turn it off if you'd rather keep large videos device-local only. Images and audio are unaffected). Destructive actions require typing **"intentionally deleting"** to confirm.
+
+To browse and delete individual files, open [your church's Cloud](/docs/teams-and-collaboration/your-church-cloud).
 
 ## Performance Settings
 For slower computers. These settings are stored on this computer only, so changing them at the church laptop never changes anything on a teammate's computer.
