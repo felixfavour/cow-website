@@ -4,7 +4,7 @@ seoTitle: "Pillar: Plan Your Service by Chatting"
 description: "Tell Pillar what you need and it adds songs, scripture, countdowns and interludes to your schedule. Type, speak, paste lyrics or photograph your notes."
 category: "Building Your Service"
 order: 17
-lastUpdated: "2026-12-18"
+lastUpdated: "2026-12-23"
 ---
 
 ::callout{type="note" title="Rolling out gradually"}
@@ -46,7 +46,7 @@ Pillar can:
 ## Paste lyrics, add photos, or speak
 
 - **Paste lyrics.** Pasting a long block of text turns it into an attachment. Choose **Paste song lyrics** to start from one. You can attach up to three.
-- **Photograph your notes.** Click the **Add media** button, then **Take a photo** or **Choose from gallery**. Photos and PDFs are turned into slides. Pillar shrinks photos before sending them.
+- **Photograph your notes.** Click the **Add media** button, then **Take a photo** or **Choose from gallery**. Photos and PDFs are turned into slides. Pillar shrinks photos before sending them. Your photos show as thumbnails, and you can tap one to see it full size. Turning photos of notes into slides is part of **Teams Plus**.
 - **Speak.** Click the microphone and talk. A chime marks the start and the end, and a voice bar shows **Listening** while you talk and **Writing it down** after. Where your browser can't do speech to text, CoW records a clip and Pillar writes it down for you. In the desktop app you can speak to Pillar too.
 
 ## Check, then it's added

@@ -4,7 +4,7 @@ seoTitle: "Known Limitations"
 description: "Honest notes about how CoW behaves in the real world, so nothing surprises you mid-service."
 category: "Troubleshooting"
 order: 1
-lastUpdated: "2026-11-20"
+lastUpdated: "2026-12-23"
 ---
 
 ## Performance on low-end devices
@@ -43,7 +43,7 @@ Changing default font, size or alignment won't restyle slides you already create
 
 ## Upload size caps
 
-Free: images up to **3 MB**, videos up to **250 MB**, **500 MB** total cloud storage. Teams: **10 MB** images, unlimited video size, **10 GB** storage. Watch your usage in **Settings → Storage Settings**.
+Free: images up to **3 MB**, videos up to **250 MB**, **500 MB** total cloud storage. Teams: **10 MB** images, unlimited video size, **10 GB** storage (**20 GB** on Teams Plus). Watch your usage in **Settings → Storage Settings**.
 
 ## Media uploads in the background
 

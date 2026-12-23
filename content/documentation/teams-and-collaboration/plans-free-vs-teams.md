@@ -1,10 +1,10 @@
 ---
-title: "Plans: Free vs Teams"
-seoTitle: "Free vs Teams Plan Comparison"
-description: "What's included on the Free plan, what Teams unlocks, and how your plan is tied to your church."
+title: "Plans: Free, Teams and Teams Plus"
+seoTitle: "Free, Teams and Teams Plus Compared"
+description: "What's included on the Free plan, what Teams and Teams Plus unlock, and how your plan is tied to your church."
 category: "Teams & Collaboration"
 order: 3
-lastUpdated: "2026-11-18"
+lastUpdated: "2026-12-23"
 ---
 
 | | Free | Teams |
@@ -34,6 +34,21 @@ lastUpdated: "2026-11-18"
 | **Cloud storage** | 500 MB | 10 GB |
 | **Background image upload** | 3 MB | 10 MB |
 | **Background video upload** | 250 MB | Unlimited |
+
+## Teams Plus
+
+**Teams Plus** has everything in Teams, with more room. It shows in the upgrade window where it is on sale.
+
+| | Teams | Teams Plus |
+|---|------|-----------|
+| **People in your church** | 8 | 12 |
+| **Cloud storage** | 10 GB | 20 GB |
+| **Sermon transcription** | 3 hours a week | 6 hours a week |
+| **Pillar** | ✅ | ✅, with a bigger allowance |
+| **Photos of notes to slides (Pillar)** | — | ✅ |
+| **Streaming straight from the desktop app** | See below | ✅ |
+
+Streaming from the app may be Teams Plus only. **Settings → NDI / Live Stream Settings** tells you which plan it needs. OBS and vMix work on Teams either way.
 
 ## Trying Teams features on Free
 
@@ -77,6 +92,12 @@ For the first 3 days the banner tells you when Teams features switch off. After 
 ## Upgrading
 
 Use the **Upgrade Plan** quick action, or go to **App Settings → Subscription Settings**. Current prices are on the [pricing page](/pricing).
+
+## Changing your plan
+
+Go to **App Settings → Subscription Settings**. Where Teams Plus is on sale, **Move up to Teams Plus** is there, and **Change plan** lets you move down or switch between monthly and yearly. The price is shown before you pay.
+
+If you are on an older Teams price, you keep it while you stay subscribed. If you cancel and come back, you pay the current price.
 
 ## Paying by mobile money
 

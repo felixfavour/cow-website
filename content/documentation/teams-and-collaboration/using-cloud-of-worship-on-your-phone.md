@@ -4,7 +4,7 @@ seoTitle: "Control Slides from Your Phone"
 description: "Build slides, switch schedules and drive the projector at the media desk from a phone, without taking over anyone else's screen."
 category: "Teams & Collaboration"
 order: 4
-lastUpdated: "2026-12-18"
+lastUpdated: "2026-12-23"
 ---
 
 *Free for every plan.* Everything that is free on the laptop is free on the phone. Only driving another computer's screen is a **Teams** feature.
@@ -23,6 +23,10 @@ A new phone signup gets a short first run:
 
 It ends with **Sunday's ready**, once every slide has synced. Then send the schedule to the church laptop with **Email me the link**, or copy the link.
 
+## Add it to your home screen
+
+A card on your phone offers to **Install** Cloud of Worship. On iPhone and iPad it says **Show me how**: tap **Share** in your browser, choose **Add to Home Screen**, tap **Add**, then sign in once more. You can also choose **Install the app** in your profile menu.
+
 ## The layout
 
 ![The mobile slide grid and navigation buttons](https://media.cloudofworship.com/open/marketing/docs/mobile-grid.webp)
@@ -40,6 +44,17 @@ The phone opens on the **slide grid**, which is your schedule. Tapping a slide s
 Anything you create on the phone reaches the rest of your team instantly, and their slides reach you. A phone is a full member of the schedule. See [working as a team](/docs/teams-and-collaboration/working-as-a-team).
 
 The phone can create a countdown slide for the congregation. It does not offer [Stage Display](/docs/going-live/stage-display) clock controls, which work on the presentation computer connected to that screen.
+
+## Editing a slide
+
+Open a slide to edit it full screen.
+
+- **Text**, **Background**, **Pair**, **Camera** and **Interlude** tabs appear along the top, depending on the slide.
+- Swipe the preview, or use the arrows at the bottom, to move between verses or slides.
+- **Undo** and **Redo** are at the top.
+- Tap **Go live** to put the slide on screen. It reads **On screen** once it is there. For a pair it reads **Take pair live**.
+
+When you copy a livestream or schedule link, your phone opens its share menu, so you can send it straight to WhatsApp.
 
 ## Driving the projector from a phone
 

@@ -4,7 +4,7 @@ seoTitle: "Edit Slides Together as a Team"
 description: "CoW is real-time collaborative. Invite teammates, see what syncs live, and understand slide locking."
 category: "Teams & Collaboration"
 order: 1
-lastUpdated: "2026-11-11"
+lastUpdated: "2026-12-23"
 featured: true
 ---
 
@@ -18,6 +18,8 @@ Click **Invite** in the top bar. You can:
 
 - Enter **email addresses** (comma-separated) and click **Send Invite**, or
 - Click **Copy invite link** to share a join link. It changes to **"Copied!"** to confirm.
+
+Teams has room for **8 people**, and Teams Plus for **12**.
 
 Existing members are listed with their role, **Admin** or **Member**. The person who created the church is the Admin.
 

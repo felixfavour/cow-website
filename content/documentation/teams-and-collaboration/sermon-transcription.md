@@ -4,7 +4,7 @@ seoTitle: "Live Sermon Transcription"
 description: "Turn your microphone into a live note-taker that surfaces relevant Bible passages automatically as you preach. A Teams feature."
 category: "Teams & Collaboration"
 order: 2
-lastUpdated: "2026-11-24"
+lastUpdated: "2026-12-23"
 ---
 
 *Teams feature, with 10 free minutes on Free. In beta.* Open with **Transcribe Sermon**.
@@ -23,7 +23,7 @@ The panel has two tabs, **Transcripts** and **Scriptures**. Before anything is d
 
 ## Copying and voice commands
 
-Hover a transcript line and click **Copy line** to copy it. Voice navigation between verses only listens for the word *verse*, so ordinary sermon words like *next* or *back* won't move your verses. CoW also understands spoken references such as *chapter 4, verse 23* and *Psalms 1 1 4*. A chapter on its own, like *Joshua chapter 14*, appears as a link you can click but never goes live by itself. If the connection drops, transcription reconnects on its own. **Microphone Settings** opens from the panel.
+Hover a transcript line and click **Copy line** to copy it, or **Make an overlay** to put it on screen as an [overlay](/docs/going-live/alerts-and-overlays). Voice navigation between verses only listens for the word *verse*, so ordinary sermon words like *next* or *back* won't move your verses. CoW also understands spoken references such as *chapter 4, verse 23* and *Psalms 1 1 4*. A chapter on its own, like *Joshua chapter 14*, appears as a link you can click but never goes live by itself. If the connection drops, transcription reconnects on its own. **Microphone Settings** opens from the panel.
 
 ## Long sermons
 
@@ -31,7 +31,7 @@ The panel keeps the latest **100 lines** on screen, so the Control Center stays 
 
 ## How much you can transcribe
 
-Teams includes **3 hours of transcription every week**, and the limit resets every Monday. Minutes you don't use roll over into the next week, so a quiet week leaves you up to 6 hours for the one after. Rollover only carries one week: minutes that were rolled over don't roll again. A church on Free gets **10 minutes** once, to try it on a real sermon. The panel shows how many free minutes are left, and the timer turns amber when you're close to the end. Once the free minutes are used, transcription is part of Teams.
+Teams includes **3 hours of transcription every week** (6 hours on Teams Plus), and the limit resets every Monday. Minutes you don't use roll over into the next week, so a quiet week on Teams leaves you up to 6 hours for the one after. Rollover only carries one week: minutes that were rolled over don't roll again. A church on Free gets **10 minutes** once, to try it on a real sermon. The panel shows how many free minutes are left, and the timer turns amber when you're close to the end. Once the free minutes are used, transcription is part of Teams.
 
 On Teams, a notice appears when you have **10 minutes** and again at **2 minutes** left for the week, so transcription doesn't stop mid-sermon without warning. If the connection drops, CoW reconnects without looping, and replays the audio it held while it was down.
 

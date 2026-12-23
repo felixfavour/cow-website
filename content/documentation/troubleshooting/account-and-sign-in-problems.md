@@ -4,7 +4,7 @@ seoTitle: "Fix Account and Sign-in Problems"
 description: "Email already linked to an account, verification codes not arriving, broken password reset links, and Teams features greyed out."
 category: "Troubleshooting"
 order: 3
-lastUpdated: "2026-09-03"
+lastUpdated: "2026-12-23"
 ---
 
 ## "Email linked to an account" during sign-up
@@ -23,4 +23,4 @@ The link was incomplete or expired. Click **Request new link** and start over fr
 
 ## Teams features are greyed out after upgrading
 
-Your plan comes from the **church** record. Sign out and back in so CoW re-reads it, or confirm the subscription in **Settings → Account/Profile Settings**. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
+Your plan comes from the **church** record. Sign out and back in so CoW re-reads it, or confirm the subscription in **Settings → Subscription Settings**. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).

@@ -4,7 +4,7 @@ seoTitle: "Church Alerts & Lower-Third Overlays"
 description: "Put a scrolling alert or an overlay such as a name, clock, timer or logo on screen without disturbing the slide underneath. Teams features."
 category: "Going Live"
 order: 6
-lastUpdated: "2026-12-20"
+lastUpdated: "2026-12-23"
 ---
 
 Sometimes you need to tell the room something without taking the lyrics or the sermon point off the screen: a parent needed at the children's church, a car blocking the gate, a reminder about the next event. Alerts and overlays sit **on top of** the live slide, so the service carries on underneath.
@@ -64,6 +64,8 @@ Alerts you've sent are kept in an **Alert schedule** at the top, so you can send
 An **overlay** sits on top of the live slide and stays put while slides change. Use it for a speaker's name, a clock, a timer to the next part of the service, your logo or a standing reminder. Up to **4** can be on screen at once.
 
 ### Make an overlay
+
+During [sermon transcription](/docs/teams-and-collaboration/sermon-transcription), you can also click **Make an overlay** on a transcript line to start one with those words.
 
 ![The Add Overlay panel on Text, with Your overlays, the five types and the three styles](/images/guide/overlay-panel.webp)
 

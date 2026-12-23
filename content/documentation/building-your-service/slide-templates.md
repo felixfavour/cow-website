@@ -4,7 +4,7 @@ seoTitle: "Slide Templates: Designed Slides for Church"
 description: "Start from a designed slide, give a verse or song a new look, or save your own template for the whole church. A Teams feature."
 category: "Building Your Service"
 order: 16
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-23"
 ---
 
 *Teams feature.* On the Free plan you can open the gallery and look through every template. The upgrade prompt appears when you use one.
@@ -24,6 +24,12 @@ Text slides made this way are [free layout](/docs/building-your-service/editing-
 ::callout{type="tip" title="Name bar and Scripture caption"}
 These sit low on the screen, so they work best in a [slide pair](/docs/building-your-service/slide-pairs) beside a camera.
 ::
+
+## Change the colours
+
+The **Colour theme** button at the top of the gallery recolours every starter at once. Choose **Cloud Purple**, **Sunrise**, **Deep Water**, **Vineyard**, **Olive Grove**, **Meadow** or **Christmas**, or go back to **Original**. These are the same themes [interlude slides](/docs/building-your-service/interlude-slides) use.
+
+A slide made from a template also has **Colour theme** under its background options, so you can change it later.
 
 ## Give a verse or song a new look
 

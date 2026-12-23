@@ -4,7 +4,7 @@ seoTitle: "Present Slides Offline (No Wi-Fi)"
 description: "Keep presenting when the church Wi-Fi drops. What works offline, what needs a connection, and how to prepare before Sunday."
 category: "Settings, Shortcuts & Offline"
 order: 3
-lastUpdated: "2026-11-03"
+lastUpdated: "2026-12-23"
 ---
 
 Church Wi-Fi drops at the worst moments. Cloud of Worship (CoW) is built to keep the service running when it does: your schedule stays on screen, you can keep promoting slides, and anything you change is saved on your device until the connection returns.
@@ -12,6 +12,8 @@ Church Wi-Fi drops at the worst moments. Cloud of Worship (CoW) is built to keep
 ## What you'll see when the connection drops
 
 A **"You are offline"** notice appears: *"CoW will save your work until an internet connection returns."* Click **Ok, got it** to dismiss it and carry on. Nothing is lost.
+
+On weak Wi-Fi, CoW opens from the files already saved on your device, so it loads without waiting for the network.
 
 ## What keeps working offline
 

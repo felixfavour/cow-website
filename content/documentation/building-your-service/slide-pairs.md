@@ -4,7 +4,7 @@ seoTitle: "Show Camera and Lyrics Together"
 description: "Show a camera together with another slide on the Live Output: beside it, over it or as a caption. A Teams feature."
 category: "Building Your Service"
 order: 10
-lastUpdated: "2026-11-11"
+lastUpdated: "2026-12-23"
 ---
 
 *Teams feature.* A slide pair puts **two slides on the Live Output at once**. Every pair includes a [camera slide](/docs/building-your-service/camera-slides), so you can show the speaker next to the scripture, or the choir next to the lyrics.
@@ -29,7 +29,7 @@ To swap the partner later, use **Change paired slide** in the camera's **⋯** m
 
 *Illustrative layouts. Speaker photo by [Phil Hearing on Unsplash](https://unsplash.com/photos/a-man-standing-on-top-of-a-stage-next-to-a-microphone-mgPIJGLM0SU).*
 
-Select either slide in the pair and open **Pair settings** in the Preview & Edit Pane. It has two sections: **Layout**, and **Pair background**, which sets the background behind the pair. The camera always takes the picture's place in the layout, whatever the other slide is. With two cameras, the first in the pair does.
+Select either slide in the pair and open **Pair settings** in the Preview & Edit Pane. It has two sections: **Layout**, and **Pair background**, which sets the background behind the pair. A pair starts on a plain light grey. To give every pair your own, turn on **Give slide pairs their own background** in **Settings → Slide Background Settings**. The camera always takes the picture's place in the layout, whatever the other slide is. With two cameras, the first in the pair does.
 
 | Layout | What the congregation sees |
 |--------|----------------------------|
@@ -37,6 +37,18 @@ Select either slide in the pair and open **Pair settings** in the Preview & Edit
 | **Picture in picture** | The other slide full screen, the camera in a small card |
 | **Caption** | The camera full screen, the other slide across the bottom |
 | **Lower third** | The camera full screen, the other slide in a box across the bottom |
+
+## Choose a transition
+
+Under **Layout**, pick how the pair comes on screen.
+
+| Transition | What happens |
+|------------|--------------|
+| **Smooth** | Slides glide into place |
+| **Fade** | Slides fade out, then in |
+| **Cut** | Straight there, no animation |
+
+If slide transitions are off in Settings, pairs always cut.
 
 ## Running a pair
 

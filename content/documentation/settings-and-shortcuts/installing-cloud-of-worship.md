@@ -4,14 +4,16 @@ seoTitle: "Install Cloud of Worship as an App"
 description: "Install CoW to your dock, taskbar or home screen as a Progressive Web App, or install the native Windows desktop app."
 category: "Settings, Shortcuts & Offline"
 order: 4
-lastUpdated: "2026-09-12"
+lastUpdated: "2026-12-23"
 ---
 
 CoW is a **Progressive Web App**. You can install it to your dock, taskbar or home screen so it opens in its own window without browser chrome.
 
 ## To install
 
-Open `app.cloudofworship.com` in Chrome or Edge and use the install icon in the address bar (or **⋮ → Install Cloud of Worship**). On Safari and iOS, use **Share → Add to Home Screen**.
+**On a phone:** tap **Install** on the card CoW shows, or **Install the app** in your profile menu. On iPhone and iPad, tap **Share** in your browser, choose **Add to Home Screen**, tap **Add**, then sign in once more.
+
+**On a computer:** open `app.cloudofworship.com` in Chrome or Edge and use the install icon in the address bar (or **⋮ → Install Cloud of Worship**). **Install the app** in your profile menu does the same where your browser allows it.
 
 ## Two installable apps
 

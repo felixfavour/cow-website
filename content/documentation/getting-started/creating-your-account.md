@@ -4,9 +4,11 @@ seoTitle: "Create a Church Account"
 description: "Sign up with Google or email in a short guided wizard: your name, your church, optional team invites, verification and plan choice."
 category: "Getting Started"
 order: 2
-lastUpdated: "2026-09-03"
+lastUpdated: "2026-12-23"
 featured: true
 ---
+
+Want to look around first? Some churches can [try CoW without an account](/docs/getting-started/trying-without-an-account).
 
 Signing up is a **5-step guided wizard**, not one long form. Your progress is shown as five dashes at the bottom of the screen from Step 2 onward.
 
@@ -22,7 +24,7 @@ Choose one:
 **Password rules:** at least **8 characters**, including **a letter, a number and a symbol**. If it doesn't match you'll see *"Password must include a letter, a number and a symbol"*. **Continue** stays disabled until both fields are valid.
 
 ::callout{type="important" title="This step creates your account immediately"}
-There's no final "submit everything" at the end of the wizard. Double-check your email before continuing. If it's already registered you'll see *"Email linked to an account"*. Use **Sign in** instead.
+There's no final "submit everything" at the end of the wizard. Double-check your email before continuing. If it's already registered, CoW sends you to the sign-in page with your email filled in.
 ::
 
 ## Step 2: What should we call you?
@@ -80,7 +82,7 @@ A code is sent automatically the moment you land here. Check your inbox and spam
 
 ## Step 7: Choose a plan
 
-After verification, CoW shows the **plan chooser** (Free or Teams). Dismiss it and decide later if you prefer. You can change plans anytime in **App Settings → Subscription Settings**. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
+After verification, CoW shows the **plan chooser** (Free, Teams, and Teams Plus where it is on sale). Dismiss it and decide later if you prefer. You can change plans anytime in **App Settings → Subscription Settings**. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams).
 
 ## The full flow at a glance
 

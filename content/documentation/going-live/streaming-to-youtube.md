@@ -4,10 +4,14 @@ seoTitle: "Stream Your Church Service to YouTube, Facebook or Any RTMP Server"
 description: "Send your live output and audio straight to YouTube, Facebook or any RTMP server from the desktop app, with a check before you go live, a mixer, stats while you stream and an optional recording. Beta."
 category: "Going Live"
 order: 8
-lastUpdated: "2026-12-19"
+lastUpdated: "2026-12-23"
 ---
 
-*Desktop app only. Beta. Open to every church using the desktop app.*
+*Desktop app only. Beta. A paid feature.*
+
+::callout{type="important" title="Which plan you need"}
+Streaming straight from the app is part of **Teams**, or of **Teams Plus** where settings says so. Either way, you can still stream with [OBS or vMix](/docs/going-live/livestream-output-obs-vmix).
+::
 
 The desktop app can send your Live Display and its audio straight to **YouTube**, **Facebook** or **any RTMP server** (for example Twitch, Vimeo, Restream or Boxcast), with no OBS and no capture window to pick. It can also save a copy on your computer.
 
@@ -83,7 +87,7 @@ Click **Mixer** at the right of the status bar.
 
 ![The audio mixer with Microphone, App audio and On the stream](/images/guide/stream-mixer.webp)
 
-It has a level slider, a mute button and a meter for two sources: your **Microphone** and **App audio** (the sound CoW plays: video slides, songs and other media). The bottom meter, **On the stream**, shows what viewers hear. Mixer levels stay on this computer. The mixer sets the sound sent to the stream only. For sound over NDI, see [NDI Live Output](/docs/going-live/ndi-output#sound-over-ndi).
+It has a level slider, a mute button and a meter for two sources: your **Microphone** and **App audio** (the sound CoW plays: video slides, songs and other media). The bottom meter, **On the stream**, shows what viewers hear. **Delay** lines the voice up with the picture: move it right if the voice comes before the lips, or left if it comes after. See [fixing audio and video delay](/docs/going-live/audio-video-delay). Mixer levels stay on this computer. The mixer sets the sound sent to the stream only. For sound over NDI, see [NDI Live Output](/docs/going-live/ndi-output#sound-over-ndi).
 
 Ending the broadcast closes the live window. That covers **Stop** in settings, **End Live Session** and stopping from the system. Closing the live window stops the stream. On the desktop app, the live window and Stage Display always close with the Control Center, and the live window opens at 16:9 with no title bar. Drag it to move it. CoW keeps the computer awake while it streams.
 
