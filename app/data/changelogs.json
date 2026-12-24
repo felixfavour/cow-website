@@ -1,5 +1,19 @@
 [
   {
+    "version": "v1.5.16",
+    "title": "Version Kindness",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 24, 2026",
+    "description": "Stop tracking the sites folder, which only holds video and demo material",
+    "changes": [
+      "Stop tracking the sites folder, which only holds video and demo material",
+      "Add the What's new panel and move the theme switch to the account menu",
+      "Add the carousel skill, gift Teams posters and Cloud prototype, and ignore rendered carousels",
+      "Add the Cloud, one place for a church's storage, uploads, sermons and team",
+      "Give the mobile editor a light mode that follows the app theme"
+    ]
+  },
+  {
     "version": "v1.5.15",
     "title": "Version Forgiveness",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
