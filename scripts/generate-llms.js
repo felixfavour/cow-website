@@ -197,7 +197,7 @@ const PAGE_DEFINITIONS = [
     url: `${BASE_URL}/features/song-lyrics`,
     title: "Song Lyrics & Hymns Feature",
     description:
-      "Project song lyrics and hymns. Over 3,000 hymns offline, a shared library of 15,000+ songs on the Teams plan, and jump to any verse or chorus mid song.",
+      "Project song lyrics and hymns. Over 3,000 hymns offline, a shared library of 17,000+ songs on the Teams plan, and jump to any verse or chorus mid song.",
     file: "app/pages/features/song-lyrics.vue",
   },
   {
@@ -339,7 +339,7 @@ function buildLlmsTxt(blogPosts, docsCategories) {
 - [Team Workflow](${BASE_URL}/features/team-workflow): Real-time collaboration tools for church media teams working across multiple devices.
 - [Offline-First](${BASE_URL}/features/offline-first): Full offline functionality after initial setup, ensuring reliable service even without an internet connection.
 - [Bible & Scripture](${BASE_URL}/features/bible-verses): Type a reference and project the verse in seconds, with multiple translations and full-text Bible search stored offline.
-- [Song Lyrics & Hymns](${BASE_URL}/features/song-lyrics): Over 3,000 hymns offline, 15,000+ shared songs, and jump to any verse or chorus while a song is live.
+- [Song Lyrics & Hymns](${BASE_URL}/features/song-lyrics): Over 3,000 hymns offline, 17,000+ shared songs, and jump to any verse or chorus while a song is live.
 - [Live Projection](${BASE_URL}/features/live-projection): Dual screen output, phone remote control, and an output window OBS can capture for livestream.
 - [Live Transcription](${BASE_URL}/features/live-transcription): Transcribes the sermon live and suggests the Bible passage the moment the preacher names it.
 - [Slide Templates](${BASE_URL}/features/slide-templates): Designed slides for sermon titles, scripture, songs, giving and announcements, with colour themes and templates your church can save. Part of the Teams plan.

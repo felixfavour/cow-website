@@ -145,10 +145,10 @@ export const features: Record<string, Feature> = {
     art: "songs",
     imageAlt: "Song lyrics on the operator screen with a verse and chorus ready to jump to",
     headline: ["Every lyric ready", "before the band is"],
-    lede: "3,000+ hymns offline, 15,000+ shared songs, and your own lyrics typed once.",
+    lede: "3,000+ hymns offline, 17,000+ shared songs, and your own lyrics typed once.",
     facts: [
       { value: "3,000+", label: "Hymns stored offline on the device" },
-      { value: "15,000+", label: "Songs shared by other churches" },
+      { value: "17,000+", label: "Songs shared by other churches" },
       { value: "Free", label: "Add your own lyrics on every plan" },
     ],
     momentsTitle: ["Sunday morning,", "with every lyric ready"],
@@ -189,7 +189,7 @@ export const features: Record<string, Feature> = {
       {
         question: "Is there a shared song library?",
         answer:
-          "Yes. There is access to a growing library of more than 15,000 songs added by other churches, so most of what your team sings is already typed up.",
+          "Yes. There is access to a growing library of more than 17,000 songs added by other churches, so most of what your team sings is already typed up.",
       },
     ],
     seoTitle: "Worship Lyrics Software with Hymns | Cloud of Worship",

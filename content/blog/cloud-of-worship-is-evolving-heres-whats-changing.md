@@ -24,7 +24,7 @@ To make this transition easy, **every user gets 1 month of upgraded access for f
 We believe core worship tools should always be accessible. That’s why the essentials remain available on the Free plan:
 
 - Display the Bible with **full offline access**
-- **1,000+ hymns available offline**
+- **3,000+ hymns available offline**
 - Add and display your own song lyrics
 - Full-text Bible search (offline)
 - Multiple Bible translations
@@ -50,7 +50,7 @@ When you upgrade, you unlock:
 
 ### Expanded Worship & Media Tools
 
-- Access to a **growing shared library of 9,000+ songs** added by other churches
+- Access to a **growing shared library of 17,000+ songs** added by other churches
 - Create custom **text slides**
 - Add **images, audio files, and videos**
 - Play **local and external videos** (YouTube & Vimeo)

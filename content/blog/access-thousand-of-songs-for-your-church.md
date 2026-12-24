@@ -16,7 +16,7 @@ tag: How-to, Guides
 
 In the worship experience, song lyrics play a crucial role right alongside scripture. There’s something powerful about following a song with the correct lyrics, and it can be incredibly eye-opening to finally see the right words to a song you may have been singing incorrectly.
 
-At Cloud of Worship, we understand how important it is to get the lyrics right, which is why we’ve made it a top priority. One of the ways we help with this is by preloading our song library with **over 7,000 songs**—and that number continues to grow as more churches contribute their own songs.
+At Cloud of Worship, we understand how important it is to get the lyrics right, which is why we’ve made it a top priority. One of the ways we help with this is by preloading our song library with **over 17,000 songs**—and that number continues to grow as more churches contribute their own songs.
 
 ## How Cloud of Worship Connects Churches through Song
 
@@ -42,7 +42,7 @@ Remember, sharing is caring—and by contributing to the global library, you’r
 
 ## Key Highlights:
 
-• Access **over 7,000** preloaded songs in the Cloud of Worship library.
+• Access **over 17,000** preloaded songs in the Cloud of Worship library.
 
 • Add your own songs to your **personal library** and share them globally with other churches.
 

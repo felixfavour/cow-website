@@ -377,7 +377,7 @@ const tableData = [
       ],
       [
         "Everything in Starter plus",
-        "Access growing library (12,000+ songs)",
+        "Access growing library (17,000+ songs)",
         "Create dynamic text slides",
       ],
     ],
