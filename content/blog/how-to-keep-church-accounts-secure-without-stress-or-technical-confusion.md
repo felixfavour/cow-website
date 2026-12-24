@@ -1,5 +1,7 @@
 ---
 title: How To Keep Church Accounts Secure Without Stress Or Technical Confusion
+seoTitle: "How to Reset Your Church Account Password Securely"
+metaDescription: "Forgot your Cloud of Worship password? Reset it in three steps, and learn simple habits that keep your church's media account secure."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/media-unsung-heroes-of-a-great-service.jpg

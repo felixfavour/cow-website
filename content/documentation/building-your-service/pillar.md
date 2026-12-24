@@ -1,6 +1,6 @@
 ---
 title: "Pillar, Your Planning Partner"
-seoTitle: "Pillar: Plan Your Service by Chatting"
+seoTitle: "Pillar: Plan a Service by Chatting"
 description: "Tell Pillar what you need and it adds songs, scripture, countdowns and interludes to your schedule. Type, speak, paste lyrics or photograph your notes."
 category: "Building Your Service"
 order: 17

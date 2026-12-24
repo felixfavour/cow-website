@@ -1,5 +1,7 @@
 ---
 title: "Why Global Churches are Transitioning to the Cloud: Cloud of Worship vs. EasyWorship"
+seoTitle: "How to Move Your Church Slides from USB to the Cloud"
+metaDescription: "Five steps to move your church media off USB drives and into the cloud: audit files, pick one home, train the team, plan backups and test."
 description: The days of carrying USB flash drives back and forth between the Pastor’s office and the media booth are over. In 2026, the most effective ministries are "Cloud-First."  If your church is still relying on a single computer to house all your lyrics, backgrounds, and service flows, you are one hardware crash away from a Sunday morning disaster. Here is how to transition your media to the cloud safely and efficiently.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

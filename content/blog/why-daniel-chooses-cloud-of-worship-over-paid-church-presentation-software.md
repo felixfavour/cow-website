@@ -1,5 +1,7 @@
 ---
-title: Why Daniel Chooses Cloud Of Worship Over Paid Church Presentation Software page
+title: Why Daniel Chooses Cloud Of Worship Over Paid Church Presentation Software
+seoTitle: "Why Daniel Chose Free Church Presentation Software"
+metaDescription: "Daniel stopped worrying about paying for ProPresenter and EasyWorship. Why Cloud of Worship works for him, in his own words."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/blog-daniel-cloudofworship.webp

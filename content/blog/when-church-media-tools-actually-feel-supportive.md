@@ -13,7 +13,7 @@ read_time: "Most conversations around church presentation software focus on feat
 tag: How-to, Guides
 updated: May 15, 2026 10:00 AM
 user_title: When Church Media Tools Actually Feel Supportive
-metaDescription: "Most conversations around church presentation software focus on features.      Better visuals    Faster transitions    More tools  But one thing churches rarely talk about is this:"
+metaDescription: "Features matter less than support on a Sunday. One user's experience, and what churches should look for when choosing media software."
 ---
 
 Most conversations around church presentation software focus on features.

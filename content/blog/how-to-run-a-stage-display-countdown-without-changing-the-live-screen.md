@@ -1,5 +1,6 @@
 ---
 title: "How to Run a Stage Display Countdown Without Changing the Live Screen"
+seoTitle: "How to Show a Countdown on the Stage Display Only"
 docs: "/docs/going-live/stage-display"
 author: Favour Felix
 author_img: /images/author/favour.jpeg

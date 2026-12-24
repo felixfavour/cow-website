@@ -1,5 +1,7 @@
 ---
 title: How Churches Can Reduce Software Licensing Costs with Cloud-Based Worship Tools
+seoTitle: "How to Cut Church Software Licensing Costs"
+metaDescription: "Church software licences add up fast. Where the money goes, how browser-based worship tools bring the cost down, and what churches say."
 description: For many churches, technology is essential for running modern worship services. From displaying song lyrics to projecting Bible passages and managing service slides, church presentation software has become a key part of media ministry.  However, many churches especially small and growing congregations struggle with the cost of software licenses.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

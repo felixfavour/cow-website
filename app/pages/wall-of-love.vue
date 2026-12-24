@@ -44,11 +44,11 @@
 const { mergeUtmsIntoUrl } = useUtm()
 const { churchCountLabel } = useChurchCount()
 useHead({
-  title: "Wall of Love: What Churches Say | Cloud of Worship",
+  title: "Cloud of Worship Reviews: What Churches Say",
 })
 useSeoMeta({
-  title: "Wall of Love: What Churches Say | Cloud of Worship",
-  ogTitle: "Wall of Love: What Churches Say | Cloud of Worship",
+  title: "Cloud of Worship Reviews: What Churches Say",
+  ogTitle: "Cloud of Worship Reviews: What Churches Say",
   description:
     "Reviews and stories from church media teams who run their Sunday services on Cloud of Worship, the free church presentation software.",
   ogDescription:

@@ -107,6 +107,7 @@ const STATIC_PAGES = [
   { path: '/roadmap', changefreq: 'weekly' },
   { path: '/wall-of-love', changefreq: 'weekly' },
   { path: '/download', changefreq: 'monthly' },
+  { path: '/switch', changefreq: 'weekly' },
   { path: '/contact', changefreq: 'weekly' },
   { path: '/pillar', changefreq: 'weekly' },
   { path: '/open-source', changefreq: 'monthly' },
@@ -120,6 +121,14 @@ const STATIC_PAGES = [
   { path: '/features/song-lyrics', changefreq: 'weekly' },
   { path: '/features/live-projection', changefreq: 'weekly' },
   { path: '/features/live-transcription', changefreq: 'weekly' },
+  { path: '/features/slide-templates', changefreq: 'weekly' },
+  { path: '/features/stage-display', changefreq: 'weekly' },
+  { path: '/features/phone-remote', changefreq: 'weekly' },
+  { path: '/features/live-streaming', changefreq: 'weekly' },
+  { path: '/features/cameras', changefreq: 'weekly' },
+  { path: '/features/obs-vmix', changefreq: 'weekly' },
+  { path: '/features/ndi-output', changefreq: 'weekly' },
+  { path: '/features/church-cloud', changefreq: 'weekly' },
 ]
 
 /**

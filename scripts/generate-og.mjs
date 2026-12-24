@@ -8,6 +8,9 @@
  * Nothing here runs on the server — production serves plain static files.
  *
  *   yarn og:generate
+ *
+ * To render only some cards, name their files:
+ *   node scripts/generate-og.mjs features-cameras && node scripts/optimise-og.mjs
  */
 import { spawn } from 'node:child_process'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
@@ -16,6 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outDir = join(root, 'public/images/og')
+const only = process.argv.slice(2)
 
 // The manifest is TS; pull the object out without a build step.
 async function loadCards() {
@@ -23,7 +27,7 @@ async function loadCards() {
   const body = src.slice(src.indexOf('export const OG_CARDS = {') + 'export const OG_CARDS = '.length)
   const obj = body.slice(0, body.indexOf('\n} as const') + 2)
   // Static cards are hand-made artwork; regenerating would overwrite them.
-  return Object.values(eval(`(${obj})`)).filter((card) => !card.static)
+  return Object.values(eval(`(${obj})`)).filter((card) => !card.static && (!only.length || only.includes(card.file)))
 }
 
 function waitForServer(child) {

@@ -1,5 +1,6 @@
 ---
 title: Why Simplicity Is the Most Underrated Tool in Church Media
+metaDescription: "Too many tools make Sunday harder. Why simple church media systems work better, build volunteer confidence and are easier to hand over."
 description: In many churches, media challenges don’t come from a lack of passion or effort. They come from complexity. Too many tools. Too many steps. Too many things that can go wrong during service.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -1,5 +1,7 @@
 ---
 title: "Tech Guide: Top 5 Free Presentation Tools (And Why Cloud of Worship Wins)"
+seoTitle: "Holyrics, OpenLP, VideoPsalm and Quelea: Free Tools Compared"
+metaDescription: "Holyrics, OpenLP, VideoPsalm, Quelea and Cloud of Worship: five free church presentation tools and who each one suits best."
 description: As we navigate 2026, church ministry is more digital than ever. From seamless livestreams to interactive sermon notes, technology is no longer a luxury, it’s the backbone of congregational connection. Yet, for many media teams, the very tools meant to simplify Sunday mornings have become a source of "technical friction."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

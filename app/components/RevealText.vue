@@ -4,12 +4,13 @@
     ref="root"
     class="reveal-text"
     :class="{ revealed, scrub, focus: effect === 'focus' }"
-    :aria-label="link ? label : undefined"
+    :aria-label="labelled ? label : undefined"
   >
     <!-- The words below are split into animated pieces and hidden from screen
          readers, so they read this instead. (aria-label isn't allowed on a
-         plain <p> or <span>.) -->
-    <span v-if="!link" class="sr-only">{{ label }}</span>
+         plain <p> or <span>. Headings do allow it, which also keeps their text in
+         the HTML once, so search engines don't read it twice.) -->
+    <span v-if="!labelled" class="sr-only">{{ label }}</span>
     <span v-for="(line, l) in parts" :key="l" class="reveal-line">
       <span class="reveal-line-inner">
         <template v-for="(word, w) in line" :key="w">
@@ -112,6 +113,7 @@ const root = ref(null)
 // phone's Largest Contentful Paint.
 const revealed = ref(props.immediate && !props.scrub)
 const label = computed(() => props.lines.join(" "))
+const labelled = computed(() => !!props.link || /^h[1-6]$/.test(props.as))
 
 const parts = computed(() => {
   const step = props.stagger ?? (props.by === "words" ? 0.04 : 0.022)

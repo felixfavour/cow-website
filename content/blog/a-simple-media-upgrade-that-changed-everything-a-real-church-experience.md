@@ -1,5 +1,7 @@
 ---
 title: "A Simple Media Upgrade That Changed Everything: A Real Church Experience"
+seoTitle: "How One Simple Church Media Upgrade Changed Services"
+metaDescription: "A real church's story: what changed for the congregation when slides stopped lagging behind the service, and why nobody had to announce it."
 description: "In many churches, media improvements are often judged from the control room.      Is the system faster?    Are transitions smoother?    Is the workflow easier for the team?  But there’s another perspective that matters just as much, if not more:  👉 The congregation.  Because at the end of the day, they are the ones experiencing what shows up on the screen."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -83,6 +83,8 @@
 </template>
 
 <script setup>
+import { everywhereLinks, pillarProduct, productGroups } from "~/data/products"
+
 const { reopen } = useCookieConsent()
 const route = useRoute()
 
@@ -110,15 +112,13 @@ const groups = [
     ],
   },
   {
-    title: "Unique Features",
+    title: "Products",
     links: [
-      { label: "Browser-ready UX", href: "/features/browser-ready" },
-      { label: "Offline-first Experience", href: "/features/offline-first" },
-      { label: "Team Workflow", href: "/features/team-workflow" },
-      { label: "Bible & Scripture", href: "/features/bible-verses" },
-      { label: "Songs & Hymns", href: "/features/song-lyrics" },
-      { label: "Live Projection", href: "/features/live-projection" },
-      { label: "Live Transcription", href: "/features/live-transcription" },
+      ...productGroups.flatMap((group) => group.links).filter((link) => link.href.startsWith("/features/")),
+      { label: "Church Cloud", href: "/docs/teams-and-collaboration/your-church-cloud" },
+      ...everywhereLinks,
+      { label: pillarProduct.name, href: pillarProduct.href },
+      { label: "Switch to us", href: "/switch" },
     ],
   },
   {

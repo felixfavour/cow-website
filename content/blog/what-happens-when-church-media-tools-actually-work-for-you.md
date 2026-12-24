@@ -1,5 +1,6 @@
 ---
 title: What Happens When Church Media Tools Actually Work for You
+metaDescription: "One user's story of church media tools that finally helped: easier to use, quick support and everything in one place on a Sunday."
 description: In many churches, media teams don’t struggle because they lack passion.  They struggle because the tools are not always easy to use.      Too many steps    Too much confusion    Too little guidance  And in a live environment, that combination creates pressure.  But what happens when the system is different?  When the tool doesn’t just work, but actually works with you?
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -1,5 +1,7 @@
 ---
 title: "Empowering the Next Generation: How Churches Can Involve Youth in Church Media"
+seoTitle: "How to Involve Youth in Your Church Media Team"
+metaDescription: "Why young people do well in church media, how to train them for each role, and how simple tools help them serve with confidence."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/photo-1716966383641-1d0866ba024b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fFlvdXRoJTIwaW4lMjBDaHVyY2glMjBNZWRpYSUyMGxhbmRzY2FwZXxlbnwwfHwwfHx8MA%3D%3D

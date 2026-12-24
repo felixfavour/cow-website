@@ -1,5 +1,6 @@
 ---
 title: What One Feature Request Reveals About the Future of Church Media
+seoTitle: "Why Churches Need Slides in More Than One Language"
 description: Sometimes, the most important insights don’t come from long feedback forms.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
@@ -13,7 +14,7 @@ read_time: Sometimes, the most important insights don’t come from long feedbac
 tag: How-to, Guides
 updated: April 27, 2026 10:00 AM
 user_title: What One Feature Request Reveals About the Future of Church Media
-metaDescription: Sometimes, the most important insights don’t come from long feedback forms.
+metaDescription: "One user asked for the Bible in Spanish. What that small request says about multilingual congregations and the slides they need."
 ---
 
 Sometimes, the most important insights don’t come from long feedback forms.

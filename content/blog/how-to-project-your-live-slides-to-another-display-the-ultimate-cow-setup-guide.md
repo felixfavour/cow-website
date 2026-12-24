@@ -1,5 +1,6 @@
 ---
 title: "How to Project Your LIVE Slides to Another Display: The Ultimate CoW Setup Guide"
+seoTitle: "Fix Church Projector Problems: Go Live Not Working"
 metaDescription: "Fix common live-display problems in Cloud of Worship: an unresponsive Go Live button, streaming verses to OBS or Prism Live, Smart TV connections and more."
 docs: "/docs/going-live/multi-screen-setup"
 author: Praise Simileoluwa
@@ -8,7 +9,7 @@ cover: https://images.unsplash.com/photo-1740645580366-c4f1de0219dd?w=600&auto=f
 created: February 26, 2026 7:00 PM
 paragraph: ""
 tag: " Guides"
-updated: February 26, 2026 7:00 PM
+updated: December 24, 2026 11:00 AM
 ---
 
 
@@ -19,19 +20,32 @@ updated: February 26, 2026 7:00 PM
 **The Fix:**
 
 1. **Check Display Mode:** Ensure your Windows display is set to **"Extend"** (Windows Key + P) and not "Duplicate."
-2. **Version Check:** Ensure you are on version **v0.36.8 or higher**. A specific fix was pushed for this.
+2. **Update the App:** In the Windows app, restart it to install the latest version. In a browser, reload the page.
 3. **Browser Permissions:** If using Chrome, look for a small icon in the address bar asking for permission to "Manage multiple windows." Click **Allow**.
 4. **Hardware Reset:** If the second screen was recently disconnected, restart the CoW app to refresh the display detection.
 
 ## **Guide 2: How to Stream Bible Verses to Prism Live/OBS**
 
-**Context:** The direct "Livestream URL" feature is currently in private beta/maintenance.
+**Context:** You no longer need a capture card. Cloud of Worship can send your slides straight to your streaming software, by link or over NDI.
 
-**The Fix (Alternatives):**
+**Option A: Livestream link (any browser)**
 
-- **Option A (Capture Card):** Use a physical HDMI capture card to send the CoW output from your media PC into your streaming PC as a Video Input.
-- **Option B (Window Capture):** In OBS/Prism, use "Window Capture" to select the Cloud of Worship display window.
-- **Note:** We are working on adding **NDI support** soon to make this wireless and seamless.
+1. Click **Go Live**, then **Copy livestream link**.
+2. In OBS, vMix or Prism Live, add a **Browser Source** and paste the link.
+3. Take a slide live. It shows in your stream too.
+
+The link belongs to the schedule you have open. If you switch schedules, copy a new one. It needs an internet connection. Free churches get 5 sessions, and Teams has no limit. See the [livestream link guide](/docs/going-live/livestream-output-obs-vmix).
+
+**Option B: NDI (Windows app, free)**
+
+1. Install the NDI runtime from [ndi.video/tools](https://ndi.video/tools/).
+2. In the Cloud of Worship Windows app, open **Settings → NDI / Live Stream Settings** and switch on **Broadcast live output over NDI**.
+3. Open the live window. NDI starts with it.
+4. In your streaming software, add an NDI source and pick **CoW Live Output**. OBS and Prism Live need an NDI plugin first.
+
+Both computers must be on the same network. See the [NDI guide](/docs/going-live/ndi-output).
+
+**Still stuck?** Use **Window Capture** in OBS to select the live window, or send the output through an HDMI capture card.
 
 ## **Guide 3: "Display Failed" or Smart TV Connection Issues**
 

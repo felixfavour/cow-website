@@ -1,5 +1,7 @@
 ---
 title: "The 10-Second Rule: How Response Time Shapes the Church Experience"
+seoTitle: "The 10-Second Rule for Church Slides"
+metaDescription: "What a congregation notices when a slide is 2, 5 or 10 seconds late, and how church media teams can bring that response time down."
 description: "In many churches, attention is placed on visible elements, sound quality, screen clarity, and overall production.  But there is a less obvious factor that significantly shapes the service experience: Response time.  This refers to the gap between when something is said on stage and when it appears on the screen.  Though often overlooked, this small window plays a major role in maintaining flow, attention, and engagement."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

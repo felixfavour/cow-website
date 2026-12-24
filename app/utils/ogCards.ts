@@ -57,6 +57,14 @@ export const OG_CARDS = {
   liveProjection: { file: "features-live-projection", eyebrow: "Feature", accent: "One click to the screen.", title: "Live projection your team can trust." },
   liveTranscription: { file: "features-live-transcription", eyebrow: "Feature", accent: "Live captions,", title: "generated as your pastor speaks." },
   songLyrics: { file: "features-song-lyrics", eyebrow: "Feature", accent: "Song lyrics", title: "cued up before the band starts." },
+  slideTemplates: { file: "features-slide-templates", eyebrow: "Feature", accent: "Slide templates.", title: "Start with a slide that already looks good." },
+  stageDisplay: { file: "features-stage-display", eyebrow: "Feature", accent: "Stage display.", title: "The band always knows what's next." },
+  phoneRemote: { file: "features-phone-remote", eyebrow: "Feature", accent: "Phone remote.", title: "Run the screen from your pocket." },
+  liveStreaming: { file: "features-live-streaming", eyebrow: "Feature", accent: "Stream to YouTube", title: "with no other software." },
+  cameras: { file: "features-cameras", eyebrow: "Feature", accent: "Cameras.", title: "The preacher and the verse, side by side." },
+  obsVmix: { file: "features-obs-vmix", eyebrow: "Feature", accent: "OBS and vMix.", title: "One link puts your slides on the stream." },
+  ndiOutput: { file: "features-ndi-output", eyebrow: "Feature", accent: "NDI output.", title: "Your slides, on the video desk's network." },
+  churchCloud: { file: "features-church-cloud", eyebrow: "Feature", accent: "Church Cloud.", title: "Uploads and sermons, in one place." },
 } as const satisfies Record<string, OgCard>
 
 export type OgCardKey = keyof typeof OG_CARDS

@@ -157,11 +157,11 @@
 const { mergeUtmsIntoUrl } = useUtm()
 const { churchCountLabel } = useChurchCount()
 useHead({
-  title: "Contact Us | Cloud of Worship",
+  title: "Contact Cloud of Worship: Email, WhatsApp and Support",
 })
 useSeoMeta({
-  title: "Contact Us | Cloud of Worship",
-  ogTitle: "Contact Us | Cloud of Worship",
+  title: "Contact Cloud of Worship: Email, WhatsApp and Support",
+  ogTitle: "Contact Cloud of Worship: Email, WhatsApp and Support",
   description:
     "Questions about Cloud of Worship? Reach the team by email, join the WhatsApp community, or send a feature request. We reply to every church.",
   ogDescription:

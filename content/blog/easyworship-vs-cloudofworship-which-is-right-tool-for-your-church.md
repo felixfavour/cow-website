@@ -1,5 +1,7 @@
 ---
 title: "EasyWorship vs Cloud of Worship: Choosing the Right Tool for your Church"
+seoTitle: "EasyWorship Alternative: EasyWorship vs Cloud of Worship"
+metaDescription: "Looking for an EasyWorship alternative? Compare price, Windows and Mac support, song libraries and templates, with a quick table at the end."
 author: Favour Felix
 cover: /images/blog/blog-ew-comparison.webp
 created: November 1, 2024 04:00 PM

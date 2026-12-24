@@ -1,6 +1,6 @@
 ---
 title: "Your Church's Cloud"
-seoTitle: "Church Media Cloud: Storage, Uploads and Sermons"
+seoTitle: "Church Cloud Storage and Sermons"
 description: "See how much space your church has left, clear old uploads, read past sermons and invite your media team from one place."
 category: "Teams & Collaboration"
 order: 2

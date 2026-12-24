@@ -1,5 +1,7 @@
 ---
 title: "Understanding the Cloud of Worship Layout."
+seoTitle: "Cloud of Worship Layout: The Control Center Explained"
+metaDescription: "A quick tour of the Cloud of Worship Control Center: Quick Actions, the preview and edit area, and the slide schedule."
 docs: "/docs/control-center/layout-overview"
 author: Favour Felix
 cover: /images/blog/blog-understanding-layout.webp

@@ -1,5 +1,7 @@
 ---
 title: How Your Church Can Use Tech to Improve Service Engagement
+seoTitle: "Church Technology That Increases Engagement: 6 Ideas"
+metaDescription: "Six ways church technology can increase engagement: live lyrics and scripture, interactive screens, remote rehearsals, feedback and better sound."
 author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/blog-tech-team.webp

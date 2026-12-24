@@ -1,5 +1,7 @@
 ---
 title: "From Stage to Screen: Why Clarity, Not Creativity, Drives Better Church Experiences"
+seoTitle: "Why Clear Church Slides Beat Creative Ones"
+metaDescription: "Clear slides help people worship more than clever ones. Practical standards for readable fonts, simple backgrounds and consistent church slides."
 description: "In many churches today, there is a growing desire to improve the “look” of services.  Better slides.  Better designs.  Better visuals.  And while creativity is valuable, there is a quiet truth that often gets overlooked:  Clarity matters more than creativity.  Not because creativity is unimportant, but because in live environments, clarity is what sustains attention."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

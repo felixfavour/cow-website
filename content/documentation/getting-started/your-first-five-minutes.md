@@ -1,7 +1,7 @@
 ---
 title: "Your First Five Minutes"
 seoTitle: "Project Your First Slide in 5 Min"
-description: "From login to a Bible verse on your projector in five short steps."
+description: "Go from signing in to a Bible verse on your church projector in five short steps. No training needed."
 category: "Getting Started"
 order: 5
 lastUpdated: "2026-09-30"

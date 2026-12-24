@@ -34,6 +34,7 @@
             <a :href="signupUrl" class="pill-btn fp-cta">Get started for free</a>
             <a href="#sunday" class="fp-link">See how it goes on Sunday</a>
           </div>
+          <p v-if="feature.note" class="fp-note mt-6">{{ feature.note }}</p>
         </div>
 
         <!-- The picture: no text selection, no dragging, no I-beam. -->
@@ -53,6 +54,43 @@
           <dd class="fp-fact-label">{{ fact.label }}</dd>
         </div>
       </dl>
+    </section>
+
+    <!-- THE REAL APP -->
+    <section v-if="feature.clip" class="bg-white px-2 pb-20 md:px-[39px] md:pb-28">
+      <div class="fp-app overflow-hidden rounded-[32px] md:rounded-[48px]">
+        <div
+          class="mx-auto flex max-w-[1240px] flex-col items-center gap-10 px-5 pt-14 md:gap-14 md:px-12 md:pt-20"
+          :class="{ 'lg:flex-row lg:justify-around': feature.clip.phone }"
+        >
+          <RevealText
+            as="h2"
+            :lines="feature.clip.title"
+            class="fp-h2 text-center font-bold text-white"
+            :class="{ 'lg:text-left': feature.clip.phone }"
+          />
+          <div v-if="feature.clip.image" class="fp-window">
+            <img
+              :src="feature.clip.image"
+              :alt="feature.clip.label"
+              :width="feature.clip.width"
+              :height="feature.clip.height"
+              loading="lazy"
+              draggable="false"
+            />
+          </div>
+          <AppClip
+            v-else
+            class="fp-window"
+            :class="{ 'is-phone': feature.clip.phone }"
+            :src="feature.clip.video"
+            :poster="feature.clip.poster"
+            :width="feature.clip.width"
+            :height="feature.clip.height"
+            :label="feature.clip.label"
+          />
+        </div>
+      </div>
     </section>
 
     <!--
@@ -88,11 +126,12 @@
       <div
         class="mx-auto grid max-w-[1600px] gap-12 px-5 py-20 md:px-10 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16 lg:px-16 lg:py-36"
       >
-        <RevealText
-          as="h2"
-          :lines="['Questions,', 'answered.']"
-          class="fp-h2 font-bold lg:sticky lg:top-[120px] lg:self-start"
-        />
+        <div class="lg:sticky lg:top-[120px] lg:self-start">
+          <RevealText as="h2" :lines="['Questions,', 'answered.']" class="fp-h2 font-bold" />
+          <p v-if="feature.guide" class="fp-intro mt-6 max-w-[380px]">
+            Ready to set it up? <a :href="feature.guide" class="fp-guide">Read the guide</a>
+          </p>
+        </div>
         <div class="fp-faqs">
           <details v-for="faq in feature.faqs" :key="faq.question" class="fp-faq">
             <summary @click.prevent="toggleFaq">
@@ -152,6 +191,7 @@
 <script setup>
 import { PhArrowRight, PhPlus } from "@phosphor-icons/vue"
 import { features } from "~/data/features"
+import { everywhereLinks, productGroups } from "~/data/products"
 
 const props = defineProps({
   feature: { type: Object, required: true },
@@ -168,9 +208,15 @@ const signupUrl = computed(() =>
 // The system's pastels, in its order.
 const pastels = ["#E2F0FF", "#FDEFD4", "#FFE9E8", "#E3F5E9"]
 
-const others = computed(() =>
-  Object.values(features).filter((f) => f.slug !== props.feature.slug)
-)
+// The next six in menu order, so the closest relatives come first.
+const others = computed(() => {
+  const order = [...productGroups.flatMap((g) => g.links), ...everywhereLinks].map((l) => l.href.split("/").pop())
+  const at = order.indexOf(props.feature.slug)
+  return [...order.slice(at + 1), ...order.slice(0, at)]
+    .map((slug) => Object.values(features).find((f) => f.slug === slug))
+    .filter(Boolean)
+    .slice(0, 6)
+})
 
 // "Find the verse *before*" -> heavy words, with the starred ones thin.
 const posterLines = computed(() =>
@@ -225,12 +271,23 @@ useHead({
       type: "application/ld+json",
       innerHTML: JSON.stringify({
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: feature.faqs.map((faq) => ({
-          "@type": "Question",
-          name: faq.question,
-          acceptedAnswer: { "@type": "Answer", text: faq.answer },
-        })),
+        "@graph": [
+          {
+            "@type": "FAQPage",
+            mainEntity: feature.faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.question,
+              acceptedAnswer: { "@type": "Answer", text: faq.answer },
+            })),
+          },
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "Home", item: "https://cloudofworship.com" },
+              { "@type": "ListItem", position: 2, name: feature.seoTitle.replace(" | Cloud of Worship", ""), item: url },
+            ],
+          },
+        ],
       }),
     },
   ],
@@ -339,6 +396,50 @@ onBeforeUnmount(() => {
 }
 .fp-link:hover {
   color: #6b17a9;
+}
+
+.fp-note {
+  max-width: 460px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: #4b5263;
+}
+.fp-guide {
+  font-weight: 600;
+  color: #6b17a9;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ---- The real app, big, on night ---- */
+.fp-app {
+  background:
+    radial-gradient(70% 60% at 50% 112%, rgba(168, 85, 247, 0.75) 0%, rgba(126, 34, 206, 0.35) 45%, rgba(126, 34, 206, 0) 100%),
+    #0c0f19;
+}
+.fp-window {
+  overflow: hidden;
+  width: 100%;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14), 0 30px 80px -20px rgba(0, 0, 0, 0.7);
+}
+.fp-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+@media (min-width: 768px) {
+  .fp-window {
+    border-radius: 24px 24px 0 0;
+  }
+}
+.fp-window.is-phone {
+  width: min(300px, 78%);
+  aspect-ratio: 390 / 640;
+  border-radius: 40px 40px 0 0;
+  box-shadow: 0 0 0 9px #1b1f2e, 0 0 0 11px rgba(255, 255, 255, 0.2), 0 30px 80px -20px rgba(0, 0, 0, 0.7);
 }
 
 /* The stage the product floats on. */

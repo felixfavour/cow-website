@@ -1,6 +1,6 @@
 ---
 title: "Trying CoW Without an Account"
-seoTitle: "Try Cloud of Worship Without Signing Up"
+seoTitle: "Try It Free Without an Account"
 description: "Build a service schedule and project slides as a guest, then sign up and keep your work."
 category: "Getting Started"
 order: 7

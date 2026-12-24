@@ -1,5 +1,7 @@
 ---
 title: Why Church Media Teams Burn Out (And How to Fix It Without Losing Your Best Volunteers)
+seoTitle: "Church Media Team Burnout: Causes and How to Fix It"
+metaDescription: "Why church media volunteers burn out, from last-minute slides to leaning on a few people, and what healthy media teams do differently."
 description: Church media teams are some of the most committed yet most overlooked groups in modern ministry.  They arrive early.  They stay late.  They fix problems no one else sees.  And yet, many of them quietly leave.  Not because they don’t love serving, but because something in the system is broken.  This article explores why church media volunteers burn out and how churches can build healthier, more sustainable media teams using better structure, communication, and technology.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

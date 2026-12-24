@@ -1,5 +1,7 @@
 ---
 title: How to Access thousands of songs for your church compiled by others
+seoTitle: "Find Thousands of Worship Song Lyrics for Your Church"
+metaDescription: "How to search worship song lyrics shared by other churches, add them to your own library and share yours so others can sing them too."
 docs: "/docs/building-your-service/adding-songs-and-hymns"
 author: Favour Felix
 cover: /images/blog/blog-song-library.webp

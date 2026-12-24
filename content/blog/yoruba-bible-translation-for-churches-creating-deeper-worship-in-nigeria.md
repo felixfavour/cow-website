@@ -1,5 +1,7 @@
 ---
 title: "Yoruba Bible Translation for Churches: Creating Deeper Worship in Nigeria"
+seoTitle: "Yoruba Bible on Screen for Churches in Nigeria"
+metaDescription: "How churches in Nigeria can show the Yoruba Bible on screen beside English, so everyone in the service can follow the reading."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/yoruba-bible-article-image.webp

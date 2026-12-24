@@ -1,5 +1,7 @@
 ---
 title: How to Get Your Pastor Comfortable With Church Tech, Without Stress
+seoTitle: "How to Help Your Pastor Get Comfortable with Church Tech"
+metaDescription: "Three steps to help your pastor feel at ease with church tech: start with the real problem, show it working, and take the pressure off."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/pulpit-image.webp

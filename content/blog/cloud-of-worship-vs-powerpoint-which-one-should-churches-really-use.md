@@ -1,5 +1,6 @@
 ---
 title: "Cloud of Worship vs PowerPoint: Which One Should Churches Really Use?"
+seoTitle: "PowerPoint vs Church Presentation Software: Which to Use?"
 description: Many churches still rely on PowerPoint.  It’s familiar.  It’s available.  It works.  But is it built for church use?
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

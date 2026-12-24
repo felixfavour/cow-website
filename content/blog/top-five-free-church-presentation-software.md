@@ -1,66 +1,173 @@
 ---
-title: "Top 5 Free Church Presentation Software Options in 2025"
-seoTitle: "5 Free Church Presentation Software Options Compared"
-metaDescription: "OpenLP, EasyWorship, Worship Extreme, ProPresenter and Cloud of Worship compared: what each free church presentation software includes and its limits."
+title: "Top 5 Free Church Presentation Software Options"
+seoTitle: "5 Best Free Church Presentation Software Options Compared"
+metaDescription: "OpenLP, EasyWorship, WorshipTools, ProPresenter and Cloud of Worship compared: which are really free, which are trials, and what you give up."
 author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/blog-app-comparison.webp
 created: February 22, 2025 11:00 AM
-updated: February 22, 2025 11:00 AM
-paragraph: Churches are always looking for the best ways to enhance their worship services without breaking the budget. One crucial tool is church presentation software that helps display lyrics, scriptures, and sermon slides seamlessly.
+updated: December 24, 2026 11:00 AM
+paragraph: "Three of these five church presentation tools are free for good. Two are paid tools with a free trial. Here is what each one gives you, what it leaves out, and what it costs if you outgrow it."
 tag: Comparison, Guides
 ---
 
-Churches are always looking for the best ways to enhance their worship services without breaking the budget. One crucial tool is church presentation software that helps display lyrics, scriptures, and sermon slides seamlessly.
+Search for free church presentation software and you will find two different things under one name: tools that are free for good, and paid tools with a free trial.
 
-If you're searching for a free or cost-effective solution, we've compiled the top five free church presentation software options for your church to consider in 2025.
+Of the five here, **OpenLP, WorshipTools Presenter and Cloud of Worship are free to keep using**. **EasyWorship and ProPresenter are paid**, with a trial of 30 days and 14 days.
 
-## Why Church Presentation Software Matters :span{.as-h3}
+We make Cloud of Worship, so weigh our view of it with that in mind. We checked the other four on their makers' own websites on December 24, 2026. Prices are in US dollars and can change.
 
-Church presentation software simplifies the technical aspects of the service experience, allowing media and worship teams to focus on delivering impactful services. 
+## The five compared :span{.as-h3}
 
-Features like seamless lyric projection, scripture display, and media integration improve engagement and ensure smooth service flow. Many churches rely on these tools to create visually appealing and organized worship services that encourage congregation participation.
+| | Is it free? | Runs on | What the free version lacks | Paid price |
+|---|---|---|---|---|
+| **OpenLP** | Yes, all of it | Windows, Mac, Linux, FreeBSD | Most modern Bible translations, PowerPoint on a Mac | None |
+| **WorshipTools Presenter** | Yes, free plan | Windows, Mac | Stage display, phone remote, more than one output screen | From $19 a month |
+| **Cloud of Worship** | Yes, free plan for one operator | Any modern browser, plus a Windows app | Teammates, stage display, countdowns, alerts | [See pricing](/pricing) |
+| **EasyWorship** | No, 30-day trial | Windows, Mac | Ends after 30 days | From $17.50 a month, billed yearly |
+| **ProPresenter** | No, 14-day trial | Windows, Mac | Ends after 14 days, and needs a card to start | $29 a month, or $289 a year, per seat |
 
-By using the right software, churches can save time on preparation while maintaining high-quality presentations that resonate with the congregation.
+## Which one should you pick? :span{.as-h3}
 
-1. OpenLP
-2. EasyWorship (Free Version)
-3. Worship Extreme (Free Plan)
-4. ProPresenter (Limited Free Version)
-5. [Cloud of Worship](https://cloudofworship.com/)
+- **You want everything free, on one computer:** OpenLP.
+- **You want free slides and volunteer planning together:** WorshipTools.
+- **You want nothing to install, or you use a Chromebook:** Cloud of Worship.
+- **You have a budget and want a desktop app with a media library:** EasyWorship.
+- **You run several screens or a large production:** ProPresenter.
 
-## 1. OpenLP :span{.as-h3}
+## 1. OpenLP: free, with no paid plan :span{.as-h3}
 
-OpenLP is an open-source church presentation software offering a range of features, including PowerPoint integration, media playback, and remote control access. It’s completely free and great for churches that need a no-cost, customizable solution. 
+[OpenLP](https://openlp.org/) is open source and has no paid version. You can install it on as many computers as you like.
 
-OpenLP supports Linux, Windows, and macOS, making it accessible across various devices. However, it can be hard to learn, the design feels outdated, and it doesn’t handle videos as well as some paid options. The mobile remote feature can also be unreliable.
+**What you get**
 
-## 2. EasyWorship (Free Version) :span{.as-h3}
+- Songs, Bibles, images, video and custom slides in one service list.
+- A remote and a stage view that open in a phone or tablet browser.
+- Song imports from other worship programs.
+- PowerPoint or LibreOffice slides on Windows, and LibreOffice slides on Linux.
 
-EasyWorship provides a free trial version that includes essential features such as lyric slides, video support, and scripture display. While the full version requires payment, the free version can be useful for small congregations. 
+**What it lacks**
 
-EasyWorship is known for its user-friendly interface, making it ideal for churches that want to transition smoothly from traditional slides to digital presentations. **The free version is limited, and the full version requires payment. While it’s easy to use, smaller churches may find the free plan too restrictive for their needs.**
+- Many modern Bible translations. OpenLP says it [can't afford the licences](https://manual.openlp.org/faq.html) for them, so you find and import your own.
+- PowerPoint, Keynote and LibreOffice slides [on a Mac](https://manual.openlp.org/system_requirements.html).
+- Frequent updates. The current stable version, 3.1.7, came out in [February 2025](https://openlp.org/blog/2025/02/16/openlp-317-pondering-perez-released). Version 4 is still in early testing.
 
-## 3. Worship Extreme (Free Plan) :span{.as-h3}
+**Best for:** one operator on one computer who wants every feature at no cost. We also have a closer look at [OpenLP and Cloud of Worship](/blog/openlp-vs-cloud-of-worship-which-one-is-more-practical-for-your-church).
 
-Worship Extreme’s free plan offers cloud storage, presentation tools, and an intuitive drag-and-drop interface for seamless service planning. The software allows teams to synchronize presentations across multiple locations, making it perfect for churches with online or multi-campus services. 
+## 2. WorshipTools Presenter: free plan, once called Worship Extreme :span{.as-h3}
 
-Its integration with various media sources enhances worship experiences by providing access to a library of songs, videos, and scriptures in real time. **Some features are only available in the paid version, and churches needing more customization may find the free plan limiting.**
+If you are looking for Worship Extreme, this is it. The app is now [Presenter by WorshipTools](https://www.worshiptools.com/en-us/presenter), and its free plan has no end date and asks for no card.
 
-## 4. ProPresenter (Limited Free Version) :span{.as-h3}
+**What you get**
 
-ProPresenter is a professional-grade worship presentation software with a free version that includes limited features but still allows churches to display lyrics and scripture. While the paid version unlocks advanced features like live streaming support, the free version is a great starting point for churches that need a reliable presentation tool. 
+- Unlimited songs, services and installs, online or offline.
+- More than 45 Bibles, and lyrics import from SongSelect.
+- Planning, chord charts and a church database in the same free account.
+- 10 users and 500 MB of cloud storage.
 
-ProPresenter is widely used in larger churches for its robust media handling capabilities and high-definition video support. Many advanced features, like live streaming, require the paid version, and its tech-heavy setup may be challenging for smaller churches or less tech-savvy users.
+**What it lacks**
 
-## 5. [Cloud of Worship](https://cloudofworship.com/) :span{.as-h3}
+- Stage display, the phone remote and more than one output screen. These start on Pro.
+- Long services. The free plan stops at 15 items per service, and each song, video or set of slides counts as one.
+- Presenting from two computers at once. That needs Pro Plus.
 
-Unlike other options, Cloud of Worship is a fully browser-based platform with offline capabilities, eliminating the need for installations and complex setups. It’s free to use with essential features and designed specifically to streamline church services. With an intuitive interface and multi-device accessibility, Cloud of Worship is ideal for churches looking for a simple yet powerful solution.
+**If you outgrow it:** Pro is $19 a month and Pro Plus is $29 a month, on the [WorshipTools pricing page](https://www.worshiptools.com/en-us/pricing).
 
-**Cloud of Worship supports multimedia integration, enabling churches to incorporate worship videos, sermon illustrations, and live-streamed services into your presentations.**
+**Best for:** churches that want slides, volunteer schedules and chord charts from one place.
 
-This added flexibility ensures that worship services remain engaging and dynamic, helping churches connect with their congregations on a deeper level.
+## 3. Cloud of Worship: free plan, runs in your browser :span{.as-h3}
 
-Another key benefit of Cloud of Worship is its ability to support remote teams. Worship leaders can plan services from anywhere, ensuring that even those who are not physically present in the church can collaborate on worship presentations.
+[Cloud of Worship](https://cloudofworship.com/) is ours. It is open source and [runs in your browser](/features/browser-ready), so it works on Windows, Mac, Linux and Chromebooks with nothing to install. The free plan is for one operator, with no end date and no watermark.
 
-Sign up for Cloud of Worship today to experience hassle-free worship presentation! Interested in signing up for Cloud of Worship, **click [here](https://app.cloudofworship.com/signup) to sign your church up.**
+**What you get**
+
+- Bible verses, over 3,000 hymns, and lyrics you add yourself.
+- Images, audio and video from your computer.
+- [Offline use](/docs/settings-and-shortcuts/offline-use), so the service carries on if the Wi-Fi drops.
+- A Windows app with [NDI output](/docs/going-live/ndi-output) for livestreams.
+
+**What it lacks**
+
+- Teammates. Inviting people needs a paid plan.
+- Stage display, countdowns, alerts, slide templates and YouTube slides. These are paid too.
+- Unlimited song search. You can add 50 songs a month from the shared library.
+- Unlimited livestream links. You get 5 sessions for OBS or vMix.
+- A Mac or Linux app. Use the browser on those.
+
+**If you outgrow it:** Teams adds more people and the features above. See [plans and prices](/pricing).
+
+**Best for:** small teams, older laptops, and churches that prepare slides away from the building.
+
+## 4. EasyWorship: a 30-day trial, not a free version :span{.as-h3}
+
+[EasyWorship](https://easyworship.com/) has served churches for more than 25 years. It has no free plan. The [trial](https://easyworship.com/software/download) gives you every feature for 30 days, with no watermark and no card. There is also a quick download that puts a watermark on your live screen.
+
+**What you get in the trial**
+
+- Lyrics, scripture, video and sermon slides on Windows and Mac.
+- SongSelect built in.
+- More than 100 Bible translations to search.
+- NDI output for livestreams.
+
+**What to know first**
+
+- After 30 days you need a subscription.
+- Basic starts at $17.50 a month, billed as $210 a year. Premium, with over 52,000 backgrounds and countdowns, starts at $27.50 a month, billed as $330 a year.
+- The [price depends on your weekly attendance](https://easyworship.com/software/pricing). It covers several computers in one location.
+
+**Best for:** churches with a budget that want a desktop app and helpful support. If you are weighing it up, read [EasyWorship and Cloud of Worship compared](/blog/cloud-of-worship-vs-easyworship-which-one-works-better-for-your-church).
+
+## 5. ProPresenter: a 14-day trial, not a free version :span{.as-h3}
+
+[ProPresenter](https://renewedvision.com/propresenter) is the most production-focused tool here. It has no free plan for live services. The [14-day trial](https://support.renewedvision.com/hc/en-us/articles/4412269910419-How-to-Request-a-Two-Week-Trial-for-ProPresenter) is the full app with no watermark, one per organization. It needs a card, and it becomes a paid subscription unless you cancel.
+
+You can also run it without a subscription to build and test slides. A [watermark then appears at random](https://support.renewedvision.com/hc/en-us/articles/360042103673-Registering-ProPresenter-7-Moving-a-seat-from-one-computer-to-another) on your output screens, so it isn't one for Sunday.
+
+**What you get in the trial**
+
+- Up to 8 different outputs, each with its own layout.
+- NDI and broadcast video hardware support.
+- Live editing while slides are on screen.
+- Support 7 days a week.
+
+**What to know first**
+
+- It costs $29 a month, or $289 a year, for each seat.
+- On a Mac it needs macOS 14 or newer.
+
+**Best for:** larger churches with several screens and a trained media team. See [ProPresenter and Cloud of Worship compared](/blog/propresenter-vs-cloud-of-worship-which-one-fits-your-church-better).
+
+## Before you choose :span{.as-h3}
+
+Test your top two with last Sunday's songs and readings, on the computer and projector you will really use. Then ask:
+
+1. **What happens after the trial?** If there is no budget, start with one of the three free tools.
+2. **How many screens do you need?** A stage display is free in OpenLP, and paid in WorshipTools and Cloud of Worship.
+3. **Who prepares the slides?** If it is more than one person, check how each tool handles a team.
+4. **What if the internet drops?** All three free tools can present offline. Try it before Sunday.
+
+Want more free tools? Our guide to [open source church presentation software](/blog/best-open-source-church-presentation-software) also covers FreeShow and Quelea. Already using something else? See [how to switch](/switch).
+
+## Common questions :span{.as-h3}
+
+### Is EasyWorship free? :span{.as-h4}
+
+No. It has a free 30-day trial with every feature. After that, plans start at $17.50 a month, billed yearly.
+
+### Is ProPresenter free? :span{.as-h4}
+
+Not for live services. The trial lasts 14 days. Without a subscription you can still build slides, but a watermark appears on your screens.
+
+### What is the best completely free church presentation software? :span{.as-h4}
+
+OpenLP is the one here with no paid plan at all. WorshipTools and Cloud of Worship have free plans you can keep using, with some features held for paying churches.
+
+### Which free option works on a Chromebook? :span{.as-h4}
+
+Cloud of Worship, because it runs in the browser. OpenLP and WorshipTools Presenter are installed on a computer.
+
+## Try it before Sunday :span{.as-h3}
+
+If a browser-based tool suits your church, set up one service and put it on your projector this week.
+
+**[Get started for free](https://app.cloudofworship.com/signup)**

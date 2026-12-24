@@ -236,11 +236,11 @@ const steps = [
 ]
 
 const description =
-  "Download the Cloud of Worship desktop app for Windows. Native multi-monitor projection, NDI output for OBS and vMix, and background updates. Free on every plan."
+  "Download free church presentation software for Windows. Projector and second-screen support, NDI for OBS and vMix, and automatic updates."
 
 useSeoMeta({
-  title: "Download Cloud of Worship for Windows (Free)",
-  ogTitle: "Download Cloud of Worship for Windows",
+  title: "Download Cloud of Worship: Free Church Software for Windows",
+  ogTitle: "Download Cloud of Worship: Free Church Software for Windows",
   description,
   ogDescription: description,
   ogSiteName: "Cloud of Worship",

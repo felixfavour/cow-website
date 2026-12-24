@@ -372,7 +372,7 @@ const tableData = [
     plans: [
       [
         "Add & display your own song lyrics",
-        "Access over 1,300+ hymns offline",
+        "Access over 3,000+ hymns offline",
         "Personal library to save songs & slides",
       ],
       [

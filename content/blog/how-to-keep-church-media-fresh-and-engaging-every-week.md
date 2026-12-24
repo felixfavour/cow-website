@@ -1,5 +1,6 @@
 ---
 title: How to Keep Church Media Fresh and Engaging Every Week
+metaDescription: "Five ways to keep church media fresh each week: refresh templates, update your songs, match the sermon theme, tell stories and review."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/media-fresh-and-engaging.jpg

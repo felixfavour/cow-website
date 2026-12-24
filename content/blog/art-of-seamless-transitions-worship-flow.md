@@ -1,5 +1,6 @@
 ---
 title: "Free Worship Leader and Slide Operator Cue Sheet Template"
+metaDescription: "A free cue sheet template that keeps your worship leader and slide operator in step, with a filled-in example for a 20-minute worship set."
 author: Favour Felix
 author_img: /images/author/favour.jpg
 cover: /images/blog/art-of-seamless-transitions-worship-flow.jpg

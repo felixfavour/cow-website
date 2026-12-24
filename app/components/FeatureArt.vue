@@ -163,6 +163,104 @@
       </div>
       <span class="cp-stamp" style="left: 4cqw; top: 41cqw"><PhCheckCircle weight="fill" /> Saved on this device</span>
     </div>
+
+    <!-- Templates: the gallery, and the design picked from it. -->
+    <div v-else-if="kind === 'templates'" class="comp">
+      <div class="cp" style="left: 4cqw; top: 0; width: 38cqw">
+        <p class="cp-crumb">Quick Actions <PhCaretRight weight="bold" /> Templates</p>
+        <div class="cp-tile"><img src="/images/products/template-christmas.webp" alt="" draggable="false" /><b>Christmas lights</b></div>
+        <div class="cp-tile"><img src="/images/products/template-welcome.webp" alt="" draggable="false" /><b>Welcome home</b></div>
+      </div>
+      <div class="cp-pic" style="left: 30cqw; top: 15cqw; width: 66cqw; aspect-ratio: 2.2">
+        <img src="/images/products/template-rebuild.webp" alt="" draggable="false" />
+      </div>
+    </div>
+
+    <!-- Stage: what the band sees, over what the room sees. -->
+    <div v-else-if="kind === 'stage'" class="comp">
+      <div class="cp-pic" style="left: 46cqw; top: 0; width: 50cqw">
+        <img src="/images/products/projector.webp" alt="" draggable="false" />
+      </div>
+      <div class="cp-pic cp-stage" style="left: 4cqw; top: 15cqw; width: 68cqw">
+        <img src="/images/products/stage.webp" alt="" draggable="false" />
+      </div>
+      <span class="cp-stamp" style="left: 60cqw; top: 45cqw"><PhMusicNotes weight="fill" /> For the band only</span>
+    </div>
+
+    <!-- Phone: the slide on the projector, and the phone that put it there. -->
+    <div v-else-if="kind === 'phone'" class="comp">
+      <div class="cp-pic" style="left: 4cqw; top: 6cqw; width: 70cqw">
+        <img src="/images/products/projector.webp" alt="" draggable="false" />
+        <span class="cp-live" style="right: auto; left: 2.4cqw"><i></i>LIVE</span>
+      </div>
+      <div class="cp-phone"><img src="/images/products/phone.webp" alt="" draggable="false" /></div>
+    </div>
+
+    <!-- Streaming: the live slide, and the checks passing over it. -->
+    <div v-else-if="kind === 'streaming'" class="comp">
+      <div class="cp-pic" style="left: 4cqw; top: 0; width: 64cqw">
+        <img src="/images/products/projector.webp" alt="" draggable="false" />
+        <span class="cp-live" style="right: auto; left: 2.4cqw"><i></i>LIVE</span>
+      </div>
+      <div class="cp cp-checks" style="left: 48cqw; top: 13cqw; width: 48cqw">
+        <b>Pre-stream checks</b>
+        <p><i></i>All good. Ready when you are</p>
+        <dl>
+          <div><dt><i></i>Internet</dt><dd>24 Mbps upload</dd></div>
+          <div><dt><i></i>YouTube</dt><dd>Reachable</dd></div>
+          <div><dt><i></i>Audio</dt><dd class="meter"><span></span></dd></div>
+        </dl>
+        <span class="cp-btns"><u>Go live</u></span>
+      </div>
+    </div>
+
+    <!-- Cameras: the preacher, with the reading beside them. -->
+    <div v-else-if="kind === 'cameras'" class="comp">
+      <div class="cp-pair">
+        <img src="/images/products/camera.webp" alt="" draggable="false" />
+        <p>But God demonstrates His own love toward us, in that while we were still sinners, Christ died for us.<b>Romans 5:8 • NKJV</b></p>
+      </div>
+      <div class="cp cp-layouts">
+        <span>Layout</span><i class="on">Side by side</i><i>Picture in picture</i><i>Caption</i>
+      </div>
+    </div>
+
+    <!-- OBS: the link, and the slide arriving as a browser source. -->
+    <div v-else-if="kind === 'obs'" class="comp">
+      <div class="cp-bw" style="left: 22cqw; top: 12cqw; width: 74cqw">
+        <div class="cp-chrome"><span class="tab"><PhBrowser weight="fill" /> Browser source</span></div>
+        <div class="cp-bwbody">
+          <img src="/images/products/projector.webp" alt="" draggable="false" style="aspect-ratio: 1.95" />
+        </div>
+      </div>
+      <div class="cp cp-link" style="left: 4cqw; top: 0">
+        <PhLinkSimple weight="bold" />
+        <span><b>Copy livestream link</b>For OBS, vMix or similar software</span>
+      </div>
+    </div>
+
+    <!-- NDI: the source list on the video desk, and the slide it brings in. -->
+    <div v-else-if="kind === 'ndi'" class="comp">
+      <div class="cp-pic" style="left: 30cqw; top: 6cqw; width: 66cqw">
+        <img src="/images/products/projector.webp" alt="" draggable="false" />
+      </div>
+      <div class="cp cp-sources" style="left: 4cqw; top: 17cqw; width: 42cqw">
+        <p class="cp-crumb"><PhNetwork weight="fill" /> NDI sources</p>
+        <span>Camera 1</span>
+        <span>Camera 2</span>
+        <span class="on"><PhCheckCircle weight="fill" /> CoW Live Output</span>
+      </div>
+    </div>
+
+    <!-- Cloud: the church's cloud, with last month's sermons over it. -->
+    <div v-else-if="kind === 'cloud'" class="comp">
+      <div class="cp-shot" style="left: 4cqw; top: 0; width: 66cqw">
+        <img src="/images/products/cloud-home.webp" alt="" draggable="false" />
+      </div>
+      <div class="cp-shot" style="left: 50cqw; top: 18cqw; width: 46cqw">
+        <img src="/images/products/cloud-sermons.webp" alt="" draggable="false" />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -175,11 +273,13 @@ import {
   PhCaretRight,
   PhCheckCircle,
   PhCloudSlash,
+  PhLinkSimple,
   PhLock,
   PhLockKey,
   PhMagnifyingGlass,
   PhMicrophone,
   PhMusicNotes,
+  PhNetwork,
   PhSparkle,
   PhTextT,
   PhX,
@@ -939,7 +1039,198 @@ mark {
   color: #2f9e5c;
 }
 
+/* templates */
+.cp-tile {
+  margin-top: 1.8cqw;
+  font-size: 2.1cqw;
+}
+.cp-tile img {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.8cqw;
+  border-radius: 1.6cqw;
+}
+
+/* stage and phone */
+.cp-stage {
+  box-shadow: 0 0 0 1cqw #0c0f19, 0 3cqw 6cqw -1cqw rgba(12, 15, 25, 0.6);
+}
+.cp-phone {
+  position: absolute;
+  left: 66cqw;
+  top: 0;
+  width: 27cqw;
+  overflow: hidden;
+  border-radius: 4cqw;
+  box-shadow: 0 0 0 1cqw #0c0f19, 0 3cqw 6cqw -1cqw rgba(12, 15, 25, 0.7);
+}
+.cp-phone img,
+.cp-shot img {
+  display: block;
+  width: 100%;
+}
+.cp-shot {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 2cqw;
+  box-shadow: 0 2.4cqw 5cqw -1.6cqw rgba(12, 15, 25, 0.45);
+}
+
+/* streaming */
+.cp-checks b {
+  font-size: 2.6cqw;
+}
+.cp-checks p {
+  margin-top: 0.4cqw;
+  font-size: 2cqw;
+}
+.cp-checks p i,
+.cp-checks dt i {
+  display: inline-block;
+  width: 1.2cqw;
+  height: 1.2cqw;
+  margin-right: 1.2cqw;
+  border-radius: 9999px;
+  background: #22c55e;
+}
+.cp-checks dl {
+  margin-top: 2cqw;
+}
+.cp-checks dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1cqw 0;
+  font-size: 2.1cqw;
+}
+.cp-checks dt {
+  font-weight: 600;
+}
+.cp-checks dd {
+  color: #4b5263;
+}
+.cp-checks .meter {
+  width: 16cqw;
+  height: 0.9cqw;
+  border-radius: 9999px;
+  background: #e5e7eb;
+}
+.cp-checks .meter span {
+  display: block;
+  width: 72%;
+  height: 100%;
+  border-radius: inherit;
+  background: #22c55e;
+  transform-origin: left;
+  animation: level 1.4s ease-in-out infinite;
+}
+.cp-checks .cp-btns {
+  justify-content: flex-end;
+}
+
+/* cameras */
+.cp-pair {
+  position: absolute;
+  left: 4cqw;
+  top: 2cqw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.8cqw;
+  width: 92cqw;
+  padding: 3.4cqw 1.8cqw;
+  border-radius: 3cqw;
+  background: #e5e7eb;
+  box-shadow: 0 3cqw 6cqw -2cqw rgba(12, 15, 25, 0.5);
+}
+.cp-pair img {
+  width: 100%;
+  height: 34cqw;
+  object-fit: cover;
+  border-radius: 2cqw;
+}
+.cp-pair p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2cqw;
+  padding: 3cqw;
+  border-radius: 2cqw;
+  background: linear-gradient(160deg, #3b0764, #1b1033);
+  color: #fff;
+  font-size: 3.1cqw;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+.cp-pair b {
+  font-size: 1.9cqw;
+}
+.cp-layouts {
+  left: 15cqw;
+  top: 41cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+  padding: 1.6cqw 1.8cqw 1.6cqw 2.6cqw;
+  font-size: 2.1cqw;
+  white-space: nowrap;
+}
+.cp-layouts span {
+  margin-right: 0.8cqw;
+  color: #4b5263;
+}
+.cp-layouts i {
+  padding: 1cqw 2cqw;
+  border-radius: 9999px;
+  background: #f1f2f5;
+  font-style: normal;
+  font-weight: 600;
+}
+.cp-layouts .on {
+  background: #8a41c9;
+  color: #fff;
+}
+
+/* obs */
+.cp-link {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2.4cqw 3.4cqw 2.4cqw 2.6cqw;
+  font-size: 2cqw;
+}
+.cp-link svg {
+  font-size: 4cqw;
+  color: #8a41c9;
+}
+.cp-link b {
+  display: block;
+  font-size: 2.6cqw;
+}
+
+/* ndi */
+.cp-sources > span {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  margin-top: 1.4cqw;
+  padding: 1.5cqw 2cqw;
+  border-radius: 1.6cqw;
+  background: #f4f5f7;
+  font-weight: 600;
+}
+.cp-sources > .on {
+  background: #8a41c9;
+  color: #fff;
+}
+
 /* Motion shared by the pictures */
+@keyframes level {
+  50% {
+    transform: scaleX(0.7);
+  }
+}
 @keyframes blink {
   50% {
     opacity: 0.35;

@@ -1,5 +1,6 @@
 ---
 title: "How to Use Sermon Transcription and Voice Commands in Cloud of Worship"
+seoTitle: "How to Transcribe a Sermon Live and Use Voice Commands"
 docs: "/docs/teams-and-collaboration/sermon-transcription"
 author: Favour Felix
 author_img: /images/author/favour.jpeg

@@ -1,7 +1,7 @@
 ---
 title: "Live Streaming to YouTube, Facebook and More"
-seoTitle: "Stream Your Church Service to YouTube, Facebook or Any RTMP Server"
-description: "Send your live output and audio straight to YouTube, Facebook or any RTMP server from the desktop app, with a check before you go live, a mixer, stats while you stream and an optional recording. Beta."
+seoTitle: "Stream Church to YouTube and Facebook"
+description: "How to stream your church service to YouTube, Facebook or any RTMP server from the desktop app, with checks, a mixer and a recording. Beta."
 category: "Going Live"
 order: 8
 lastUpdated: "2026-12-23"

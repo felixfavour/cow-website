@@ -1,6 +1,7 @@
 <template>
   <div>
     <div class="section pt-[3%]">
+      <h1 class="sr-only">Church media team guides and tips</h1>
       <!-- TOP BLOG SECTION (page 1 only) -->
       <a
         v-if="topBlog"
@@ -24,9 +25,9 @@
               {{ tag.trim() }}
             </div>
           </div>
-          <h1 class="text-3xl lg:text-4xl font-bold group-hover:underline">
+          <h2 class="text-3xl lg:text-4xl font-bold group-hover:underline">
             {{ topBlog?.title }}
-          </h1>
+          </h2>
           <p class="text-sm lg:text-md">
             {{ topBlog?.paragraph?.slice(0, 200) }}...
           </p>
@@ -170,9 +171,9 @@ const pageSuffix = computed(() =>
 )
 
 useSeoMeta({
-  title: () => `Church Media Blog: Guides & Tips | Cloud of Worship${pageSuffix.value}`,
+  title: () => `Church Media Team Guides and Tips | Cloud of Worship${pageSuffix.value}`,
   ogTitle: () =>
-    `Church Media Blog: Guides & Tips | Cloud of Worship${pageSuffix.value}`,
+    `Church Media Team Guides and Tips | Cloud of Worship${pageSuffix.value}`,
   description:
     "Practical guides for church media teams: projecting scripture and lyrics, livestreaming with OBS and vMix, running smooth services and leading volunteers.",
   ogDescription:

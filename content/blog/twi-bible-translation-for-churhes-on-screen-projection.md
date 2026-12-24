@@ -1,5 +1,7 @@
 ---
 title: "Twi Bible Translation for Churches in Ghana: Making Worship More Inclusive"
+seoTitle: "Twi Bible on Screen for Churches in Ghana"
+metaDescription: "How churches in Ghana can show the Twi Bible on screen beside English, so every member can read along during the service."
 description: In many Ghanaian churches, Twi-speaking members attend faithfully, yet Scripture is often presented primarily in English. While the message is heard, it is not always fully absorbed.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

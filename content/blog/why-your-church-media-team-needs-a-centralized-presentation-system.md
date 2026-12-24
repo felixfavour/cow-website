@@ -1,5 +1,7 @@
 ---
 title: Why Your Church Media Team Needs a Centralized Presentation System
+seoTitle: "One System for Lyrics, Bible and Media in Church"
+metaDescription: "Lyrics in one app, Bible in another, videos in a third? What a single church presentation system changes for your media team."
 description: "Many churches today rely on multiple tools to manage their media:      One for song lyrics    Another for Bible verses    Another for announcements  While this may seem manageable, it often leads to inefficiency and confusion during services.  A better approach is using a centralized presentation system."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

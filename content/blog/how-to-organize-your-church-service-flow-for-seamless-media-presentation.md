@@ -1,5 +1,7 @@
 ---
 title: How to Organize Your Church Service Flow for Seamless Media Presentation
+seoTitle: "How to Plan a Church Service Order for Your Media Team"
+metaDescription: "Plan your church order of service so the media team is never guessing: set the order, agree it with leaders, build slides in sequence and stay flexible."
 description: One of the biggest reasons services feel disorganized is not technology, it’s lack of a defined service flow.  This guide explains how churches can organize their service flow effectively to ensure seamless media presentation.  A smooth church service doesn’t happen by chance, it is the result of clear planning and structured coordination, especially within the media team.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

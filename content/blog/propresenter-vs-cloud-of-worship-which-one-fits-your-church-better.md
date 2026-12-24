@@ -1,5 +1,7 @@
 ---
 title: "ProPresenter vs Cloud of Worship: Which One Fits Your Church Better?"
+seoTitle: "ProPresenter Alternative: ProPresenter vs Cloud of Worship"
+metaDescription: "Looking for a ProPresenter alternative? Compare the price, setup, ease of use and features of ProPresenter and Cloud of Worship for your church."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/PRO-PRESENTER.webp

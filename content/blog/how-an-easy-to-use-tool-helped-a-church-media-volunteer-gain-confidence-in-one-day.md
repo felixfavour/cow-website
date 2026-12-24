@@ -1,5 +1,7 @@
 ---
 title: How An Easy To Use Tool Helped A Church Media Volunteer Gain Confidence In One Day
+seoTitle: "How a New Church Media Volunteer Learned in One Day"
+metaDescription: "Judy learned new church presentation software and used it for a first service in one day. Even her 11-year-old daughter could run it."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/photo-1664767144704-c8d649712eba?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8MTElMjB5ZWFycyUyMG9sZCUyMCUyMGhhbmRsaW5nJTIwbWVkaWElMjB0ZWNoJTIwY2h1cmNoJTIwcHJvamVjdG9yfGVufDB8fDB8fHww

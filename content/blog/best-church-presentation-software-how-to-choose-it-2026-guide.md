@@ -1,5 +1,7 @@
 ---
 title: "How To Choose The Best Church Presentation Software: 2026 Guide"
+seoTitle: "How to Choose the Best Church Presentation Software"
+metaDescription: "What to look for in church presentation software: ease of use, clear projection, Bible and lyrics, cost, and what suits a small or medium church."
 author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/presentation-software.jpg

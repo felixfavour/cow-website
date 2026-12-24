@@ -1,5 +1,6 @@
 ---
 title: "OpenLP vs Cloud of Worship: Which One Is More Practical for Your Church?"
+seoTitle: "OpenLP vs Cloud of Worship: Which Is More Practical?"
 description: Choosing between free software and modern platforms can be tricky.  On one hand, you want to save money.  On the other hand, you want something that works smoothly every Sunday.  Two options often compared are OpenLP and Cloud of Worship.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
@@ -13,7 +14,7 @@ read_time: Choosing between free software and modern platforms can be tricky.  O
 tag: How-to, Guides
 updated: May 9, 2026 10:00 AM
 user_title: "OpenLP vs Cloud of Worship: Which One Is More Practical for Your Church?"
-metaDescription: Choosing between free software and modern platforms can be tricky.  On one hand, you want to save money.  On the other hand, you want something that works smoothly every Sunday.  Two options often compared are OpenLP and Cloud of Worship.
+metaDescription: "OpenLP and Cloud of Worship compared on price, ease of use, setup and features, with a real church example to help you choose."
 ---
 
 Choosing between free software and modern platforms can be tricky.

@@ -1,6 +1,6 @@
 ---
 title: "Slide Templates"
-seoTitle: "Slide Templates: Designed Slides for Church"
+seoTitle: "How to Use Church Slide Templates"
 description: "Start from a designed slide, give a verse or song a new look, or save your own template for the whole church. A Teams feature."
 category: "Building Your Service"
 order: 16

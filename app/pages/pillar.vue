@@ -4,11 +4,11 @@ import { PhArrowRight, PhX, PhPlay, PhCheck } from "@phosphor-icons/vue"
 import PillarSky from "../components/PillarSky.vue"
 import PillarMorph from "../components/PillarMorph.vue"
 const description =
-  "Share your service plan and Pillar finds the songs and Scripture, then builds your slides. An agent for church teams."
+  "Tell Pillar what Sunday needs. It finds the songs and Scripture, plans the church service and builds the slides, ready for your team to check."
 useSeoMeta({
-  title: "Pillar: the agent that builds your slides",
+  title: "Pillar: The Agent That Plans Your Church Service",
   description,
-  ogTitle: "Pillar: the agent that builds your slides",
+  ogTitle: "Pillar: The Agent That Plans Your Church Service",
   ogDescription: description,
   ogSiteName: "Cloud of Worship",
   ogType: "website",

@@ -1,5 +1,7 @@
 ---
 title: "From Panic to Peace: Reducing Sunday Stress Through High-Speed Scripture Retrieval"
+seoTitle: "How to Reduce Sunday Stress for Your Media Team"
+metaDescription: "Where Sunday morning stress really comes from in church media, and how better preparation and faster scripture search take the pressure off."
 description: Sunday stress is common in churches and media teams often feel it the most. Last-minute changes, missing files, unclear instructions, and rushed setups can turn service preparation into a scramble.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -107,7 +107,8 @@
               role="cell"
             >
               <span class="sr-only">{{ plan.name }}:</span>
-              <ul class="flex flex-col gap-[18px] md:gap-5">
+              <p v-if="!group.plans[p].length" class="text-[#5D6270]">Not included</p>
+              <ul v-else class="flex flex-col gap-[18px] md:gap-5">
                 <li v-for="item in group.plans[p]" :key="item" class="flex items-start gap-[10px] md:gap-4">
                   <PhSealCheck class="mt-[-1px] h-[22px] w-[22px] flex-none text-[#1A1F2E]" aria-hidden="true" />
                   <span>
@@ -201,18 +202,18 @@ const {
 // it says nothing about price rather than a number that may be stale.
 const description = computed(
   () =>
-    "Cloud of Worship is free for one operator: Bible verses, 3,000+ hymns, lyrics and offline use. " +
+    "Cloud of Worship is free for one operator: Bible verses, hymns, song lyrics and offline use, no watermark. " +
     (usdMonthlyLabel.value
-      ? `Teams adds collaboration from ${usdMonthlyLabel.value} a month. Compare plans.`
+      ? `Teams starts at ${usdMonthlyLabel.value} a month.`
       : "Teams adds collaboration for your whole team. Compare plans.")
 )
 
 useHead({
-  title: "Pricing: Free Church Presentation Software | Cloud of Worship",
+  title: "Cloud of Worship Pricing: Free Plan and Teams",
 })
 useSeoMeta({
-  title: "Pricing: Free Church Presentation Software | Cloud of Worship",
-  ogTitle: "Pricing: Free Church Presentation Software | Cloud of Worship",
+  title: "Cloud of Worship Pricing: Free Plan and Teams",
+  ogTitle: "Cloud of Worship Pricing: Free Plan and Teams",
   description,
   ogDescription: description,
   ogSiteName: "Cloud of Worship",
@@ -276,18 +277,23 @@ const groups = computed(() => [
     ],
   },
   {
-    label: "Pillar & Streaming",
+    label: "Pillar",
     plans: [
-      ["Livestream URL for OBS or vMix (5 sessions)"],
+      [],
+      ["Pillar, your planning partner"],
       [
-        "Everything in Starter plus",
-        "Pillar, your planning partner",
-        "Livestream URL for OBS or vMix, including to YouTube, with no session limit",
-      ],
-      [
-        "Everything in Teams plus",
         "Pillar at full strength, with a bigger allowance",
         "Turn photos of your notes into slides with Pillar",
+      ],
+    ],
+  },
+  {
+    label: "Streaming",
+    plans: [
+      ["Livestream URL for OBS or vMix (5 sessions)"],
+      ["Livestream URL for OBS or vMix, including to YouTube, with no session limit"],
+      [
+        "Everything in Teams plus",
         "Go live on YouTube straight from Cloud of Worship, with no other software",
       ],
     ],
@@ -317,7 +323,7 @@ const groups = computed(() => [
     plans: [
       [
         "Add & display your own song lyrics",
-        "Access over 1,300+ hymns offline",
+        "Access over 3,000+ hymns offline",
         "Personal library to save songs & slides",
       ],
       [

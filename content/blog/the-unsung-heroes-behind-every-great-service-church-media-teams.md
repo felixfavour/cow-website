@@ -1,5 +1,7 @@
 ---
 title: The Unsung Heroes Behind Every Great Service - Church Media Teams
+seoTitle: "Church Media Team Appreciation: The Unsung Heroes"
+metaDescription: "A thank you to the church media volunteers behind every lyric, light and microphone, and a word of encouragement for the team."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/media-unsung-heroes-of-a-great-service.jpg

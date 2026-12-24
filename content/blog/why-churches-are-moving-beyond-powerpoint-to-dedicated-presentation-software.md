@@ -1,5 +1,7 @@
 ---
 title: Why Churches Are Moving Beyond PowerPoint to Dedicated Presentation Software
+seoTitle: "Why Churches Are Moving from PowerPoint to Church Software"
+metaDescription: "Where PowerPoint struggles in a church service, what dedicated church presentation software does better, and what changes for the team."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/flagged/photo-1568187113326-974ff6d0c6b6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fENodXJjaCUyMFByZXNlbnRhdGlvbiUyMFNvZnR3YXJlJTIwUG93ZXJQb2ludCUzQXxlbnwwfHwwfHx8MA%3D%3D

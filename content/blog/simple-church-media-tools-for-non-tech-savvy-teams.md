@@ -1,5 +1,7 @@
 ---
 title: Simple Church Media Tools For Non Tech Savvy Teams
+seoTitle: "Easy Church Software for Non-Technical Volunteers"
+metaDescription: "Easy church software for volunteers who aren't technical. What to look for in simple media tools, and how to help every skill level serve."
 author: Praise Simileoluwa
 cover: /images/blog/simple-church-media-tools.jpg
 author_img: /images/author/praise.jpg

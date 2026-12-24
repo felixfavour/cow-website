@@ -1,5 +1,7 @@
 ---
 title: What Makes a Good Church Presentation? 5 Simple Principles Every Media Team Should Follow
+seoTitle: "What Makes a Good Church Presentation? 5 Principles"
+metaDescription: "Five simple principles for a good church presentation: clarity first, simple slides, consistency, early preparation and the right tools."
 description: A good church presentation is not just about displaying content, it’s about supporting worship without distraction.  When slides are clear and well-organized, they help the congregation stay focused on the message. But when done poorly, they can become a distraction.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

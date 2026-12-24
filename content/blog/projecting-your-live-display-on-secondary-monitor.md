@@ -1,5 +1,7 @@
 ---
 title: "How to project your LIVE slides to another display"
+seoTitle: "How to Connect Church Slides to a Projector or TV"
+metaDescription: "Connect a projector, TV or second monitor and send your church slides to it in five steps, with fixes if the second screen isn't found."
 docs: "/docs/going-live/multi-screen-setup"
 author: Favour Felix
 cover: /images/blog/blog-live-display.webp

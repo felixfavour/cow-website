@@ -1,5 +1,7 @@
 ---
 title: "The Silent Struggle: What Church Media Teams Wish Pastors Knew (But Rarely Say)"
+seoTitle: "What Church Media Teams Wish Pastors Knew"
+metaDescription: "Three things church media teams rarely say to their pastor, why the gap is usually about systems, and how to work together better."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/photo-1664767144704-c8d649712eba?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGNodXJjaCUyMG1lZGlhJTIwcHJvamVjdG9yJTIwbGFuZHNjYXBlfGVufDB8fDB8fHww

@@ -1,5 +1,7 @@
 ---
 title: "Understanding Slides in Cloud of Worship."
+seoTitle: "Church Slide Types: Song, Hymn, Bible, Text and More"
+metaDescription: "The slide types in Cloud of Worship and when to use each one: songs, hymns, Bible verses, text, media and countdowns."
 docs: "/docs/building-your-service/slide-types"
 author: Favour Felix
 cover: /images/blog/blog-understanding-slides.webp

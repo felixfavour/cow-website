@@ -1,5 +1,6 @@
 ---
 title: How to Run a Smooth Church Service Without Technical Errors (Media Team Guide)
+seoTitle: "How to Run a Church Service Without Technical Errors"
 description: A smooth church service doesn’t happen by chance, it’s the result of preparation, coordination, and the right tools.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

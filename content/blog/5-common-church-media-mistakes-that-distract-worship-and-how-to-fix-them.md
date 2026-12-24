@@ -1,5 +1,7 @@
 ---
 title: 5 Common Church Media Mistakes That Distract Worship (And How to Fix Them)
+seoTitle: "5 Common Church Media Mistakes and How to Fix Them"
+metaDescription: "Late slides, slow scripture search, overcrowded screens: the church media mistakes that distract from worship, and a simple fix for each one."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://media.istockphoto.com/id/1145888870/photo/common-mistakes-motivational-words-quotes-concept.webp?a=1&b=1&s=612x612&w=0&k=20&c=9GbEYypoKD8_4XPHg83NX4FYLzS5QtuC7iQ9QKmntjc=

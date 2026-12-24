@@ -1,5 +1,7 @@
 ---
 title: "Proclaim vs Cloud of Worship: Which One Is Better for Your Church Team?"
+seoTitle: "Proclaim vs Cloud of Worship: Which Suits Your Team?"
+metaDescription: "Proclaim and Cloud of Worship compared on price, ease of use, setup and teamwork, with a real church example to help your media team choose."
 description: "Church presentation software is no longer just about projection of scriptures, songs and other media contents.  It’s now about:      Collaboration    Flexibility    And how easily your team can manage services in real time  Two platforms offering these new benefits areProclaim andCloud of Worship.  While both are modern presentation tools, they are built with different priorities in mind."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

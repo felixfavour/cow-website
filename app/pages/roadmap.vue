@@ -360,7 +360,7 @@ onMounted(async () => {
   capture("ROADMAP_ITEM_OPENED", { itemId: linked.id, stage: linked.stage, from: "link" })
 })
 
-const title = "Product Roadmap | Cloud of Worship"
+const title = "Cloud of Worship Roadmap: What's Coming Next"
 const description =
   "What's coming to Cloud of Worship, the church presentation software: what we're building now, what's next and what just shipped."
 const url = "https://cloudofworship.com/roadmap"

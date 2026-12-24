@@ -1,5 +1,6 @@
 ---
 title: "How to Display Bible Verses Faster During Sermons Using Voice Commands"
+seoTitle: "How to Display Bible Verses with Voice Commands"
 docs: "/docs/teams-and-collaboration/sermon-transcription"
 author: Favour Felix
 author_img: /images/author/favour.jpeg
@@ -7,7 +8,7 @@ cover: /images/blog/media-operator-video-editing-computer.webp
 created: August 26, 2026 9:00 AM
 updated: August 26, 2026 9:00 AM
 paragraph: "A practical guide for church media operators on using voice commands to find scriptures, move between verses, switch Bible translations, and reduce delays during live sermons."
-metaDescription: "A practical guide for church media operators on using voice commands to find scriptures, move between verses, switch Bible translations, and reduce delays during live sermons."
+metaDescription: "Use voice commands to find scripture, move between verses and switch Bible versions while the sermon is going, with a workflow for operators."
 read_time: "8 min read"
 tag: Church Media, Bible Projection, Voice Commands, Sermon Technology
 user_title: "How to Display Bible Verses Faster During Sermons Using Voice Commands"

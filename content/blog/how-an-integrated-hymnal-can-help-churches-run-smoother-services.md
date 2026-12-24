@@ -1,5 +1,7 @@
 ---
 title: How An Integrated Hymnal Can Help Churches Run Smoother Services
+seoTitle: "Digital Hymnal for Churches: Hymns and Slides in One Place"
+metaDescription: "Stop hunting for hymn lyrics mid-service. How a digital hymnal built into your church slides puts every hymn one search away."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/photo-1745852737476-c4fa7b99839a?w=1600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGh5bW58ZW58MHx8MHx8fDA%3D

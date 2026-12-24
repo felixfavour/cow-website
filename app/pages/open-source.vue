@@ -38,7 +38,7 @@
 
         <div class="mt-auto pt-12">
           <p class="os-lede">
-            Cloud of Worship is open source. Read the code, change it and run
+            Open Source Church Presentation Software | Cloud of Worship Read the code, change it and run
             it, free.
           </p>
           <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
@@ -320,12 +320,12 @@ onMounted(() => {
 onBeforeUnmount(() => observer?.disconnect())
 
 const description =
-  "Cloud of Worship is open source under AGPLv3. Read the code, change it and run it, free. Here is why we build in the open."
+  "Cloud of Worship is open source church presentation software under AGPLv3. Read the code, change it and run it free. Here is why we build in the open."
 
 useSeoMeta({
-  title: "Cloud of Worship is open source.",
-  ogTitle: "Cloud of Worship is open source.",
-  twitterTitle: "Cloud of Worship is open source.",
+  title: "Open Source Church Presentation Software | Cloud of Worship",
+  ogTitle: "Open Source Church Presentation Software | Cloud of Worship",
+  twitterTitle: "Open Source Church Presentation Software | Cloud of Worship",
   description,
   ogDescription: description,
   twitterDescription: description,

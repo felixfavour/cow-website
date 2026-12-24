@@ -1,7 +1,7 @@
 ---
 title: "My Library"
 seoTitle: "Save Songs & Slides to Your Library"
-description: "Your permanent, schedule-independent store of saved songs and slides."
+description: "Save songs and slides once in My Library, then add them to any service schedule when you need them again."
 category: "Building Your Service"
 order: 14
 lastUpdated: "2026-11-24"

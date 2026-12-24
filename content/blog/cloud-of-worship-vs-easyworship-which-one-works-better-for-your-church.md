@@ -1,5 +1,7 @@
 ---
 title: "Cloud of Worship vs EasyWorship: Which One Works Better for Your Church?"
+seoTitle: "Cloud of Worship vs EasyWorship: Which Works Better?"
+metaDescription: "Cloud of Worship and EasyWorship side by side on price, ease of use, setup and features, with a real church example and a clear verdict."
 description: "When it comes to church presentation software, the goal is simple:  Make services run smoothly without unnecessary stress.  Two tools that often come up in this space are EasyWorship and Cloud of Worship.  Both are designed for churches, but they approach the problem very differently."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -1,5 +1,6 @@
 ---
 title: "Church Tech Audit Checklist: Review Your Setup in One Afternoon"
+seoTitle: "Church Tech Audit Checklist You Can Do in One Afternoon"
 author: Favour Felix
 author_img: /images/author/favour.jpg
 cover: /images/blog/beyond-the-screen-elevating-church-tech.jpg

@@ -215,6 +215,62 @@ const PAGE_DEFINITIONS = [
     file: "app/pages/features/live-transcription.vue",
   },
   {
+    url: `${BASE_URL}/features/slide-templates`,
+    title: "Slide Templates Feature",
+    description:
+      "Designed slides for sermon titles, scripture, songs, giving and announcements, with colour themes and templates your church can save. Part of the Teams plan.",
+    file: "app/pages/features/slide-templates.vue",
+  },
+  {
+    url: `${BASE_URL}/features/stage-display`,
+    title: "Stage Display Feature",
+    description:
+      "A confidence monitor for the band and preacher with the current verse, the next one, a timer and the clock, on a monitor, TV, tablet or phone. Part of the Teams plan.",
+    file: "app/pages/features/stage-display.vue",
+  },
+  {
+    url: `${BASE_URL}/features/phone-remote`,
+    title: "Phone Remote Feature",
+    description:
+      "Build a service from a phone browser on any plan, and control the projector's slides from it on the Teams plan.",
+    file: "app/pages/features/phone-remote.vue",
+  },
+  {
+    url: `${BASE_URL}/features/live-streaming`,
+    title: "Live Streaming Feature",
+    description:
+      "Stream slides, cameras and sound straight to YouTube, Facebook or any RTMP server from the Windows desktop app, with no other software. In beta, a paid feature.",
+    file: "app/pages/features/live-streaming.vue",
+  },
+  {
+    url: `${BASE_URL}/features/cameras`,
+    title: "Cameras & Slide Pairs Feature",
+    description:
+      "Put a webcam or capture card on the projector, on its own or beside lyrics and scripture. Slide pairs are part of the Teams plan.",
+    file: "app/pages/features/cameras.vue",
+  },
+  {
+    url: `${BASE_URL}/features/obs-vmix`,
+    title: "OBS & vMix Feature",
+    description:
+      "Add live lyrics and scripture to OBS or vMix with one browser source link. 5 free sessions, unlimited on the Teams plan.",
+    file: "app/pages/features/obs-vmix.vue",
+  },
+  {
+    url: `${BASE_URL}/features/ndi-output`,
+    title: "NDI Output Feature",
+    description:
+      "Send the live screen over the local network to OBS, vMix, TriCaster or any NDI receiver. Free on the Windows desktop app.",
+    file: "app/pages/features/ndi-output.vue",
+  },
+  {
+    url: `${BASE_URL}/features/church-cloud`,
+    title: "Church Cloud Feature",
+    description:
+      "A church's uploads, past sermons, storage and media team in one place. 500 MB free, 10 GB on Teams.",
+    file: "app/pages/features/church-cloud.vue",
+  },
+  {
     url: `${BASE_URL}/contact`,
     title: "Contact",
     description:
@@ -286,6 +342,14 @@ function buildLlmsTxt(blogPosts, docsCategories) {
 - [Song Lyrics & Hymns](${BASE_URL}/features/song-lyrics): Over 3,000 hymns offline, 15,000+ shared songs, and jump to any verse or chorus while a song is live.
 - [Live Projection](${BASE_URL}/features/live-projection): Dual screen output, phone remote control, and an output window OBS can capture for livestream.
 - [Live Transcription](${BASE_URL}/features/live-transcription): Transcribes the sermon live and suggests the Bible passage the moment the preacher names it.
+- [Slide Templates](${BASE_URL}/features/slide-templates): Designed slides for sermon titles, scripture, songs, giving and announcements, with colour themes and templates your church can save. Part of the Teams plan.
+- [Stage Display](${BASE_URL}/features/stage-display): A confidence monitor for the band and preacher with the current verse, the next one, a timer and the clock, on a monitor, TV, tablet or phone. Part of the Teams plan.
+- [Phone Remote](${BASE_URL}/features/phone-remote): Build a service from a phone browser on any plan, and control the projector's slides from it on the Teams plan.
+- [Live Streaming](${BASE_URL}/features/live-streaming): Stream slides, cameras and sound straight to YouTube, Facebook or any RTMP server from the Windows desktop app, with no other software. In beta, a paid feature.
+- [Cameras & Slide Pairs](${BASE_URL}/features/cameras): Put a webcam or capture card on the projector, on its own or beside lyrics and scripture. Slide pairs are part of the Teams plan.
+- [OBS & vMix](${BASE_URL}/features/obs-vmix): Add live lyrics and scripture to OBS or vMix with one browser source link. 5 free sessions, unlimited on the Teams plan.
+- [NDI Output](${BASE_URL}/features/ndi-output): Send the live screen over the local network to OBS, vMix, TriCaster or any NDI receiver. Free on the Windows desktop app.
+- [Church Cloud](${BASE_URL}/features/church-cloud): A church's uploads, past sermons, storage and media team in one place. 500 MB free, 10 GB on Teams.
 - [Help Center](${BASE_URL}/docs): Step-by-step guides for every feature, from creating an account to multi-screen setups, livestreams and troubleshooting.
 
 ## Help Center

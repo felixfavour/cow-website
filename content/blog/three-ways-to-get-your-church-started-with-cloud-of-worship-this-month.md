@@ -1,5 +1,7 @@
 ---
 title: Three Ways To Get Your Church Started With Cloud Of Worship This Month
+seoTitle: "3 Ways to Get Your Church Using Cloud of Worship"
+metaDescription: "Signed up, but the team hasn't followed yet? Share a short demo, run a trial service and pick one champion to bring everyone along."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/introduce-cow.jpeg

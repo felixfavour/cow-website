@@ -1,5 +1,7 @@
 ---
 title: "From Tech to the Pulpit: A Simple Shift That Changes Everything"
+seoTitle: "Is Cloud of Worship Reliable? An IT Specialist's View"
+metaDescription: "An IT support specialist who serves in church media explains why their church uses Cloud of Worship, and how it compares with other software."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/blog-segun-cloudofworship.webp

@@ -1,5 +1,7 @@
 ---
 title: Why Small and Medium sized Churches Benefit the Most from Cloud of Worship
+seoTitle: "Church Presentation Software for Small Churches"
+metaDescription: "Church presentation software for small and medium churches: no heavy costs, easy for volunteers, works in any venue and grows with you."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/sme-churches.webp

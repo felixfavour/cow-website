@@ -1,6 +1,7 @@
 ---
 title: How to Build a Strong Media Team in Your Church
-metaDescription: "How to recruit, train and keep a church media team: clear roles, simple tools, rotas and habits that keep volunteers confident and services smooth."
+seoTitle: "How to Build a Church Media Team: Roles, Training, Tools"
+metaDescription: "How to improve your church media department: recruit willing people, give clear roles, train often and keep volunteers confident and serving."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/strong-media-team.jpg

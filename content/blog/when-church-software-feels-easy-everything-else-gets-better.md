@@ -1,5 +1,7 @@
 ---
 title: When Church Software Feels Easy, Everything Else Gets Better
+seoTitle: "Why Easy Church Software Makes Sundays Better"
+metaDescription: "When church software is easy to set up, volunteers learn faster and services improve. One user in Zimbabwe on why simple tools matter."
 description: "Media challenges don’t start during the service.They start long before that, During setup.      Figuring out what to click    Trying to understand the system    Navigating tools that feel complicated  And for many teams, especially volunteers, this becomes the real problem:  The software is harder to use than the service itself."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

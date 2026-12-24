@@ -1,5 +1,7 @@
 ---
 title: Why Church Media Fails Without A Clear Strategy And How To Fix It
+seoTitle: "How to Create a Church Media Strategy That Works"
+metaDescription: "Good equipment isn't a plan. Build a church media strategy in four steps: know your audience, set goals, train the team and review often."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: https://images.unsplash.com/photo-1611735935645-be634736cc84?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fENsb3NlLXVwJTIwb2YlMjBjaHVyY2glMjBtZWRpYSUyMCUyMHRlYW0lMjBjb25zb2xlJTIwKGJlaGluZC10aGUtc2NlbmVzJTIwZmVlbCl8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=1600

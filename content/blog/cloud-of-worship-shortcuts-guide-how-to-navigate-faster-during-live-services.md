@@ -1,5 +1,7 @@
 ---
 title: "Cloud of Worship Shortcuts Guide: How to Navigate Faster During Live Services"
+seoTitle: "Cloud of Worship Keyboard Shortcuts for Live Services"
+metaDescription: "The Cloud of Worship keyboard shortcuts worth learning before Sunday: open Quick Actions, move between verses and send slides live faster."
 docs: "/docs/settings-and-shortcuts/keyboard-shortcuts"
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -27,6 +27,10 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://cloudofworship.com/switch</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://cloudofworship.com/contact</loc>
     <changefreq>weekly</changefreq>
   </url>
@@ -79,9 +83,41 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://cloudofworship.com/features/slide-templates</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/stage-display</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/phone-remote</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/live-streaming</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/cameras</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/obs-vmix</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/ndi-output</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/features/church-cloud</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
     <loc>https://cloudofworship.com/blog</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/4-simple-ways-churches-can-engage-young-people-through-media</loc>
@@ -361,7 +397,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/how-to-project-your-live-slides-to-another-display-the-ultimate-cow-setup-guide</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-02-26</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/how-to-run-a-church-countdown-timer-that-ends-on-time</loc>
@@ -511,7 +547,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/top-five-free-church-presentation-software</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2025-02-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/toward-the-horizon</loc>
@@ -596,7 +632,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/why-churches-are-moving-beyond-powerpoint-to-dedicated-presentation-software</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/why-daniel-chooses-cloud-of-worship-over-paid-church-presentation-software</loc>

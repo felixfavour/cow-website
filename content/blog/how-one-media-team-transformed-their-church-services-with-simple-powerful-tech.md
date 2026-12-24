@@ -1,5 +1,7 @@
 ---
 title: How One Media Team Transformed Their Church Services with Simple, Powerful Tech
+seoTitle: "How One Media Team Improved Their Church Services"
+metaDescription: "One church media team on lyrics, custom alerts and special programmes, and how simple tools helped the whole congregation take part."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg
 cover: /images/blog/blog-yinka-cloudofworship.webp

@@ -1,5 +1,7 @@
 ---
 title: How to Collaborate with Multiple Members of Your Media Team
+seoTitle: "How to Invite Your Church Media Team to Edit Together"
+metaDescription: "Invite your church media team to one shared workspace by email or link, so everyone can prepare the same Sunday slides from their own computer."
 docs: "/docs/teams-and-collaboration/working-as-a-team"
 author: Favour Felix
 cover: /images/blog/blog-collaborate.webp

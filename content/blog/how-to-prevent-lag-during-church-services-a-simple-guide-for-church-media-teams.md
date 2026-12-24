@@ -1,5 +1,7 @@
 ---
 title: "How to Prevent Lag During Church Services: A Simple Guide for Church Media Teams"
+seoTitle: "How to Stop Church Slides and Videos Lagging"
+metaDescription: "Why church slides and videos lag, and how to stop it: close what you don't need, prepare media files early and look after the computer."
 description: "In the high-pressure environment of a live worship service, the \"spinning wheel of death\" is a media team’s greatest fear. We have all been there: the Pastor calls for a scripture, you click search, and the screen freezes.  Many believe the only solution is a 700,000 NGN \"gaming\" laptop. But at Cloud of Worship, we believe in excellence through stewardship. A flawless service isn't about the price of your hardware; it's about the intelligence of your workflow."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

@@ -6,6 +6,7 @@
     would cut across the horizon's purple (see horizonY in pages/index.vue).
   -->
   <div
+    id="products"
     ref="stage"
     class="features-stage relative z-[1]"
     :style="{ height: `calc(${sectionHeight}px + ${TRAVEL_SVH}svh)`, marginTop: tuckOffset }"
@@ -20,27 +21,38 @@
         <SmokeGradient class="absolute inset-0" :speed="rushing ? RUSH : 1" />
 
         <div class="relative pt-10 md:pt-[44px]">
-          <!-- One headline per screen, stacked so the heading keeps its height
-               while they cross-fade. -->
-          <h2
-            ref="intro"
-            class="intro headlines grid px-5 text-center text-[#16161D] font-bold text-[36px] md:text-[48px] leading-[0.95] tracking-[-0.01em]"
-            :class="{ shown }"
-          >
-            <span
-              v-for="(tab, i) in tabs"
-              :key="tab.key"
-              class="headline col-start-1 row-start-1"
-              :class="{ current: active === i }"
-              :aria-hidden="active !== i"
-            >
-              {{ tab.title[0] }}<br />{{ tab.title[1] }}
-            </span>
-          </h2>
+          <!-- The chapter in big type, and what the showing screen does. Both
+               are stacked, so nothing moves while they change over. -->
+          <div ref="intro" class="intro headlines window-width mx-auto" :class="{ shown }">
+            <h2 class="chapter grid overflow-hidden text-[#16161D] font-bold" :aria-label="chapters[chapter].name">
+              <span
+                v-for="(item, c) in chapters"
+                :key="item.name"
+                class="chapter-name col-start-1 row-start-1"
+                :class="{ current: chapter === c, before: c < chapter }"
+                aria-hidden="true"
+              >{{ item.name }}</span>
+            </h2>
+            <div class="grid min-w-0 md:justify-items-end">
+              <div
+                v-for="(tab, i) in tabs"
+                :key="tab.key"
+                class="headline col-start-1 row-start-1 md:text-right"
+                :class="{ current: active === i }"
+                :aria-hidden="active !== i"
+                :inert="active !== i"
+              >
+                <p class="font-medium text-[19px] leading-[1.2] tracking-[-0.01em] text-[#16161D] md:text-[26px]">
+                  {{ tab.title[0] }} <br class="hidden md:inline" />{{ tab.title[1] }}
+                </p>
+                <a :href="tab.href" class="more mt-1 md:mt-2">{{ tab.label }}<PhArrowRight weight="bold" aria-hidden="true" /></a>
+              </div>
+            </div>
+          </div>
 
           <!-- App window, in a liquid-glass frame -->
           <div
-            class="window-glass intro relative mx-auto mt-7 md:mt-[38px] w-[94%] rounded-t-[20px] md:rounded-t-[28px] px-3 md:px-[25px] pt-9 md:pt-[52px]"
+            class="window-glass window-width intro relative mx-auto mt-5 md:mt-[26px] rounded-t-[20px] md:rounded-t-[28px] px-3 md:px-[25px] pt-9 md:pt-[52px]"
             :class="{ shown }"
           >
             <div class="absolute left-4 md:left-[25px] top-3 md:top-[16px] flex gap-[5px]" aria-hidden="true">
@@ -82,6 +94,28 @@
                   :class="{ current: active === i }"
                 />
               </template>
+              <!-- The other screens in the room, recorded in the same take as the
+                   operator's window, so they change with its clicks. -->
+              <figure
+                v-for="(view, v) in outputs"
+                :key="view.key"
+                class="output"
+                :class="[`output-${view.key}`, { current: tabs[active].outputs }]"
+                :aria-hidden="!tabs[active].outputs"
+              >
+                <video
+                  :ref="(el) => (outputVideos[v] = el)"
+                  :src="view.video"
+                  :poster="view.poster"
+                  :aria-label="view.alt"
+                  :preload="shown && Math.abs(active - outputsIndex) <= 1 ? 'auto' : 'none'"
+                  muted
+                  loop
+                  playsinline
+                  disablepictureinpicture
+                ></video>
+                <figcaption>{{ view.label }}</figcaption>
+              </figure>
               <!-- Sits over the "L" avatar in the screenshot's top-right corner;
                    the next section's cursors fly out of it. -->
               <span
@@ -95,47 +129,36 @@
         </div>
       </div>
 
-      <!-- Which screen is showing (the active one fills as you scroll through
-           it), and a button to pause or resume its video. -->
-      <div class="mt-6 md:mt-[34px] flex items-center justify-center gap-[10px]">
-        <div
-          class="flex h-[42px] items-center rounded-full bg-[#EFEFF1] px-[11px]"
-          role="tablist"
-          aria-label="Key features"
-        >
+      <!-- The chapters, the showing one opened out to its screens (the active
+           screen fills as you scroll through it), and pause or resume. -->
+      <div class="mt-6 md:mt-[34px] flex items-center justify-center gap-[10px] px-3">
+        <div class="chapters flex h-[46px] items-center rounded-full bg-[#EFEFF1] p-[5px]" role="tablist" aria-label="What Cloud of Worship does">
           <button
-            v-for="(tab, i) in tabs"
-            :key="tab.key"
-            :id="`feature-dot-${tab.key}`"
+            v-for="(item, c) in chapters"
+            :key="item.name"
             type="button"
             role="tab"
-            class="dot-hit grid h-6 place-items-center"
-            :class="active === i ? 'w-[58px]' : 'w-6'"
-            :aria-label="tab.label"
-            :aria-selected="active === i"
-            :aria-controls="`feature-panel-${tab.key}`"
-            :tabindex="active === i ? 0 : -1"
-            @click="select(i)"
-            @keydown.right.prevent="focusDot(i + 1)"
-            @keydown.left.prevent="focusDot(i - 1)"
+            class="chapter-tab"
+            :class="{ on: chapter === c }"
+            :aria-selected="chapter === c"
+            :aria-controls="`feature-panel-${tabs[chapter === c ? active : item.first].key}`"
+            :tabindex="chapter === c ? 0 : -1"
+            @click="select(item.first)"
+            @keydown.right.prevent="focusChapter(c + 1)"
+            @keydown.left.prevent="focusChapter(c - 1)"
           >
-            <!-- The 24px button is the tap target; the dot inside is what shows. -->
-            <span
-              class="dot relative block h-[10px] overflow-hidden rounded-full bg-[#D6D6DA]"
-              :class="active === i ? 'w-[50px]' : 'w-[10px]'"
-            >
-              <span
-                v-if="active === i"
-                class="absolute inset-y-0 left-0 rounded-full bg-[#A9AEB8]"
-                :style="{ width: `${Math.max(20, stepProgress * 100)}%` }"
-              ></span>
+            {{ item.name }}
+            <span class="ticks" aria-hidden="true">
+              <span v-for="n in item.count" :key="n" class="tick">
+                <span :style="{ transform: `scaleX(${tickFill(item.first + n - 1)})` }"></span>
+              </span>
             </span>
           </button>
         </div>
 
         <button
           type="button"
-          class="play grid h-[42px] w-[42px] place-items-center rounded-full bg-[#EFEFF1] text-[#101010]"
+          class="play grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#EFEFF1] text-[#101010]"
           :aria-label="playing ? 'Pause video' : 'Play video'"
           @click="toggle"
         >
@@ -159,85 +182,144 @@
 </template>
 
 <script setup>
-// The key-features section under the hero: a headline over a mock app window,
-// one screen per feature. The section pins, and scrolling steps through the
+import { PhArrowRight } from "@phosphor-icons/vue"
+
+// What Cloud of Worship does, in four chapters (Plan, Present, Stream,
+// Together) over an app window with one or more screens each. The section pins, and scrolling steps through the
 // screens; each one fades in a muted, looping screen recording of that part of
 // the app (or a screenshot where there is no recording yet). Only the showing
 // screen's video plays, and only while the section is on screen. Clicking a
-// dot scrolls to its place, so scroll position and screen always agree; the
-// button beside the dots pauses and resumes the video.
+// chapter scrolls to its place, so scroll position and screen always agree; the
+// button beside the chapters pauses and resumes the video.
 
-// Recordings stream from the media bucket (R2 `cow-media`, under
-// open/website/features/) as <key>.mp4: 1600px wide, 30fps, no audio, cached
-// for a year. Re-uploading one under the same name needs VIDEO_VERSION bumped
-// so browsers and the edge fetch it again. Each has a <key>.webp poster from
-// its first frame in public/features/posters/, so it shows before the video
-// loads.
+// Recordings are of the real app: 1600px wide, no sound. The older ones stream
+// from the media bucket (R2 `cow-media`) as open/marketing/landscape-<key>.mp4,
+// with posters in public/features/posters/. The newer ones sit in
+// public/videos/home/, each beside its <key>-poster.webp. To film them again,
+// see sites/landing-capture in the app's repo.
 // On the home page this section rises up under the end of the pinned hero's
 // white horizon, so it starts 80svh higher than it sits in normal flow. Pages
 // without that pinned hero (e.g. switch) pass tuckOffset="0px" to drop it in
 // as a plain section instead.
 const { tuckOffset = "-80svh" } = defineProps({ tuckOffset: { type: String, default: "-80svh" } })
 
-const VIDEO_VERSION = 1
-const videoUrl = (key) => `https://media.cloudofworship.com/open/website/features/${key}.mp4?v=${VIDEO_VERSION}`
-// Replacement recordings live under open/marketing/ as landscape-<key>.mp4.
 const marketingVideoUrl = (key) => `https://media.cloudofworship.com/open/marketing/landscape-${key}.mp4`
 const posterUrl = (key) => `/features/posters/${key}.webp`
+const home = (key) => ({ video: `/videos/home/${key}.mp4`, poster: `/videos/home/${key}-poster.webp` })
 
 const tabs = [
   {
-    key: "bibles",
-    label: "Bibles",
-    title: ["Put scripture on", "screen in seconds"],
-    video: marketingVideoUrl("bibles"),
-    poster: posterUrl("bibles"),
-    alt: "Searching the Bible in Cloud of Worship and putting a verse on screen",
-  },
-  {
+    chapter: "Plan",
     key: "songs",
-    label: "Songs & Hymns",
+    label: "Songs & hymns",
+    href: "/features/song-lyrics",
     title: ["Find any song or hymn,", "typos and all"],
     video: marketingVideoUrl("songs-hymns"),
     poster: posterUrl("songs-hymns"),
     alt: "Searching for a song with a typo in Cloud of Worship and adding it to the service",
   },
   {
-    key: "offline",
-    label: "Browser-first (offline)",
-    title: ["Keeps going when", "the Wi-Fi doesn't"],
-    video: marketingVideoUrl("offline"),
-    poster: posterUrl("offline"),
-    alt: "Cloud of Worship staying live after the Wi-Fi is turned off, saving work until it returns",
+    chapter: "Plan",
+    key: "bibles",
+    label: "Bible & scripture",
+    href: "/features/bible-verses",
+    title: ["Put scripture on", "screen in seconds"],
+    video: marketingVideoUrl("bibles"),
+    poster: posterUrl("bibles"),
+    alt: "Searching the Bible in Cloud of Worship and putting a verse on screen",
   },
   {
-    key: "team",
-    label: "Team workflow",
-    title: ["Plan Sunday's", "service together"],
-    video: marketingVideoUrl("team"),
-    poster: "/features/songs-hymns.webp",
-    alt: "Inviting team members to work on the same service in Cloud of Worship",
+    chapter: "Plan",
+    key: "templates",
+    label: "Slides & templates",
+    href: "/features/slide-templates",
+    title: ["Start with a slide that", "already looks good"],
+    ...home("templates"),
+    alt: "Picking a sermon title and a verse design from the template gallery in Cloud of Worship",
   },
   {
+    chapter: "Present",
+    key: "screens",
+    label: "Live projection",
+    href: "/features/live-projection",
+    title: ["One click changes", "every screen"],
+    ...home("operator"),
+    outputs: true,
+    alt: "Clicking through a service in Cloud of Worship while the projector and stage display change with it",
+  },
+  {
+    chapter: "Present",
     key: "transcription",
-    label: "Transcription",
+    label: "Sermon transcription",
+    href: "/features/live-transcription",
     title: ["Say the verse,", "see it on screen"],
     video: marketingVideoUrl("transcription"),
     poster: posterUrl("transcription"),
     alt: "Cloud of Worship hearing a Bible reference in the sermon and putting the verse on screen",
   },
   {
+    chapter: "Present",
+    key: "offline",
+    label: "Works offline",
+    href: "/features/offline-first",
+    title: ["Keeps going when", "the Wi-Fi doesn't"],
+    video: marketingVideoUrl("offline"),
+    poster: posterUrl("offline"),
+    alt: "Cloud of Worship staying live after the Wi-Fi is turned off, saving work until it returns",
+  },
+  {
+    chapter: "Stream",
+    key: "stream",
+    label: "Live streaming",
+    href: "/features/live-streaming",
+    title: ["Stream to YouTube,", "no other software"],
+    ...home("stream"),
+    alt: "Choosing Go live and stream in Cloud of Worship, passing the checks and going live",
+  },
+  {
+    chapter: "Stream",
     key: "livestream",
-    label: "Livestream",
-    title: ["Your camera and slides,", "in one stream"],
+    label: "Cameras & slide pairs",
+    href: "/features/cameras",
+    title: ["The preacher and the verse,", "side by side"],
     video: "https://media.cloudofworship.com/open/marketing/camera-pairs.mp4",
     poster: posterUrl("livestream"),
     alt: "Pairing a camera with scripture slides for the livestream in Cloud of Worship",
   },
+  {
+    chapter: "Together",
+    key: "cloud",
+    label: "Church Cloud",
+    href: "/features/church-cloud",
+    title: ["Uploads and sermons,", "in one place"],
+    ...home("cloud"),
+    alt: "Opening a church's cloud in Cloud of Worship to see its storage, uploads and past sermons",
+  },
+  {
+    chapter: "Together",
+    key: "team",
+    label: "Team workflow",
+    href: "/features/team-workflow",
+    title: ["Plan Sunday's", "service together"],
+    video: marketingVideoUrl("team"),
+    poster: "/features/songs-hymns.webp",
+    alt: "Inviting team members to work on the same service in Cloud of Worship",
+  },
+]
+
+const chapters = [...new Set(tabs.map((tab) => tab.chapter))].map((name) => ({
+  name,
+  first: tabs.findIndex((tab) => tab.chapter === name),
+  count: tabs.filter((tab) => tab.chapter === name).length,
+}))
+const outputsIndex = tabs.findIndex((tab) => tab.outputs)
+const outputs = [
+  { key: "projector", label: "Projector", ...home("projector"), alt: "The projector, showing the slide the operator clicked" },
+  { key: "stage", label: "Stage display", ...home("stage"), alt: "The stage display, showing the band what is on now and what is next" },
 ]
 
 // Scrolling spent on each screen while the section is pinned.
-const STEP_SVH = 40
+const STEP_SVH = 36
 const TRAVEL_SVH = STEP_SVH * tabs.length
 // The headline sits this far down the section; it must stay clear of the navbar.
 const HEADLINE_OFFSET = 44
@@ -259,6 +341,10 @@ const section = ref(null)
 const intro = ref(null)
 const rushing = ref(false)
 const videos = []
+const outputVideos = []
+const chapter = computed(() => chapters.findLastIndex((item) => item.first <= active.value))
+// How much of screen i has been scrolled through, for its tick.
+const tickFill = (i) => (i < active.value ? 1 : i > active.value ? 0 : Math.max(0.2, stepProgress.value))
 
 // Play the showing screen's video and pause the rest, but only while the
 // section is on screen and the visitor hasn't paused it.
@@ -268,6 +354,26 @@ const syncVideos = () => {
     if (i === active.value && onScreen.value && playing.value) video.play().catch(() => {})
     else if (!video.paused) video.pause()
   })
+  keepOutputsInStep()
+}
+
+// The projector and stage follow the operator's video, so a click still
+// changes all three when one of them buffers, loops or falls behind.
+const OUTPUT_DRIFT = 0.08
+let outputTimer = 0
+const keepOutputsInStep = () => {
+  clearInterval(outputTimer)
+  const lead = videos[outputsIndex]
+  const live = active.value === outputsIndex && onScreen.value && playing.value
+  const follow = () =>
+    outputVideos.forEach((video) => {
+      if (!video) return
+      if (!live) return video.pause()
+      if (Math.abs(video.currentTime - lead.currentTime) > OUTPUT_DRIFT) video.currentTime = lead.currentTime
+      if (video.paused) video.play().catch(() => {})
+    })
+  follow()
+  if (live) outputTimer = setInterval(follow, 250)
 }
 
 // Each screen's video starts from the top when you arrive at it.
@@ -330,11 +436,10 @@ const select = (i) => {
   window.scrollTo({ top: Math.ceil(top), behavior: "smooth" })
 }
 
-const dots = () => section.value.querySelectorAll('[role="tab"]')
-const focusDot = (i) => {
-  const n = (i + tabs.length) % tabs.length
-  select(n)
-  dots()[n]?.focus()
+const focusChapter = (c) => {
+  const n = (c + chapters.length) % chapters.length
+  select(chapters[n].first)
+  section.value.querySelectorAll('[role="tab"]')[n]?.focus()
 }
 
 let observer = null
@@ -373,6 +478,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   cancelAnimationFrame(frame)
   clearTimeout(rushTimer)
+  clearInterval(outputTimer)
   observer?.disconnect()
   visibility?.disconnect()
   resizeObserver?.disconnect()
@@ -388,20 +494,170 @@ onBeforeUnmount(() => {
   background: #ffffff;
 }
 
-.dot-hit:focus-visible {
-  outline: none;
-}
-.dot-hit:focus-visible .dot,
+.chapter-tab:focus-visible,
+.more:focus-visible,
 .play:focus-visible {
   outline: 2px solid #8a41c9;
   outline-offset: 2px;
 }
-.dot,
-.dot-hit {
-  transition: width 0.45s cubic-bezier(0.3, 0.7, 0.2, 1);
+
+/* The words and the window share one width, so their edges line up. */
+.window-width {
+  width: 94%;
 }
-.dot span {
-  transition: width 0.15s linear;
+.headlines {
+  display: grid;
+  gap: 10px;
+}
+.chapter {
+  font-size: clamp(64px, 19vw, 84px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+/* The names roll like a counter: the old one leaves upwards as the next one
+   follows it in from below (and the other way round, scrolling back). */
+.chapter-name {
+  padding-bottom: 0.12em;
+  transform: translateY(110%);
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.15, 1);
+}
+.chapter-name.before {
+  transform: translateY(-110%);
+}
+.chapter-name.current {
+  transform: none;
+}
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5a1d8c;
+}
+.more svg {
+  transition: transform 0.2s ease;
+}
+.more:hover svg {
+  transform: translateX(4px);
+}
+
+.chapter-tab {
+  display: flex;
+  height: 36px;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #5d6270;
+  transition: background-color 0.3s ease, color 0.2s ease;
+}
+.chapter-tab:hover {
+  color: #16161d;
+}
+.chapter-tab.on {
+  background: #ffffff;
+  color: #16161d;
+  box-shadow: 0 1px 3px rgba(26, 31, 46, 0.14);
+}
+.ticks {
+  display: flex;
+  gap: 4px;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), margin 0.45s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s ease;
+}
+.on .ticks {
+  max-width: 90px;
+  margin-left: 9px;
+  opacity: 1;
+}
+.tick {
+  width: 14px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: #dcd7e2;
+}
+.tick span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #a855f7;
+  transform-origin: left;
+}
+
+/* The projector and stage come forward out of the operator's window, leaving
+   its schedule clear so the clicks that drive them can be seen. */
+.output {
+  position: absolute;
+  bottom: 5%;
+  width: 35%;
+  opacity: 0;
+  transform: translateY(40px) scale(0.92);
+  transition: opacity 0.35s ease, transform 0.5s ease;
+  pointer-events: none;
+}
+.output-projector {
+  left: 1.5%;
+}
+.output-stage {
+  left: 38%;
+}
+.output.current {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease 0.8s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.8s;
+}
+.output-stage.current {
+  transition-delay: 1s;
+}
+.output video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(8px, 1.2vw, 18px);
+  background: #101010;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 24px 50px -14px rgba(16, 16, 16, 0.6);
+}
+@media (max-width: 767px) {
+  .chapter-tab {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+  .on .ticks {
+    margin-left: 7px;
+  }
+  .ticks {
+    gap: 3px;
+  }
+  .tick {
+    width: 9px;
+  }
+  .output {
+    width: 47%;
+  }
+  .output-stage {
+    left: 51%;
+  }
+}
+.output figcaption {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #16161d;
+  font-size: clamp(10px, 1vw, 14px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translate(-50%, -60%);
 }
 .play {
   transition: background-color 0.2s ease;
@@ -432,8 +688,15 @@ onBeforeUnmount(() => {
    so the headline, window and controls all fit while the section is pinned.
    380px is roughly everything but the screen itself. */
 @media (min-width: 768px) {
-  .window-glass {
-    width: max(56%, min(80%, calc((100svh - 380px) * 2)));
+  .window-width {
+    width: max(56%, min(80%, calc((100svh - 400px) * 2)));
+  }
+  .headlines {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+  }
+  .chapter {
+    font-size: clamp(110px, 11vw, 150px);
   }
 }
 .window-glass::before {
@@ -497,12 +760,18 @@ onBeforeUnmount(() => {
 @media (prefers-reduced-motion: reduce) {
   .shot,
   .shot.current,
+  .chapter-name,
+  .output,
+  .output.current,
   .headline,
   .headline.current {
     filter: none;
     transform: none;
     transition-duration: 0.3s;
     transition-delay: 0s;
+  }
+  .chapter-name:not(.current) {
+    opacity: 0;
   }
   .intro,
   .window-glass.intro {

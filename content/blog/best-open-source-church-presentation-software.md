@@ -1,7 +1,7 @@
 ---
 title: "The Best Open Source Church Presentation Software in 2026"
-seoTitle: "Best Open Source Church Presentation Software (2026)"
-metaDescription: "An honest look at the best open source church presentation software in 2026: OpenLP, FreeShow, Quelea, OpenSong and Cloud of Worship, with a comparison table."
+seoTitle: "Best Open Source Church Presentation Software Compared"
+metaDescription: "An honest look at the best open source church presentation software: OpenLP, FreeShow, Quelea, OpenSong and Cloud of Worship, with a table."
 author: Favour Felix
 author_img: /images/author/favour.jpg
 cover: /images/blog/blog-app-comparison.webp

@@ -122,6 +122,8 @@
       <HomeStats auto />
     </div>
 
+    <HomePillar />
+
     <HomePricing />
 
     <HomeTestimonials />
@@ -147,7 +149,7 @@ const heroText = ref(null)
 const stage = ref(null)
 
 const subcopy =
-  "Your sub-1000 church congregation doesn't need overly complex software."
+  "Free church presentation software for congregations under 1,000. Simple enough for this Sunday."
 
 // On load the headline, then the subtext, come into focus word by word (see
 // the delays and staggers on their RevealText).
@@ -220,9 +222,9 @@ const onScroll = () => {
 
 // Leads with the brand (most clicks are brand searches) and names the category
 // people search for, which the old "run your church media projection easily" did not.
-const seoTitle = "Cloud of Worship: Free Church Presentation Software"
+const seoTitle = "Cloud of Worship: Free Church & Worship Presentation Software"
 const seoDescription =
-  "Free, browser-based presentation software for churches under 1,000. Put scripture, songs, hymns and videos on screen in seconds, even when the Wi-Fi drops."
+  "Free church presentation software that runs in your browser. Put Bible verses, worship lyrics, hymns and videos on screen, even when the Wi-Fi drops."
 
 const SITE_URL = "https://cloudofworship.com"
 // The Teams price in the structured data is the live one from the billing API.

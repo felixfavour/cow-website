@@ -1,5 +1,7 @@
 ---
 title: 4 Simple Ways Churches Can Engage Young People Through Media
+seoTitle: "4 Ways to Engage Young People Through Church Media"
+metaDescription: "Four simple ways to reach young people through church media: speak in visuals, involve them in the work, share short clips and keep it real."
 description: The next generation isn’t just the church of tomorrow, they are the heartbeat of the church today, But let’s face it, young people think, interact, and connect differently. They scroll faster, multitask more, and respond to what feels authentic and creative. If the church must continue to reach and disciple this generation effectively, our media must speak their language visually, emotionally, and spiritually.
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

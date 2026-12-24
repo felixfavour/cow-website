@@ -1,5 +1,7 @@
 ---
 title: "How to display multiple versions of scripture"
+seoTitle: "How to Show Two Bible Versions on Screen"
+metaDescription: "How to change the Bible version on a slide and add more translations, so your church can read the same verse in the version they know."
 docs: "/docs/building-your-service/adding-scripture"
 author: Favour Felix
 cover: /images/blog/blog-scripture-versions.webp

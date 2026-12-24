@@ -1,5 +1,7 @@
 ---
 title: How to Run a Full Church Service Without Switching Between Multiple Apps
+seoTitle: "How to Run a Church Service from One App"
+metaDescription: "Switching between a Bible app, a lyrics file and a slideshow mid-service? How to run songs, scripture and media from one app instead."
 description: "One of the most frustrating parts of church media today is not the service itself.  It’s the constant switching between tools.  Many churches use:      one app for lyrics,    another for scriptures,    another for livestreaming,    PowerPoint for announcements,    and separate notes for service flow.  At first, this seems manageable, until Sunday starts.  Then suddenly:      volunteers are rushing,    windows are overlapping,    transitions become awkward,    and the media team spends more time managing software than supporting the service.  The issue is not lack of effort.  The issue is fragmented workflow."
 author: Praise Simileoluwa
 author_img: /images/author/praise.jpg

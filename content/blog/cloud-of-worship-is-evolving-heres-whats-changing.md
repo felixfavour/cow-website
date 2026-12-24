@@ -1,5 +1,7 @@
 ---
 title: "Cloud of Worship is Evolving: Here’s What You Need to Know"
+seoTitle: "What's Free and What's Paid on Cloud of Worship"
+metaDescription: "What stays free on Cloud of Worship, what the paid plan unlocks for church media teams, and why we introduced it."
 author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/blog-cow-evolving.jpg

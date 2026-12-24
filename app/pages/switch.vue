@@ -199,15 +199,16 @@ const signupUrl = computed(() =>
 )
 
 // Each row's value is either a short string, `true` (shown as a check),
-// `false` (shown as an X), or `null` (shown as a dash, meaning "unclear/varies").
+// `false` (shown as an X), or `null` (shown as a dash, meaning the vendor
+// does not list it). Checked on each vendor's own site on 2026-12-24.
 const comparisonRows = [
-  { label: "Starting price", us: "Free, 1 operator", proPresenter: "Paid, one-time or subscription", easyWorship: "Paid, one-time license", proclaim: "Paid subscription" },
-  { label: "Runs in a browser", us: true, proPresenter: false, easyWorship: false, proclaim: true },
-  { label: "Works fully offline", us: true, proPresenter: true, easyWorship: true, proclaim: false },
-  { label: "Mac + Windows + Linux", us: true, proPresenter: null, easyWorship: false, proclaim: true },
-  { label: "Bible & 3,000+ hymns included", us: true, proPresenter: false, easyWorship: false, proclaim: null },
-  { label: "Live team collaboration", us: true, proPresenter: null, easyWorship: false, proclaim: true },
-  { label: "Live captions / transcription", us: true, proPresenter: null, easyWorship: false, proclaim: false },
+  { label: "Starting price", us: "Free, 1 operator", proPresenter: "$289 a year, per seat", easyWorship: "From $210 a year", proclaim: "From $269.99 a year" },
+  { label: "Runs in a browser", us: true, proPresenter: false, easyWorship: false, proclaim: "Editing only, on Pro" },
+  { label: "Presents offline", us: true, proPresenter: true, easyWorship: true, proclaim: "Yes, with some limits" },
+  { label: "Runs on", us: "Mac, Windows, Linux, Chromebook", proPresenter: "Mac, Windows", easyWorship: "Mac, Windows", proclaim: "Mac, Windows" },
+  { label: "Bibles and hymns", us: "Bibles and 3,000+ hymns", proPresenter: "125 Bibles available", easyWorship: "100+ Bibles available", proclaim: "60+ Bibles, Hymnbase lyrics" },
+  { label: "Live team collaboration", us: "On Teams", proPresenter: "2 cloud editors included", easyWorship: null, proclaim: true },
+  { label: "Sermon transcription", us: "Live, 10 minutes free", proPresenter: null, easyWorship: null, proclaim: "After the service, paid per sermon" },
 ]
 
 const moves = [
@@ -215,19 +216,19 @@ const moves = [
     name: "From ProPresenter",
     tint: "#E2F0FF",
     icon: PhDesktop,
-    body: "Keep the polish, drop the install and license keys. Cloud of Worship opens in a browser on whatever's in the booth (Windows laptop, Chromebook, old Mac mini), and the free plan covers one operator with no watermark.",
+    body: "Keep the polish, drop the install and the yearly fee per seat. Cloud of Worship opens in a browser on whatever's in the booth (Windows laptop, Chromebook, old Mac mini), and the free plan covers one operator with no watermark.",
   },
   {
     name: "From EasyWorship",
     tint: "#FDEFD4",
     icon: PhBookOpen,
-    body: "Keep your Bible and hymn library close at hand, now searchable with typos and all. Add live sync across your team's devices and an interface that's kept current, at no extra cost to start.",
+    body: "Bring your songs with you: our Windows app imports your EasyWorship backup. Then present from any browser, with Bibles and 3,000+ hymns ready to search. On Teams, everyone edits the same service from their own device.",
   },
   {
     name: "From Proclaim",
     tint: "#FFE9E8",
     icon: PhMonitorPlay,
-    body: "Same browser-based idea, but built just for the screen, not boxed into a bigger church-management suite. Easier to hand to a new volunteer on their first Sunday.",
+    body: "Proclaim lets you edit in a browser on its Pro plan, then presents from a Mac or Windows app. Cloud of Worship does both in the browser, so any computer in the building can run the service.",
   },
 ]
 
@@ -271,7 +272,7 @@ const faqs = computed(() => [
   {
     question: "Is there help if we get stuck switching over?",
     answer:
-      'Yes, and we don\'t leave you reading a manual at 8:45 on Sunday morning. Cash Baptist Church once messaged us mid-rehearsal about a stuck slide; we had it sorted before the sound check finished. Ask us anything in our <a href="DISCORD_URL_PLACEHOLDER">Discord community</a>, or work through the Help Center\'s step-by-step guides for rebuilding a service, setting up the Bible and song library, and running your first Sunday.',
+      'Yes, and we don\'t leave you reading a manual at 8:45 on Sunday morning. Cash Baptist Church once messaged us mid-rehearsal about a stuck slide; we had it sorted before the sound check finished. Ask us anything in our <a href="https://discord.gg/WTkdgNNpQG">Discord community</a>, or work through the Help Center\'s step-by-step guides for rebuilding a service, setting up the Bible and song library, and running your first Sunday.',
   },
 ])
 
@@ -317,7 +318,7 @@ const track = (event, props) => {
 }
 
 useHead(() => ({
-  title: "ProPresenter, EasyWorship & Proclaim Alternative | Cloud of Worship",
+  title: "Free ProPresenter & EasyWorship Alternative for Churches",
   script: [
     {
       type: "application/ld+json",
@@ -334,17 +335,19 @@ useHead(() => ({
   ],
 }))
 useSeoMeta({
-  title: "ProPresenter, EasyWorship & Proclaim Alternative | Cloud of Worship",
-  ogTitle: "A Free, Browser-Based Alternative to ProPresenter, EasyWorship & Proclaim",
+  title: "Free ProPresenter & EasyWorship Alternative for Churches",
+  ogTitle: "Free ProPresenter & EasyWorship Alternative for Churches",
   description:
-    "Switching church presentation software? Compare Cloud of Worship to ProPresenter, EasyWorship and Proclaim: free for one operator, offline-ready, no watermark.",
+    "Compare a free alternative to ProPresenter, EasyWorship and Proclaim. Runs in your browser, works offline, no watermark, free for one operator.",
   ogDescription:
-    "Switching church presentation software? Compare Cloud of Worship to ProPresenter, EasyWorship and Proclaim: free for one operator, offline-ready, no watermark.",
+    "Compare a free alternative to ProPresenter, EasyWorship and Proclaim. Runs in your browser, works offline, no watermark, free for one operator.",
   ogSiteName: "Cloud of Worship",
   ogUrl: "https://cloudofworship.com/switch",
   ogType: "website",
   ogLocale: "en_US",
 })
+
+useOgCard("home")
 
 onMounted(() => {
   if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
@@ -854,5 +857,9 @@ onMounted(() => {
 }
 .sw-poster-link:hover {
   color: #fff;
+}
+.sw-table td svg {
+  display: block;
+  margin-inline: auto;
 }
 </style>

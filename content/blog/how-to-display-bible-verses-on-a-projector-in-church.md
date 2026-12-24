@@ -1,6 +1,6 @@
 ---
 title: How to Display Bible Verses on a Projector in Church
-seoTitle: "How to Display Bible Verses on a Projector in Church"
+seoTitle: "How to Project Bible Verses on a Screen in Church"
 metaDescription: "What you need and the exact steps to put Bible verses on a church projector, plus tips for readable scripture slides and fixing common problems."
 docs: "/docs/building-your-service/adding-scripture"
 description: Displaying Bible verses on a projector has become a standard practice in many churches. It helps the congregation follow along during sermons, improves engagement, and ensures that everyone can clearly see the scripture being referenced.  Whether your church is just getting started with media or looking to improve its setup, this guide explains how to display Bible verses on a projector in a simple and effective way.
