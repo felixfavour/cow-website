@@ -3,7 +3,7 @@ title: "Media and Bible downloads, October 2026"
 seoTitle: "Download Outage, October 2026"
 description: "Why some media and Bible translations would not download from 11 October 2026, and how everything was restored by 22 October 2026."
 category: "Post Mortems"
-order: 1
+order: 2
 lastUpdated: "2026-10-22"
 ---
 

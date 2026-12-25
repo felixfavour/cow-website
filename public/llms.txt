@@ -111,6 +111,7 @@
 ### Post Mortems
 
 - [Post Mortems](https://cloudofworship.com/docs/post-mortems): What went wrong, how we fixed it, and what we changed so it does not happen again.
+- [Saving and sign-in, December 2026](https://cloudofworship.com/docs/post-mortems/saving-and-sign-in-december-2026): Why churches could not save or sign in for about 40 minutes on Christmas morning, 25 December 2026, and what we are changing.
 - [Media and Bible downloads, October 2026](https://cloudofworship.com/docs/post-mortems/media-and-bible-downloads-october-2026): Why some media and Bible translations would not download from 11 October 2026, and how everything was restored by 22 October 2026.
 
 ## Optional
