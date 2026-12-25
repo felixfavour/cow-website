@@ -24,6 +24,8 @@ export const OG_CARDS = {
   // Designed by hand ("Prepare Once, Use Everywhere" over the hero), not rendered.
   home: { file: "home", static: true, title: "Prepare Once, Use Everywhere" },
   pricing: { file: "pricing", eyebrow: "Pricing", accent: "Free forever", title: "for one operator. Teams when you grow." },
+  // Cut from the gift poster, not rendered.
+  gift: { file: "gift", static: true, title: "Gift a church a year of Teams." },
   // Designed by hand (heading plus the Pillar mascot on night), not rendered.
   pillar: { file: "pillar", static: true, title: "Pillar, the agent that builds your slides." },
   contact: { file: "contact", eyebrow: "Contact", accent: "Talk to us.", title: "We reply to every church that writes in." },

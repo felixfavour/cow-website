@@ -217,10 +217,11 @@ const rowCount = rowIndex + 1
 // light features section.
 const navTheme = useState("navTheme", () => "dark")
 // Pages that stay dark under the bar all the way down.
-const DARK_ROUTES = ["/pricing"]
+const DARK_ROUTES = ["/pricing", "/gift"]
 const isDark = computed(
   () =>
     DARK_ROUTES.includes(route.path.replace(/(.)\/+$/, "$1")) ||
+    route.path.startsWith("/gift/") ||
     (route.path === "/" && navTheme.value !== "light")
 )
 

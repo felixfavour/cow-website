@@ -100,6 +100,7 @@ const groups = [
         external: true,
       },
       { label: "Pricing", href: "/pricing" },
+      { label: "Gift Teams", href: "/gift" },
     ],
   },
   {

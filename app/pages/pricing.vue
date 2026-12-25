@@ -123,6 +123,13 @@
           </div>
         </div>
         </div>
+        <!-- The line keeps its height, so nothing moves when gifts turn out to be on. -->
+        <p class="mt-8 min-h-[24px] text-center text-[16px] leading-[1.5] text-[#5D6270]">
+          <template v-if="giftsOn">
+            Know a church that should have this?
+            <a href="/gift" class="gift-link">Gift them a year of Teams</a>
+          </template>
+        </p>
       </section>
 
       <!--
@@ -222,6 +229,13 @@ useSeoMeta({
   ogLocale: "en_US",
 })
 
+
+// Shown only while gifts can be bought.
+const giftsOn = ref(false)
+const { getOptions } = useGift()
+onNuxtReady(async () => {
+  giftsOn.value = await getOptions().then((o) => o.enabled, () => false)
+})
 
 // "Pillar" in a plan or feature line links to its page.
 const withPillarLink = (text) =>
@@ -509,6 +523,12 @@ onMounted(() => {
 .plus,
 .row.tinted .cell.plus {
   background: #fff;
+}
+.gift-link {
+  font-weight: 500;
+  color: #8a41c9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .pillar-link {
   text-decoration: underline;

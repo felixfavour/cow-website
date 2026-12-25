@@ -103,6 +103,7 @@ function readDocsPages() {
 const STATIC_PAGES = [
   { path: '/', changefreq: 'weekly' },
   { path: '/pricing', changefreq: 'weekly' },
+  { path: '/gift', changefreq: 'monthly' },
   { path: '/changelog', changefreq: 'weekly' },
   { path: '/roadmap', changefreq: 'weekly' },
   { path: '/wall-of-love', changefreq: 'weekly' },

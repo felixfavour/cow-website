@@ -262,6 +262,11 @@
     "@babel/helper-string-parser" "^7.29.7"
     "@babel/helper-validator-identifier" "^7.29.7"
 
+"@bachs/js@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@bachs/js/-/js-0.2.0.tgz#845b21941ce8eff12fde711863dbad64d8e5e014"
+  integrity sha512-O0W6ut3BwEadMN+NS56uXNEbwKdcmAGCjYuMDwrIJzy7a498Bc+byC+D+jYiVWMqqm4CUaSV3mV/GbAkJLsytQ==
+
 "@bomb.sh/tab@^0.0.11":
   version "0.0.11"
   resolved "https://registry.yarnpkg.com/@bomb.sh/tab/-/tab-0.0.11.tgz#6b738330aad937aa4cab2805bf5cba899889415f"

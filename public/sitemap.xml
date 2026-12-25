@@ -11,6 +11,10 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://cloudofworship.com/gift</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://cloudofworship.com/changelog</loc>
     <changefreq>weekly</changefreq>
   </url>

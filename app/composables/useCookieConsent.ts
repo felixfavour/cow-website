@@ -81,9 +81,13 @@ export const useCookieConsent = () => {
   }
 
   const loadAnalytics = () => {
-    const { gtag, initialize } = useGtag()
-    initialize()
-    gtag("consent", "update", { analytics_storage: "granted" })
+    // Google Analytics records the full address and can't be told to trim it,
+    // so it stays off the pages whose address is somebody's gift.
+    if (!isPrivateGiftPath(location.pathname)) {
+      const { gtag, initialize } = useGtag()
+      initialize()
+      gtag("consent", "update", { analytics_storage: "granted" })
+    }
 
     const config = useRuntimeConfig().public
     // Loaded dynamically to keep it out of the main bundle, not to gate it.
@@ -96,6 +100,14 @@ export const useCookieConsent = () => {
         // Session recording is opted in at the project level, so it must be
         // switched off explicitly here or it starts by default.
         disable_session_recording: true,
+        before_send: (event) => event && scrubGiftUrls(event),
+        // Feature flag requests send the visitor's first address and skip
+        // before_send, so a gift's address is stored already scrubbed.
+        loaded: (client) => {
+          const first = { r: document.referrer || "$direct", u: location.href.slice(0, 1000) }
+          const scrubbed = scrubGiftUrls(first)
+          if (scrubbed.r !== first.r || scrubbed.u !== first.u) client.register_once({ $initial_person_info: scrubbed })
+        },
       })
     })
   }

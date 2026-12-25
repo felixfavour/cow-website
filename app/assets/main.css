@@ -556,3 +556,10 @@ article h3:has(.as-h4) {
     font-size: 1.5rem;
   }
 }
+
+/* The night behind the gift pages, from the gift poster. */
+.gift-night {
+  overflow-x: clip;
+  background: radial-gradient(70% 640px at 100% 0, #431a6b 0, transparent 100%),
+    radial-gradient(60% 620px at 50% 620px, #331650 0, transparent 100%), #0c0f19;
+}
