@@ -117,7 +117,7 @@
   <url>
     <loc>https://cloudofworship.com/blog</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/4-simple-ways-churches-can-engage-young-people-through-media</loc>
@@ -632,7 +632,7 @@
   <url>
     <loc>https://cloudofworship.com/blog/why-churches-are-moving-beyond-powerpoint-to-dedicated-presentation-software</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/blog/why-daniel-chooses-cloud-of-worship-over-paid-church-presentation-software</loc>
@@ -672,7 +672,7 @@
   <url>
     <loc>https://cloudofworship.com/docs</loc>
     <changefreq>weekly</changefreq>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/building-your-service/adding-media</loc>
@@ -897,12 +897,17 @@
   <url>
     <loc>https://cloudofworship.com/docs/post-mortems</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/post-mortems/media-and-bible-downloads-october-2026</loc>
     <changefreq>monthly</changefreq>
     <lastmod>2026-10-22</lastmod>
+  </url>
+  <url>
+    <loc>https://cloudofworship.com/docs/post-mortems/saving-and-sign-in-december-2026</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://cloudofworship.com/docs/settings-and-shortcuts/desktop-app</loc>
