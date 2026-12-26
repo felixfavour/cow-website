@@ -43,15 +43,7 @@
             </div>
           </div>
 
-          <div v-if="closed" class="shut">
-            <h3>Gifts open soon.</h3>
-            <p>
-              Want to give one now? Write to
-              <a href="mailto:hello@cloudofworship.com?subject=Gift%20Teams%20to%20a%20church">hello@cloudofworship.com</a>
-              and we’ll sort it out with you.
-            </p>
-          </div>
-          <div v-else-if="failed" class="shut">
+          <div v-if="failed" class="shut">
             <h3>We couldn’t load the prices.</h3>
             <p>Check your connection, then try again.</p>
             <button type="button" class="pill-btn" @click="load">Try again</button>
@@ -124,7 +116,6 @@ const capture = useSiteCapture()
 
 const options = ref<GiftOptions | null>(null)
 const failed = ref(false)
-const closed = computed(() => options.value?.enabled === false)
 const order = ref<GiftOrder>({ tier: "teams", currency: "", giverName: "", giverEmail: "", note: "", churchEmail: "" })
 const plan = computed(() => GIFT_TIERS[order.value.tier])
 
@@ -182,7 +173,7 @@ const peek = () => {
 onBeforeUnmount(() => clearTimeout(wrapTimer))
 
 const status = computed(() => {
-  if (closed.value || failed.value) return "This is what lands on their side."
+  if (failed.value) return "This is what lands on their side."
   if (writing.value) return "Say it like you’d say it to them."
   if (!touched.value) return "Pick a plan and watch it go in the box."
   if (!wrapped.value) return "Take a look before the lid goes on."
@@ -503,12 +494,6 @@ const questions = [
   font-size: 17px;
   line-height: 1.45;
   color: #5d6270;
-}
-.shut a {
-  color: #8a41c9;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .band {

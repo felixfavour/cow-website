@@ -6,7 +6,6 @@ export type GiftTier = "teams" | "teams_plus"
 export type GiftStatus = "pending" | "paid" | "claimed" | "refunded"
 
 export interface GiftOptions {
-  enabled: boolean
   currency: string
   prices: Record<string, { teams: number; teams_plus?: number }>
 }

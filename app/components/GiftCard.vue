@@ -179,7 +179,8 @@ onBeforeUnmount(() => flip?.cancel())
   line-height: 1.461;
 }
 .note {
-  flex: 1;
+  /* Not stretched, or a fifth line shows under the clamp. */
+  flex: 0 1 auto;
   min-height: 0;
   margin-top: 1.6cqw;
   overflow: hidden;
