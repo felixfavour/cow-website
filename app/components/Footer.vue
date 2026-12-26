@@ -20,25 +20,8 @@
         </li>
       </ul>
 
-      <div v-for="group in [groups[2], groups[0]]" :key="group.title">
-        <h2 class="footer-heading">{{ group.title }}</h2>
-        <ul class="mt-[13px] flex flex-col gap-[10px]">
-          <li v-for="link in group.links" :key="link.label">
-            <a
-              :href="link.href"
-              :target="link.external ? '_blank' : undefined"
-              :rel="link.external ? 'noopener' : undefined"
-              class="footer-link"
-              :class="{ active: isActive(link.href) }"
-            >
-              {{ link.label }}
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div class="flex flex-col gap-[42px]">
-        <div v-for="group in [groups[1], groups[3]]" :key="group.title">
+      <div v-for="(column, index) in columns" :key="index" class="flex flex-col gap-[42px]">
+        <div v-for="group in column" :key="group.title">
           <h2 class="footer-heading">{{ group.title }}</h2>
           <ul class="mt-[13px] flex flex-col gap-[10px]">
             <li v-for="link in group.links" :key="link.label">
@@ -101,6 +84,7 @@ const groups = [
       },
       { label: "Pricing", href: "/pricing" },
       { label: "Gift Teams", href: "/gift" },
+      { label: "Switch to us", href: "/switch" },
     ],
   },
   {
@@ -115,12 +99,13 @@ const groups = [
   {
     title: "Products",
     links: [
-      ...productGroups.flatMap((group) => group.links).filter((link) => link.href.startsWith("/features/")),
-      { label: "Church Cloud", href: "/docs/teams-and-collaboration/your-church-cloud" },
-      ...everywhereLinks,
+      { label: "Cloud of Worship", href: "/" },
       { label: pillarProduct.name, href: pillarProduct.href },
-      { label: "Switch to us", href: "/switch" },
     ],
+  },
+  {
+    title: "Features",
+    links: [...productGroups.flatMap((group) => group.links), ...everywhereLinks],
   },
   {
     title: "Legal",
@@ -132,6 +117,13 @@ const groups = [
     ],
   },
 ]
+
+// Products are what we make; features are what Cloud of Worship does.
+const columns = [
+  ["Products", "Features"],
+  ["Support"],
+  ["Resources", "Legal"],
+].map((titles) => titles.map((title) => groups.find((group) => group.title === title)))
 
 const socials = [
   {

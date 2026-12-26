@@ -8,7 +8,7 @@
   <div
     ref="root"
     class="gift-card"
-    :class="{ compact, tied: ribbon, turned: side === 'back', still: !settled }"
+    :class="{ tied: ribbon, turned: side === 'back', still: !settled }"
     @pointermove="onMove"
     @pointerleave="lean(0, 0)"
   >
@@ -17,7 +17,7 @@
         <div class="face front" :aria-hidden="side === 'back'">
           <p class="eyebrow">A gift for your church</p>
           <p class="title" :class="{ long: shown === 'teams_plus' }">{{ plan.name }}, for a year</p>
-          <p v-if="!compact" class="note" :class="{ empty: !note }">{{ sealed ? "" : note || "Your note goes here." }}</p>
+          <p class="note" :class="{ empty: !note }">{{ sealed ? "" : note || "Your note goes here." }}</p>
           <!-- Two rows, one over the other: the plan's facts, and only the name
                once it is wrapped, clear of the ribbon. -->
           <div class="facts">
@@ -26,7 +26,7 @@
               <span>{{ plan.storage }} of storage</span>
               <span class="from">From: {{ from || "you" }}</span>
             </p>
-            <p v-if="!compact" class="row wrapped" :aria-hidden="!ribbon"><span class="from">From: {{ from }}</span></p>
+            <p class="row wrapped" :aria-hidden="!ribbon"><span class="from">From: {{ from }}</span></p>
           </div>
         </div>
         <div class="face back" :aria-hidden="side === 'front'">
@@ -55,8 +55,6 @@ const props = withDefaults(
     tier?: GiftTier
     from?: string
     note?: string
-    /** Without the note, as on the poster. */
-    compact?: boolean
     ribbon?: boolean
     /** Keeps the note for the back, so it isn't given away before the card turns. */
     sealed?: boolean
@@ -128,9 +126,6 @@ onBeforeUnmount(() => flip?.cancel())
   user-select: none;
   -webkit-user-select: none;
 }
-.gift-card.compact {
-  aspect-ratio: 680 / 280;
-}
 .lean,
 .body {
   position: absolute;
@@ -172,16 +167,16 @@ onBeforeUnmount(() => flip?.cancel())
   color: #8a41c9;
 }
 .title {
-  margin-top: 1.4cqw;
-  font-family: var(--heading-font);
-  font-size: 12.4cqw;
-  font-weight: 800;
-  line-height: 1.05;
+  margin-top: 1.8cqw;
+  font-size: 8.4cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
   white-space: nowrap;
 }
 .title.long {
-  font-size: 10.4cqw;
-  line-height: 1.252;
+  font-size: 6.9cqw;
+  line-height: 1.461;
 }
 .note {
   flex: 1;

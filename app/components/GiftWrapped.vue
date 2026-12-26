@@ -1,14 +1,14 @@
 <template>
   <!--
-    After paying. The same card moves to the middle of the page, a ribbon ties
-    across it once the payment lands, then its link slides out from under it.
+    After paying. The box they wrapped moves to the middle of the page, its bow
+    hops once the payment lands, then the link slides out from under it.
   -->
   <section class="wrapped" :class="state" aria-live="polite">
     <h1 ref="heading" tabindex="-1" class="heading">{{ words.title }}</h1>
     <p class="lead">{{ words.text }}</p>
 
     <div v-if="state !== 'missing'" ref="slot" class="slot">
-      <GiftCard :tier="tier" :from="from" :note="note" :ribbon="tied" />
+      <GiftBox :tier="tier" :from="from" :note="note" wrapped :sent="sent" />
     </div>
 
     <div v-if="state === 'wrapped'" class="share">
@@ -34,7 +34,7 @@ const props = defineProps<{
   method: "overlay" | "redirect"
   /** What the giver typed, shown while the payment is being checked. */
   order?: GiftOrder
-  /** Where the card was on screen, so it can travel from there. */
+  /** Where the box was on screen, so it can travel from there. */
   origin?: DOMRect
 }>()
 
@@ -43,7 +43,7 @@ const capture = useSiteCapture()
 
 const receipt = ref<GiftReceipt | null>(null)
 const state = ref<"checking" | "wrapped" | "later" | "opened" | "missing">("checking")
-const tied = ref(false)
+const sent = ref(false)
 const slot = ref<HTMLElement>()
 const heading = ref<HTMLElement>()
 const copied = ref(false)
@@ -59,10 +59,10 @@ const whatsapp = computed(() => `https://wa.me/?text=${encodeURIComponent(`${mes
 const words = computed(() => {
   switch (state.value) {
     case "checking":
-      return { title: "Wrapping your gift.", text: "We’re checking your payment. Keep this page open." }
+      return { title: "One last check.", text: "We’re making sure your payment landed. Keep this page open." }
     case "wrapped":
       return {
-        title: "Your gift is wrapped.",
+        title: "It’s ready to give.",
         text: receipt.value?.churchEmailed
           ? "We’ve emailed it to the church. Here’s the link too. It works once and never expires."
           : "Send them this link. It works once and never expires.",
@@ -99,7 +99,7 @@ onMounted(async () => {
   heading.value?.focus({ preventScroll: true })
   travel()
   try {
-    // Ask while the card is still moving. The answer is shown once it lands.
+    // Ask while the box is still moving. The answer is shown once it lands.
     const [found] = await Promise.all([confirm(props.checkoutId), wait(calm() ? 0 : 900)])
     if (!found) {
       state.value = "later"
@@ -110,7 +110,7 @@ onMounted(async () => {
       state.value = "opened"
       return
     }
-    tied.value = true
+    sent.value = true
     // A refresh asks again, but the gift was only bought once.
     const seen = `gift-${props.checkoutId}`
     if (!sessionStorage.getItem(seen)) {
@@ -175,8 +175,8 @@ onBeforeUnmount(() => clearTimeout(reset))
 .slot {
   position: relative;
   z-index: 1;
-  width: min(100%, 520px);
-  margin-top: 36px;
+  width: min(100%, 420px);
+  margin-top: 0;
   text-align: left;
   transform-origin: top left;
 }

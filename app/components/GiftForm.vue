@@ -3,35 +3,42 @@
     <fieldset :disabled="busy">
       <legend class="sr-only">Your gift</legend>
 
-      <div v-if="tiers.length > 1" class="tiers" role="radiogroup" aria-label="Which plan">
+      <div class="tiers" role="radiogroup" aria-label="Which plan">
         <label v-for="t in tiers" :key="t" class="tier" :class="{ on: order.tier === t }">
-          <input v-model="order.tier" type="radio" name="tier" :value="t" class="sr-only" @change="picked" />
+          <input v-model="order.tier" type="radio" name="tier" :value="t" class="sr-only" @change="picked" @click="emit('picked')" />
           <span class="tier-name">{{ GIFT_TIERS[t].name }}</span>
           <span class="tier-note">{{ GIFT_TIERS[t].people }} people, {{ GIFT_TIERS[t].storage }}</span>
         </label>
       </div>
 
-      <div class="price-row">
+      <div>
         <p class="price" aria-live="polite">
-          <Transition name="blur" mode="out-in">
-            <span v-if="price" :key="price">{{ price }}</span>
-            <span v-else class="skeleton" aria-label="Fetching the price"></span>
-          </Transition>
-          <span class="price-note">One payment, one year. It won’t renew.</span>
+          <RollingPrice v-if="price" :value="price" />
+          <span v-else class="skeleton" aria-label="Fetching the price"></span>
         </p>
-        <label class="currency">
-          <span class="sr-only">Pay in</span>
-          <select v-model="order.currency" :disabled="!options">
-            <option v-if="!options" value="">Currency</option>
-            <option v-for="code in currencies" :key="code" :value="code">{{ giftCurrencyName(code) }}</option>
-          </select>
-        </label>
+        <p class="price-note">One payment, one year. It won’t renew.</p>
+      </div>
+
+      <!-- A new tab, so following the link never loses a half-written note. -->
+      <div class="pillar">
+        <img src="/images/pillar-mascot.webp" width="48" height="48" alt="" draggable="false" />
+        <Transition name="blur" mode="out-in">
+          <p :key="order.tier">
+            <template v-if="order.tier === 'teams_plus'">
+              <a href="/pillar" target="_blank" rel="noopener">Pillar</a> at full strength. It plans the service with them, and turns
+              photos of their notes into slides.
+            </template>
+            <template v-else>
+              Comes with <a href="/pillar" target="_blank" rel="noopener">Pillar</a>. It plans the service with them and builds the slides.
+            </template>
+          </p>
+        </Transition>
       </div>
 
       <div class="pair">
         <label class="field">
           <span>Your name</span>
-          <input v-model.trim="order.giverName" name="name" autocomplete="name" maxlength="60" required placeholder="Ada" />
+          <input v-model.trim="order.giverName" name="name" autocomplete="name" maxlength="60" required placeholder="Ada" @focus="emit('writing', true)" @blur="emit('writing', false)" />
         </label>
         <label class="field">
           <span>Your email</span>
@@ -41,7 +48,7 @@
 
       <label class="field">
         <span>A note for them <small>Optional</small></span>
-        <textarea v-model="order.note" name="note" rows="3" :maxlength="NOTE_MAX" placeholder="For everything you do on Sundays."></textarea>
+        <textarea v-model="order.note" name="note" rows="3" :maxlength="NOTE_MAX" placeholder="For everything you do on Sundays." @focus="emit('writing', true)" @blur="emit('writing', false)"></textarea>
         <small class="count" :class="{ near: left < 30 }">{{ left }} left</small>
       </label>
 
@@ -64,7 +71,13 @@
 <script setup lang="ts">
 const props = defineProps<{ options: GiftOptions | null }>()
 const order = defineModel<GiftOrder>({ required: true })
-const emit = defineEmits<{ paid: [checkoutId: string] }>()
+const emit = defineEmits<{
+  paid: [checkoutId: string]
+  /** A plan was pressed, even the one already chosen. */
+  picked: []
+  /** They started or stopped writing something that shows on the card. */
+  writing: [on: boolean]
+}>()
 
 const NOTE_MAX = 240
 const { pay, confirm } = useGift()
@@ -74,12 +87,16 @@ const busy = ref(false)
 const problem = ref("")
 
 const left = computed(() => NOTE_MAX - order.value.note.length)
-const currencies = computed(() => Object.keys(props.options?.prices ?? {}))
 const prices = computed(() => props.options?.prices[order.value.currency])
-const tiers = computed<GiftTier[]>(() => (prices.value?.teams_plus ? ["teams", "teams_plus"] : ["teams"]))
+// Both plans hold their place while the prices load. Plus goes if it isn't on sale.
+const tiers = computed<GiftTier[]>(() => (!prices.value || prices.value.teams_plus ? ["teams", "teams_plus"] : ["teams"]))
 const price = computed(() => {
   const amount = prices.value?.[order.value.tier]
   return amount ? giftPrice(amount, order.value.currency) : ""
+})
+// Plus may have been picked before the prices said it isn't on sale.
+watch(tiers, (list) => {
+  if (!list.includes(order.value.tier)) order.value.tier = "teams"
 })
 
 const about = () => ({ tier: order.value.tier, currency: order.value.currency })
@@ -141,14 +158,15 @@ fieldset {
 }
 .tiers {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 10px;
 }
 .tier {
   display: grid;
-  gap: 2px;
-  padding: 14px 18px;
-  border-radius: 18px;
+  gap: 5px;
+  padding: 16px 18px;
+  border-radius: 20px;
   background: #fff;
   box-shadow: inset 0 0 0 1px #d5d9e2;
   cursor: pointer;
@@ -166,40 +184,61 @@ fieldset {
   outline-offset: 3px;
 }
 .tier-name {
-  font-size: 17px;
-  font-weight: 600;
-  color: #1a1f2e;
-}
-.tier-note {
-  font-size: 14px;
-  color: #5d6270;
-}
-.price-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 20px;
-}
-.price > span:first-child {
-  display: block;
   font-family: var(--heading-font);
-  font-size: 52px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   color: #1a1f2e;
 }
+.tier-note,
 .price-note {
-  display: block;
-  margin-top: 6px;
   font-size: 15px;
   color: #5d6270;
 }
-.price > span.skeleton {
-  width: 190px;
-  height: 52px;
-  border-radius: 14px;
+.price {
+  display: flex;
+  font-family: var(--heading-font);
+  font-size: clamp(56px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: #1a1f2e;
+}
+.skeleton {
+  width: 4em;
+  height: 1em;
+  margin: 0.075em 0;
+  border-radius: 16px;
   background: #e6e9f0;
+}
+.pillar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+}
+.pillar img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  user-select: none;
+  pointer-events: none;
+}
+.pillar p {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #1a1f2e;
+}
+.pillar a {
+  border-radius: 4px;
+  font-weight: 600;
+  color: #8a41c9;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pillar a:focus-visible {
+  outline: 2px solid #8a41c9;
+  outline-offset: 3px;
 }
 .blur-enter-active,
 .blur-leave-active {
@@ -209,21 +248,6 @@ fieldset {
 .blur-leave-to {
   opacity: 0;
   filter: blur(8px);
-}
-.currency select {
-  height: 44px;
-  max-width: 100%;
-  padding: 0 40px 0 16px;
-  border-radius: 999px;
-  background: #fff
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231a1f2e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
-    right 14px center / 16px no-repeat;
-  box-shadow: inset 0 0 0 1px #d5d9e2;
-  appearance: none;
-  font-size: 15px;
-  font-weight: 500;
-  color: #1a1f2e;
-  cursor: pointer;
 }
 .pair {
   display: grid;
@@ -272,8 +296,7 @@ fieldset {
   color: #6e7787;
 }
 .field input:focus,
-.field textarea:focus,
-.currency select:focus-visible {
+.field textarea:focus {
   outline: none;
   box-shadow: inset 0 0 0 2px #8a41c9;
 }

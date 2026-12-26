@@ -38,21 +38,6 @@ export const GIFT_TIERS = {
   teams_plus: { name: "Teams Plus", people: 12, storage: "20 GB", hours: 6 },
 } as const
 
-const CURRENCY_NAMES: Record<string, string> = {
-  NGN: "Nigerian naira",
-  USD: "US dollars",
-  KES: "Kenyan shillings",
-  GHS: "Ghanaian cedis",
-  UGX: "Ugandan shillings",
-  MWK: "Malawian kwacha",
-  RWF: "Rwandan francs",
-  TZS: "Tanzanian shillings",
-  XAF: "Central African francs",
-  XOF: "West African francs",
-  ZMW: "Zambian kwacha",
-}
-export const giftCurrencyName = (code: string) => CURRENCY_NAMES[code] ?? code
-
 /** The API sends whole units: 84999.99 is ₦84,999.99. */
 export const giftPrice = (amount: number, currency: string) =>
   new Intl.NumberFormat("en", {
