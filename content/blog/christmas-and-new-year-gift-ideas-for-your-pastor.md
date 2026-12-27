@@ -3,7 +3,7 @@ title: "10 Christmas and New Year Gift Ideas for Your Pastor"
 seoTitle: "10 Gift Ideas for Your Pastor: Christmas and New Year"
 author: Favour Felix
 author_img: /images/author/favour.jpg
-cover: /images/og/gift.jpg
+cover: /images/og/gift-ideas.jpg
 created: "December 26, 2026 9:00 AM"
 description: "Thoughtful Christmas and New Year gifts for your pastor, from a letter that costs nothing to a year of help for the whole church."
 paragraph: "Thoughtful Christmas and New Year gifts for your pastor, from a letter that costs nothing to a year of help for the whole church."
