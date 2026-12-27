@@ -1,6 +1,6 @@
 // The Teams price as the home page and /pricing show it: from the billing API,
-// in naira in Nigeria, pounds in the UK and dollars elsewhere, monthly or
-// annual. Nothing here is hard-coded: until the plans load there is no price
+// in the visitor's own currency where we sell in it (naira, or mobile money in
+// Kenya, Ghana and others) and dollars elsewhere, monthly or annual. Nothing here is hard-coded: until the plans load there is no price
 // to show, because any stand-in would be wrong the moment a billing switch
 // changes what the API returns.
 //
@@ -11,11 +11,42 @@ type Plan = {
   alias?: string
   tier?: string
   currency?: string
-  amountKobo?: number
-  amountCents?: number
+  amount?: number
+  amountKobo?: number | null
+  amountCents?: number | null
 }
 
-const SYMBOLS: Record<string, string> = { USD: "$", NGN: "₦", GBP: "£" }
+// "$", "₦", or "KES " where the currency has no sign of its own.
+const symbolFor = (currency: string) =>
+  new Intl.NumberFormat("en", {
+    style: "currency",
+    currency,
+    currencyDisplay: "narrowSymbol",
+    maximumFractionDigits: 0,
+  })
+    .format(0)
+    .replace("0", "")
+
+// The currency the API would bill this visitor in, from their country. The app's
+// checkout asks the same question, so both show the same price. Asked once per
+// visit; null when it can't say, and the time zone decides instead.
+let geoCurrency: Promise<string | null> | null = null
+const loadGeoCurrency = () => {
+  geoCurrency ??= (async () => {
+    try {
+      const base = process.env.NUXT_PUBLIC_API_URL || "https://api.cloudofworship.com"
+      const response = await fetch(`${base}/api/v1/app-config/geo`, {
+        signal: AbortSignal.timeout(5000),
+      })
+      if (!response.ok) return null
+      const { country, currency } = await response.json()
+      return country && currency ? currency : null
+    } catch {
+      return null
+    }
+  })()
+  return geoCurrency
+}
 
 export const useTeamsPrice = (medium: string) => {
   const { mergeUtmsIntoUrl } = useUtm()
@@ -23,7 +54,11 @@ export const useTeamsPrice = (medium: string) => {
   const currency = ref("USD")
   const cycle = ref(0) // 0 monthly, 1 annual
 
-  const amountOf = (plan: Plan) => (plan.amountKobo ?? plan.amountCents ?? 0) / 100
+  // Mobile money plans carry no kobo or cents, only the whole amount.
+  const amountOf = (plan: Plan) => {
+    const minor = plan.amountKobo ?? plan.amountCents
+    return minor != null ? minor / 100 : (plan.amount ?? 0)
+  }
   const isYearly = (plan: Plan) => /annual|yearly/i.test(plan.alias || "")
   // A plan with no tier (an older API) is Teams.
   const isPlus = (plan: Plan) => plan.tier === "teams_plus"
@@ -50,7 +85,7 @@ export const useTeamsPrice = (medium: string) => {
     { key: "annual", label: "Annual", badge: discount.value },
   ])
 
-  const symbol = computed(() => SYMBOLS[currency.value] || "")
+  const symbol = computed(() => symbolFor(currency.value))
 
   // "4999.99" becomes "₦4,999" with "99" set small beside it.
   const split = (amount: number) => {
@@ -72,8 +107,10 @@ export const useTeamsPrice = (medium: string) => {
     const plan = planFor(yearly, plus)
     if (!plan) return { whole: "…", cents: "", billed: "" }
     if (yearly) {
+      const monthly = amountOf(plan) / 12
       return {
-        ...split(amountOf(plan) / 12),
+        // Mobile money prices are whole amounts, so their monthly share is too.
+        ...split(plan.amountKobo == null && plan.amountCents == null ? Math.round(monthly) : monthly),
         billed: `Billed annually at ${money(amountOf(plan))}`,
       }
     }
@@ -134,17 +171,20 @@ export const useTeamsPrice = (medium: string) => {
 
   onMounted(() => {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const fromGeo = ref<string | null>(null)
+    loadGeoCurrency().then((c) => (fromGeo.value = c))
     watch(
-      plans,
-      (list) => {
+      [plans, fromGeo],
+      ([list, geo]) => {
         if (!list?.length) return
         const has = (c: string) => (list as Plan[]).some((p) => p.currency === c)
-        currency.value =
-          zone === "Africa/Lagos" && has("NGN")
+        const guess =
+          zone === "Africa/Lagos"
             ? "NGN"
             : zone === "Europe/London" && has("GBP")
               ? "GBP"
               : "USD"
+        currency.value = [geo, guess].find((c) => c && has(c)) || "USD"
       },
       { immediate: true }
     )

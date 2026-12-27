@@ -180,10 +180,19 @@ const sayFreeIsFree = () => {
 const { cycle, cycles, price: teamsPrice, bothPrices, planUrl } =
   useTeamsPrice("home_pricing")
 
-// Longer amounts (naira) step down so they fit the ticket.
+// Longer amounts (naira, "UGX 26,350") step down so they fit the ticket.
 const price = computed(() => {
   const length = teamsPrice.value.whole.length
-  const size = length <= 4 ? "160px" : length <= 6 ? "128px" : "104px"
+  const size =
+    length <= 4
+      ? "160px"
+      : length <= 6
+        ? "128px"
+        : length === 7
+          ? "104px"
+          : length <= 9
+            ? "min(76px, 15vw)"
+            : "min(62px, 13vw)"
   return { ...teamsPrice.value, size }
 })
 

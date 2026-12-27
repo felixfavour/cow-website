@@ -74,7 +74,7 @@
             <div v-for="plan in plans" :key="plan.key" class="cell plan-cell" :class="{ teams: plan.teams, plus: plan.plus }" role="cell">
               <div class="price-box">
                 <Transition name="price" mode="out-in">
-                  <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]">
+                  <p :key="plan.price.whole + plan.price.cents" class="price font-bold text-[#1A1F2E]" :class="{ long: longPrices }">
                     <span class="sr-only">{{ plan.price.whole }}{{ plan.price.cents ? "." + plan.price.cents : "" }}</span>
                     <span aria-hidden="true">{{ plan.price.whole }}</span
                     ><span v-if="plan.price.cents" class="price-cents" aria-hidden="true">.{{ plan.price.cents }}</span>
@@ -243,6 +243,12 @@ const withPillarLink = (text) =>
     .split(/(Pillar)/)
     .filter(Boolean)
     .map((part) => ({ text: part, link: part === "Pillar" }))
+
+// "UGX 26,350" is too wide for a column at full size. All the columns step down
+// together, so the prices still line up.
+const longPrices = computed(() =>
+  [price.value, plusPrice.value].some((p) => p.whole.length > 7)
+)
 
 const plans = computed(() => [
   {
@@ -588,6 +594,9 @@ onMounted(() => {
   .price {
     font-size: 64px;
   }
+}
+.price.long {
+  font-size: clamp(24px, 3.2vw, 46px);
 }
 .price-cents {
   font-size: 0.45em;
