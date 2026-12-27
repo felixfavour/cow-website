@@ -1,5 +1,17 @@
 [
   {
+    "version": "v1.5.17",
+    "title": "Version Praise",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 24, 2026",
+    "description": "Save songs and slides on the device, and log each dropped connection once",
+    "changes": [
+      "Save songs and slides on the device, and log each dropped connection once",
+      "Let Pillar read PDFs and text files",
+      "Keep Pillar's changes when the connection drops"
+    ]
+  },
+  {
     "version": "v1.5.16",
     "title": "Version Kindness",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
