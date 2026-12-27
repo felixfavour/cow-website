@@ -187,12 +187,10 @@ const price = computed(() => {
     length <= 4
       ? "160px"
       : length <= 6
-        ? "128px"
+        ? "min(128px, 27vw)"
         : length === 7
-          ? "104px"
-          : length <= 9
-            ? "min(76px, 15vw)"
-            : "min(62px, 13vw)"
+          ? "min(104px, 26vw)"
+          : "min(100px, 20vw)"
   return { ...teamsPrice.value, size }
 })
 

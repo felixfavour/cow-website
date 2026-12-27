@@ -592,11 +592,16 @@ onMounted(() => {
 }
 @media (min-width: 768px) {
   .price {
-    font-size: 64px;
+    font-size: clamp(44px, 5.7vw, 64px);
   }
 }
 .price.long {
-  font-size: clamp(24px, 3.2vw, 46px);
+  font-size: 40px;
+}
+@media (min-width: 768px) {
+  .price.long {
+    font-size: clamp(34px, 4.4vw, 64px);
+  }
 }
 .price-cents {
   font-size: 0.45em;
