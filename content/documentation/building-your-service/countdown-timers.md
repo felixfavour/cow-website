@@ -1,13 +1,13 @@
 ---
 title: "Countdown Timers"
 seoTitle: "Church Countdown Timer Slides"
-description: "Create a countdown slide for the congregation or run a private countdown on the stage display. A Teams feature."
+description: "Use one live countdown per schedule for free. Teams adds more countdowns and private stage timers."
 category: "Building Your Service"
 order: 7
-lastUpdated: "2026-09-30"
+lastUpdated: "2026-12-28"
 ---
 
-*Teams feature.* On the Free plan the form still opens so you can try it, and the upgrade prompt appears when you create or start the countdown.
+The free plan includes **one live countdown per schedule**. With Teams, you can use multiple countdown slides in a schedule and run a private countdown on the Stage Display.
 
 Quick Actions has two countdown destinations. Use **Live Display** when the congregation should see the timer, or **Stage Display** when only the band and speaker need it.
 
@@ -18,11 +18,15 @@ Quick Actions has two countdown destinations. Use **Live Display** when the cong
 1. Open **Add Countdown Timer** in Quick Actions and choose **Live Display**.
 2. Pick a **Countdown duration**, or set the minutes and seconds precisely.
 3. Optionally add text above the countdown.
-4. Click **Create countdown slide**. The slide is added to the schedule, ready to take live.
+4. Click **Create countdown slide**. The slide is ready to take live.
+
+On the free plan, if the schedule already has a live countdown, choose **Update countdown slide** to change its duration and text. The slide stays in the same place. To keep both countdowns, upgrade to Teams.
 
 When that slide is live, the Stage Display mirrors its remaining time unless a private stage countdown is active.
 
 ## Private countdown for the stage
+
+The Stage Display and its private countdown require Teams.
 
 ![The stage display countdown form](https://media.cloudofworship.com/open/marketing/docs/countdown-stage.webp)
 
@@ -37,5 +41,5 @@ The Stage Display has start, pause and reset buttons for its private countdown. 
 Stage clock commands work from the presentation computer. The phone's Quick Actions can still create a countdown slide for the live output, but they do not control the Stage Display clock.
 
 ::callout{type="tip"}
-Need the current time instead? **Add Time Slide** displays the time of day. Like countdowns, it is a Teams feature.
+Need the current time instead? **Add Time Slide** displays the time of day. Time slides require Teams.
 ::

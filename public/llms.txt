@@ -55,7 +55,7 @@
 - [Adding Songs & Hymns](https://cloudofworship.com/docs/building-your-service/adding-songs-and-hymns): Save your own songs to My Library, pull lyrics for any song, and find hymns by title or number.
 - [Text Slides](https://cloudofworship.com/docs/building-your-service/text-slides): Make announcement, welcome and sermon-point slides with Create Text Slide: fonts, sizes, colours, lists, quotes and alignment.
 - [Adding Media](https://cloudofworship.com/docs/building-your-service/adding-media): Display images, video or audio from your files, or embed a YouTube or Vimeo video.
-- [Countdown Timers](https://cloudofworship.com/docs/building-your-service/countdown-timers): Create a countdown slide for the congregation or run a private countdown on the stage display. A Teams feature.
+- [Countdown Timers](https://cloudofworship.com/docs/building-your-service/countdown-timers): Use one live countdown per schedule for free. Teams adds more countdowns and private stage timers.
 - [Interlude Slides](https://cloudofworship.com/docs/building-your-service/interlude-slides): An animated break screen with a heading and sub text, for welcomes, offering, announcements and pauses in the service. A Teams feature.
 - [Camera Slides](https://cloudofworship.com/docs/building-your-service/camera-slides): Show a webcam, capture card or any video input full screen on the Live Output, for the preacher, a stage shot or a baptism.
 - [Slide Pairs](https://cloudofworship.com/docs/building-your-service/slide-pairs): Show a camera together with another slide on the Live Output: beside it, over it or as a caption. A Teams feature.

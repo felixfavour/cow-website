@@ -6,7 +6,7 @@ author: Favour Felix
 author_img: /images/author/favour.jpeg
 cover: /images/blog/stage-display-countdown.jpg
 created: September 16, 2026 9:00 AM UTC
-updated: September 16, 2026 9:00 AM UTC
+updated: December 28, 2026 12:37 PM UTC
 paragraph: "Give musicians and speakers a private countdown while the congregation keeps seeing the live slide. Here is when to use each countdown and how to control the stage clock."
 metaDescription: "Learn how to start a private stage countdown in Cloud of Worship while keeping the congregation's live screen and service stopwatch intact."
 tag: Guides, Stage Display
@@ -14,7 +14,7 @@ tag: Guides, Stage Display
 
 A countdown before service starts belongs on the main screen. A five-minute cue for the worship team between segments usually does not. Cloud of Worship lets the operator send a countdown to the Stage Display while the congregation continues seeing the current live slide.
 
-The [Stage Display](/docs/going-live/stage-display) is the confidence monitor facing your musicians and speakers. It shows what is live, what is next, a timer and the time of day. Opening the display is free. Sending a private countdown to it is a Teams feature.
+The [Stage Display](/docs/going-live/stage-display) is the confidence monitor facing your musicians and speakers. It shows what is live, what is next, a timer and the time of day. The free plan includes one live countdown per schedule for the congregation. The Stage Display and its private countdown require Teams.
 
 ## Pick the right destination
 

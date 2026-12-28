@@ -19,7 +19,7 @@ lastUpdated: "2026-12-28"
 | **Slide Templates** | — | ✅ |
 | **Alerts / banners** | — | ✅ |
 | **Overlays** | — | ✅ |
-| **Countdown timers** | — | ✅ |
+| **Live countdown slides** | One per schedule | Multiple per schedule |
 | **Time slides** | — | ✅ |
 | **Interlude slides** | — | ✅ |
 | **Slide templates** | — | ✅ |
@@ -52,7 +52,7 @@ Streaming from the app may be Teams Plus only. **Settings → NDI / Live Stream 
 
 ## Trying Teams features on Free
 
-Many Teams features open on the Free plan so you can see what you'd get before paying. Slide Templates, alerts, countdowns, interludes and YouTube or Vimeo embeds all open their panel as normal, with a small Teams notice at the top. Fill the panel in as you like. The upgrade prompt only appears when you click the final **Create**, **Add** or **Send** button.
+Many Teams features open on the Free plan so you can see what you'd get before paying. Slide Templates, alerts, private stage countdowns, interludes and YouTube or Vimeo embeds all open their panel as normal, with a small Teams notice at the top. Fill the panel in as you like. The upgrade prompt only appears when you click the final **Create**, **Add** or **Send** button.
 
 One-click actions with nothing to preview, such as time slides, removing an alert and the stage clock controls, show the upgrade prompt straight away.
 

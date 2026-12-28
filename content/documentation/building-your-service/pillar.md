@@ -4,7 +4,7 @@ seoTitle: "Pillar: Plan a Service by Chatting"
 description: "Tell Pillar what you need and it adds songs, scripture, countdowns and interludes to your schedule. Type, speak, paste lyrics or photograph your notes."
 category: "Building Your Service"
 order: 17
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-28"
 ---
 
 ::callout{type="note" title="Rolling out gradually"}
@@ -61,6 +61,7 @@ Pillar asks before it edits the slide that is on screen right now.
 
 ## Good to know
 
+- On the free plan, Pillar can add one live countdown per schedule. If you already have one, ask Pillar to edit it. Extra countdowns and private stage timers require Teams.
 - Songs Pillar adds from the song library count toward the free allowance of 50 a month, the same as adding one by hand. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams#free-allowances).
 - Pillar keeps a history of its drafts, so you can go back to what it planned earlier.
 - A very long chat can be read but not added to. Pillar opens a fresh chat instead.

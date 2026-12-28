@@ -4,7 +4,7 @@ seoTitle: "Quick Actions Reference"
 description: "Every action available in the Quick Actions Pane, grouped by what it does, with the plan it needs."
 category: "The Control Center"
 order: 6
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-28"
 ---
 
 Actions marked **Teams** require a Teams subscription. Teams-only actions stay visible in the Quick Actions Pane rather than being hidden. Many of them open on the Free plan so you can try them, and ask you to upgrade only when you create the slide. See [Trying Teams features on Free](/docs/teams-and-collaboration/plans-free-vs-teams#trying-teams-features-on-free).
@@ -25,7 +25,7 @@ Actions marked **Teams** require a Teams subscription. Teams-only actions stay v
 | **Create Text Slide** | Create slides with notes and more | Free |
 | **Add Media** | Display image, video or audio media | Free |
 | **Add Time Slide** | Display the current time on a slide | Teams |
-| **Add Countdown Timer** | Open the countdown form for a live slide or private stage timer | Teams |
+| **Add Countdown Timer** | Create or update a countdown slide for the congregation | Free (one per schedule), Teams (multiple) |
 | **Add Video Input (Camera)** | Show a webcam, capture card or any video input full screen | Free |
 | **Create Slide Pair** | Show a camera and another slide on screen together | Teams |
 | **Add Interlude** | An animated break screen with a heading and sub text | Teams |

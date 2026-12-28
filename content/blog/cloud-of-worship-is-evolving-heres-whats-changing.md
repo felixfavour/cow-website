@@ -6,7 +6,7 @@ author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/blog-cow-evolving.jpg
 created: January 16, 2026 12:00 PM
-updated: January 16, 2026 12:00 PM
+updated: December 28, 2026 12:37 PM UTC
 paragraph: At Cloud of Worship, our mission has always been simple; to help churches focus on worship, not technology. As over 2,129+ churches trooped in and joined the platform, we listened closely to what worked, what slowed teams down, and where technology quietly became a burden. That feedback shaped every improvement we’ve made so far.
 tag: Guides
 ---
@@ -33,6 +33,7 @@ We believe core worship tools should always be accessible. That’s why the esse
 - 100% offline functionality
 - Live editing across devices
 - Live output display
+- One live countdown per schedule
 - Schedule management
 - Media playback controls
 - Slide transitions, verse transitions, and styling
@@ -54,7 +55,7 @@ When you upgrade, you unlock:
 - Create custom **text slides**
 - Add **images, audio files, and videos**
 - Play **local and external videos** (YouTube & Vimeo)
-- Dynamic countdown slides
+- Multiple live countdowns per schedule and private stage countdowns
 - Slide overlays (snow, confetti, and more)
 - Banners and live alerts
 

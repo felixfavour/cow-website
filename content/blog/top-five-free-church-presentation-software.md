@@ -6,7 +6,7 @@ author: Kiitan Jones
 author_img: /images/author/kiitan.jpg
 cover: /images/blog/blog-app-comparison.webp
 created: February 22, 2025 11:00 AM
-updated: December 24, 2026 11:00 AM
+updated: December 28, 2026 12:37 PM UTC
 paragraph: "Three of these five church presentation tools are free for good. Two are paid tools with a free trial. Here is what each one gives you, what it leaves out, and what it costs if you outgrow it."
 tag: Comparison, Guides
 ---
@@ -23,7 +23,7 @@ We make Cloud of Worship, so weigh our view of it with that in mind. We checked 
 |---|---|---|---|---|
 | **OpenLP** | Yes, all of it | Windows, Mac, Linux, FreeBSD | Most modern Bible translations, PowerPoint on a Mac | None |
 | **WorshipTools Presenter** | Yes, free plan | Windows, Mac | Stage display, phone remote, more than one output screen | From $19 a month |
-| **Cloud of Worship** | Yes, free plan for one operator | Any modern browser, plus a Windows app | Teammates, stage display, countdowns, alerts | [See pricing](/pricing) |
+| **Cloud of Worship** | Yes, free plan for one operator | Any modern browser, plus a Windows app | Teammates, stage display, extra countdowns, alerts | [See pricing](/pricing) |
 | **EasyWorship** | No, 30-day trial | Windows, Mac | Ends after 30 days | From $17.50 a month, billed yearly |
 | **ProPresenter** | No, 14-day trial | Windows, Mac | Ends after 14 days, and needs a card to start | $29 a month, or $289 a year, per seat |
 
@@ -83,13 +83,14 @@ If you are looking for Worship Extreme, this is it. The app is now [Presenter by
 
 - Bible verses, over 3,000 hymns, and lyrics you add yourself.
 - Images, audio and video from your computer.
+- One live countdown per schedule.
 - [Offline use](/docs/settings-and-shortcuts/offline-use), so the service carries on if the Wi-Fi drops.
 - A Windows app with [NDI output](/docs/going-live/ndi-output) for livestreams.
 
 **What it lacks**
 
 - Teammates. Inviting people needs a paid plan.
-- Stage display, countdowns, alerts, slide templates and YouTube slides. These are paid too.
+- The stage display, extra countdowns, alerts, slide templates and YouTube slides require Teams.
 - Unlimited song search. You can add 50 songs a month from the shared library.
 - Unlimited livestream links. You get 10 sessions a month for OBS or vMix.
 - A Mac or Linux app. Use the browser on those.

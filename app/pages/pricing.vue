@@ -363,6 +363,7 @@ const groups = computed(() => [
         "Slide, lyrics, and verse transitions",
         "Add images, audio and local video files",
         "Live output display",
+        "One live countdown per schedule",
         "Media playback controls",
       ],
       [
@@ -370,8 +371,8 @@ const groups = computed(() => [
         "External video playback (YouTube/Vimeo)",
         "Slide overlays (snow, confetti, etc.)",
         "Banners & alerts",
-        "Dynamic countdown slides",
-        "Stage display with service timer",
+        "Multiple live countdowns per schedule",
+        "Stage display with a service timer and private countdown",
       ],
       ["Everything in Teams"],
     ],

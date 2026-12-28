@@ -806,7 +806,7 @@ Actions marked **Teams** require a Teams subscription. Teams-only actions stay v
 | **Create Text Slide** | Create slides with notes and more | Free |
 | **Add Media** | Display image, video or audio media | Free |
 | **Add Time Slide** | Display the current time on a slide | Teams |
-| **Add Countdown Timer** | Open the countdown form for a live slide or private stage timer | Teams |
+| **Add Countdown Timer** | Create or update a countdown slide for the congregation | Free (one per schedule), Teams (multiple) |
 | **Add Video Input (Camera)** | Show a webcam, capture card or any video input full screen | Free |
 | **Create Slide Pair** | Show a camera and another slide on screen together | Teams |
 | **Add Interlude** | An animated break screen with a heading and sub text | Teams |
@@ -1197,9 +1197,9 @@ While a media slide is selected, **M** mutes or unmutes it and **Space** plays o
 
 URL: https://cloudofworship.com/docs/building-your-service/countdown-timers
 
-Create a countdown slide for the congregation or run a private countdown on the stage display. A Teams feature.
+Use one live countdown per schedule for free. Teams adds more countdowns and private stage timers.
 
-*Teams feature.* On the Free plan the form still opens so you can try it, and the upgrade prompt appears when you create or start the countdown.
+The free plan includes **one live countdown per schedule**. With Teams, you can use multiple countdown slides in a schedule and run a private countdown on the Stage Display.
 
 Quick Actions has two countdown destinations. Use **Live Display** when the congregation should see the timer, or **Stage Display** when only the band and speaker need it.
 
@@ -1210,11 +1210,15 @@ Quick Actions has two countdown destinations. Use **Live Display** when the cong
 1. Open **Add Countdown Timer** in Quick Actions and choose **Live Display**.
 2. Pick a **Countdown duration**, or set the minutes and seconds precisely.
 3. Optionally add text above the countdown.
-4. Click **Create countdown slide**. The slide is added to the schedule, ready to take live.
+4. Click **Create countdown slide**. The slide is ready to take live.
+
+On the free plan, if the schedule already has a live countdown, choose **Update countdown slide** to change its duration and text. The slide stays in the same place. To keep both countdowns, upgrade to Teams.
 
 When that slide is live, the Stage Display mirrors its remaining time unless a private stage countdown is active.
 
 ## Private countdown for the stage
+
+The Stage Display and its private countdown require Teams.
 
 ![The stage display countdown form](https://media.cloudofworship.com/open/marketing/docs/countdown-stage.webp)
 
@@ -1229,7 +1233,7 @@ The Stage Display has start, pause and reset buttons for its private countdown. 
 Stage clock commands work from the presentation computer. The phone's Quick Actions can still create a countdown slide for the live output, but they do not control the Stage Display clock.
 
 ::callout{type="tip"}
-Need the current time instead? **Add Time Slide** displays the time of day. Like countdowns, it is a Teams feature.
+Need the current time instead? **Add Time Slide** displays the time of day. Time slides require Teams.
 ::
 
 ---
@@ -1811,6 +1815,7 @@ Pillar asks before it edits the slide that is on screen right now.
 
 ## Good to know
 
+- On the free plan, Pillar can add one live countdown per schedule. If you already have one, ask Pillar to edit it. Extra countdowns and private stage timers require Teams.
 - Songs Pillar adds from the song library count toward the free allowance of 50 a month, the same as adding one by hand. See [Plans: Free vs Teams](/docs/teams-and-collaboration/plans-free-vs-teams#free-allowances).
 - Pillar keeps a history of its drafts, so you can go back to what it planned earlier.
 - A very long chat can be read but not added to. Pillar opens a fresh chat instead.
@@ -2847,7 +2852,7 @@ What's included on the Free plan, what Teams and Teams Plus unlock, and how your
 | **Slide Templates** | — | ✅ |
 | **Alerts / banners** | — | ✅ |
 | **Overlays** | — | ✅ |
-| **Countdown timers** | — | ✅ |
+| **Live countdown slides** | One per schedule | Multiple per schedule |
 | **Time slides** | — | ✅ |
 | **Interlude slides** | — | ✅ |
 | **Slide templates** | — | ✅ |
@@ -2880,7 +2885,7 @@ Streaming from the app may be Teams Plus only. **Settings → NDI / Live Stream 
 
 ## Trying Teams features on Free
 
-Many Teams features open on the Free plan so you can see what you'd get before paying. Slide Templates, alerts, countdowns, interludes and YouTube or Vimeo embeds all open their panel as normal, with a small Teams notice at the top. Fill the panel in as you like. The upgrade prompt only appears when you click the final **Create**, **Add** or **Send** button.
+Many Teams features open on the Free plan so you can see what you'd get before paying. Slide Templates, alerts, private stage countdowns, interludes and YouTube or Vimeo embeds all open their panel as normal, with a small Teams notice at the top. Fill the panel in as you like. The upgrade prompt only appears when you click the final **Create**, **Add** or **Send** button.
 
 One-click actions with nothing to preview, such as time slides, removing an alert and the stage clock controls, show the upgrade prompt straight away.
 
@@ -5866,6 +5871,7 @@ We believe core worship tools should always be accessible. That’s why the esse
 - 100% offline functionality
 - Live editing across devices
 - Live output display
+- One live countdown per schedule
 - Schedule management
 - Media playback controls
 - Slide transitions, verse transitions, and styling
@@ -5887,7 +5893,7 @@ When you upgrade, you unlock:
 - Create custom **text slides**
 - Add **images, audio files, and videos**
 - Play **local and external videos** (YouTube & Vimeo)
-- Dynamic countdown slides
+- Multiple live countdowns per schedule and private stage countdowns
 - Slide overlays (snow, confetti, and more)
 - Banners and live alerts
 
@@ -8703,7 +8709,7 @@ URL: https://cloudofworship.com/blog/how-to-run-a-stage-display-countdown-withou
 
 A countdown before service starts belongs on the main screen. A five-minute cue for the worship team between segments usually does not. Cloud of Worship lets the operator send a countdown to the Stage Display while the congregation continues seeing the current live slide.
 
-The [Stage Display](/docs/going-live/stage-display) is the confidence monitor facing your musicians and speakers. It shows what is live, what is next, a timer and the time of day. Opening the display is free. Sending a private countdown to it is a Teams feature.
+The [Stage Display](/docs/going-live/stage-display) is the confidence monitor facing your musicians and speakers. It shows what is live, what is next, a timer and the time of day. The free plan includes one live countdown per schedule for the congregation. The Stage Display and its private countdown require Teams.
 
 ## Pick the right destination
 
@@ -10797,7 +10803,7 @@ We make Cloud of Worship, so weigh our view of it with that in mind. We checked 
 |---|---|---|---|---|
 | **OpenLP** | Yes, all of it | Windows, Mac, Linux, FreeBSD | Most modern Bible translations, PowerPoint on a Mac | None |
 | **WorshipTools Presenter** | Yes, free plan | Windows, Mac | Stage display, phone remote, more than one output screen | From $19 a month |
-| **Cloud of Worship** | Yes, free plan for one operator | Any modern browser, plus a Windows app | Teammates, stage display, countdowns, alerts | [See pricing](/pricing) |
+| **Cloud of Worship** | Yes, free plan for one operator | Any modern browser, plus a Windows app | Teammates, stage display, extra countdowns, alerts | [See pricing](/pricing) |
 | **EasyWorship** | No, 30-day trial | Windows, Mac | Ends after 30 days | From $17.50 a month, billed yearly |
 | **ProPresenter** | No, 14-day trial | Windows, Mac | Ends after 14 days, and needs a card to start | $29 a month, or $289 a year, per seat |
 
@@ -10853,13 +10859,14 @@ If you are looking for Worship Extreme, this is it. The app is now [Presenter by
 
 - Bible verses, over 3,000 hymns, and lyrics you add yourself.
 - Images, audio and video from your computer.
+- One live countdown per schedule.
 - [Offline use](/docs/settings-and-shortcuts/offline-use), so the service carries on if the Wi-Fi drops.
 - A Windows app with [NDI output](/docs/going-live/ndi-output) for livestreams.
 
 **What it lacks**
 
 - Teammates. Inviting people needs a paid plan.
-- Stage display, countdowns, alerts, slide templates and YouTube slides. These are paid too.
+- The stage display, extra countdowns, alerts, slide templates and YouTube slides require Teams.
 - Unlimited song search. You can add 50 songs a month from the shared library.
 - Unlimited livestream links. You get 10 sessions a month for OBS or vMix.
 - A Mac or Linux app. Use the browser on those.
