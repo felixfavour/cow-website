@@ -1,5 +1,24 @@
 [
   {
+    "version": "v1.5.18",
+    "title": "Version Gratitude",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 27, 2026",
+    "description": "Keep media on older Safari, explain unsupported files, and report errors from the Windows app",
+    "changes": [
+      "Keep media on older Safari, explain unsupported files, and report errors from the Windows app",
+      "Send a schedule to the server before saving slides into it",
+      "Add the video style rules, the pub carousel script and the gift box event",
+      "Only say a plan is on once the payment is confirmed",
+      "Match a stream's quality to the upload so viewers stop losing parts",
+      "Keep a stream its full length on a slow computer, and measure the encoder before 60 fps",
+      "Claim a gifted year of Teams, and keep link secrets out of analytics",
+      "Ignore the Christmas poster folder",
+      "Keep text box styles in pairs, drag slides to reorder, and Enter in Pillar on phones",
+      "Keep a slide pair's background on the live screen and for teammates"
+    ]
+  },
+  {
     "version": "v1.5.17",
     "title": "Version Praise",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
