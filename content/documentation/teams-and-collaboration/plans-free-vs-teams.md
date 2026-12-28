@@ -4,7 +4,7 @@ seoTitle: "Free, Teams and Teams Plus Compared"
 description: "What's included on the Free plan, what Teams and Teams Plus unlock, and how your plan is tied to your church."
 category: "Teams & Collaboration"
 order: 4
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-28"
 ---
 
 | | Free | Teams |
@@ -28,7 +28,7 @@ lastUpdated: "2026-12-24"
 | **YouTube / Vimeo embeds** | — | ✅ |
 | **Sermon transcription** | 10 minutes, once | 3 hours a week, unused minutes roll over a week |
 | **Inviting teammates** | — | ✅ |
-| **Livestream URL (OBS / vMix)** | 5 sessions | Unlimited |
+| **Livestream URL (OBS / vMix)** | 10 sessions a month | Unlimited |
 | **Stage Display and stage display link** | — | ✅ |
 | **Using CoW on a phone** | — | ✅ |
 | **Cloud storage** | 500 MB | 10 GB |
@@ -64,7 +64,7 @@ Three features are metered on Free rather than locked, so you can use them for r
 |---------|----------------|------------------|
 | **Search song lyrics** | 50 songs a month | Search is free. Adding a song from the results to your schedule uses one. The count resets at midnight UTC on the 1st of each month. |
 | **Sermon transcription** | 10 minutes | A one-off allowance per church. The panel shows how many free minutes are left. |
-| **Livestream URL** | 5 sessions | Streaming a schedule on a new day uses one session. The **Go Live** menu shows how many are left. |
+| **Livestream URL** | 10 sessions a month | A schedule uses one on each day a slide goes live while someone is watching. Opening the link to test it is free. The **Go Live** menu shows how many are left, and the count resets at midnight UTC on the 1st of each month. |
 
 When an allowance runs out, the feature shows the upgrade prompt. Allowances belong to the church, so every member draws from the same count.
 

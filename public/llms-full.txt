@@ -142,7 +142,7 @@ Put a webcam or capture card on the projector, on its own or beside lyrics and s
 
 URL: https://cloudofworship.com/features/obs-vmix
 
-Add live lyrics and scripture to OBS or vMix with one browser source link. 5 free sessions, unlimited on the Teams plan.
+Add live lyrics and scripture to OBS or vMix with one browser source link. 10 free sessions a month, unlimited on the Teams plan.
 
 
 
@@ -1843,7 +1843,7 @@ Click **Go Live** in the Slide Schedule Pane header. It opens a small menu:
 | **Open live window** | Opens another browser window with the live display. Drag this to your projector. With **Stream when I go live** on, it also starts your stream |
 | **Open stage display** | Opens the confidence monitor for musicians and speakers. Teams, see [Stage Display](/docs/going-live/stage-display) |
 | **Go live and stream** | Desktop app only. Opens the live display and streams it to YouTube once. Hidden when **Stream when I go live** is on, because **Open live window** already does it. See [Streaming to YouTube](/docs/going-live/streaming-to-youtube) |
-| **Copy livestream link** | A link for OBS, vMix or similar software. Free churches get 5 sessions, see [Livestream output](/docs/going-live/livestream-output-obs-vmix) |
+| **Copy livestream link** | A link for OBS, vMix or similar software. Free churches get 10 sessions a month, see [Livestream output](/docs/going-live/livestream-output-obs-vmix) |
 | **Copy stage display link** | Opens the stage display on any phone, tablet or TV. Teams, see [Stage Display](/docs/going-live/stage-display#on-a-phone-tablet-or-tv) |
 
 ::callout{type="important" title="Go Live opens the window, not a slide"}
@@ -2179,13 +2179,21 @@ URL: https://cloudofworship.com/docs/going-live/livestream-output-obs-vmix
 
 Feed your live slides into OBS, vMix or similar software as a browser source, so your online congregation sees the same lyrics and scripture as the room.
 
-*Unlimited on Teams. Free churches get 5 sessions.*
+*Unlimited on Teams. Free churches get 10 sessions a month.*
 
 Beyond the projector, CoW can feed your **online stream**. Click **Go Live → Copy livestream link**. You'll get a toast confirming *"Livestream URL copied to clipboard."*
 
 ## On the Free plan
 
-Each church on Free gets **5 livestream sessions**. Streaming a schedule on a new day uses one, so a Sunday service and a midweek service are two sessions. The **Go Live** menu shows how many are left, for example *"3 of 5 free sessions left"*. Once they are used, the link shows an upgrade message instead of your slides. See [Plans](/docs/teams-and-collaboration/plans-free-vs-teams#free-allowances).
+Each church on Free gets **10 livestream sessions a month**. A session is used when a slide goes live while someone is watching the link, and it covers that schedule for the rest of the day. A Sunday service and a midweek service are two sessions.
+
+These don't use a session:
+
+- Copying the link, or opening it to test OBS or vMix before anything is live
+- Leaving OBS or vMix open between services
+- Reloading the page, or more people watching the same service
+
+The count resets at midnight UTC on the 1st of each month. A service that is already running is never cut off. The **Go Live** menu shows how many are left, for example *"7 of 10 free sessions left this month"*. Once they are used, the link shows an upgrade message instead of your slides. See [Plans](/docs/teams-and-collaboration/plans-free-vs-teams#free-allowances).
 
 ![The Go Live menu offers live, stage and livestream outputs](https://media.cloudofworship.com/open/marketing/docs/live-menu.webp)
 
@@ -2848,7 +2856,7 @@ What's included on the Free plan, what Teams and Teams Plus unlock, and how your
 | **YouTube / Vimeo embeds** | — | ✅ |
 | **Sermon transcription** | 10 minutes, once | 3 hours a week, unused minutes roll over a week |
 | **Inviting teammates** | — | ✅ |
-| **Livestream URL (OBS / vMix)** | 5 sessions | Unlimited |
+| **Livestream URL (OBS / vMix)** | 10 sessions a month | Unlimited |
 | **Stage Display and stage display link** | — | ✅ |
 | **Using CoW on a phone** | — | ✅ |
 | **Cloud storage** | 500 MB | 10 GB |
@@ -2884,7 +2892,7 @@ Three features are metered on Free rather than locked, so you can use them for r
 |---------|----------------|------------------|
 | **Search song lyrics** | 50 songs a month | Search is free. Adding a song from the results to your schedule uses one. The count resets at midnight UTC on the 1st of each month. |
 | **Sermon transcription** | 10 minutes | A one-off allowance per church. The panel shows how many free minutes are left. |
-| **Livestream URL** | 5 sessions | Streaming a schedule on a new day uses one session. The **Go Live** menu shows how many are left. |
+| **Livestream URL** | 10 sessions a month | A schedule uses one on each day a slide goes live while someone is watching. Opening the link to test it is free. The **Go Live** menu shows how many are left, and the count resets at midnight UTC on the 1st of each month. |
 
 When an allowance runs out, the feature shows the upgrade prompt. Allowances belong to the church, so every member draws from the same count.
 
@@ -3776,6 +3784,7 @@ Guides, tutorials, comparisons, and updates for church media teams.
 - [How to Design Church Slides for Any Room or Outdoor Venue](https://cloudofworship.com/blog/beyond-the-screen-immersive-worship): Learn how to format church slides that stay readable across small rooms, large auditoriums, and bright outdoor venues, even on limited budgets and slow data.
 - [8 Ways to Reuse Sunday Sermon Notes and Slides All Week](https://cloudofworship.com/blog/beyond-the-sunday-slides-intentional-media-stewardship): Learn how multi-service churches can repurpose Sunday slides, sermon notes, and audio clips into small group guides, devotionals, and social media posts.
 - [How to enhance projection for your growing student fellowship](https://cloudofworship.com/blog/breaking-barriers-in-church-media-how-cloud-of-worship-is-redefining-projection-for-ministries): In the fast-paced world of church media, where every second counts
+- [10 Christmas and New Year Gift Ideas for Your Pastor](https://cloudofworship.com/blog/christmas-and-new-year-gift-ideas-for-your-pastor): Thoughtful Christmas and New Year gifts for your pastor, from a letter that costs nothing to a year of help for the whole church.
 - [Church Media Is Not Technical, It’s Strategic](https://cloudofworship.com/blog/church-media-is-not-technical-its-strategic): For years, church media has been treated as a technical department.  Something focused mainly on:      screens,    cables,    software,    and live projection.  But church media has quietly become much bigger than that.  Today, media is part of how people experience the service itself.  And that changes everything.
 - [Church Presentation Software Free Download: Why Browser-Based Is the New Standard in 2026](https://cloudofworship.com/blog/church-presentation-software-free-download-why-browser-based-is-the-new-standard-in-2026): If you’ve recently searched for “church presentation software free download,” you’re part of a massive global trend. Every week, thousands of media directors look for a reliable way to project worship lyrics, scriptures, and sermon notes without breaking the church budget.
 - [Cloud of Worship is Evolving: Here’s What You Need to Know](https://cloudofworship.com/blog/cloud-of-worship-is-evolving-heres-whats-changing): At Cloud of Worship, our mission has always been simple; to help churches focus on worship, not technology. As over 2,129+ churches trooped in and joined the platform, we listened closely to what worked, what slowed teams down, and where technology quietly became a burden. That feedback shaped every improvement we’ve made so far.
@@ -5534,6 +5543,108 @@ Moshood’s endorsement is powerful because it comes from experience at the fron
 **Cloud of Worship isn’t just another tool, it is a partner in delivering meaningful, distraction-free service experiences.**
 
 You can get started today at app.cloudofworship.com.
+
+---
+
+## Blog: 10 Christmas and New Year Gift Ideas for Your Pastor
+
+URL: https://cloudofworship.com/blog/christmas-and-new-year-gift-ideas-for-your-pastor
+
+Your pastor probably has enough mugs.
+
+They also have a phone that rings at midnight, a sermon due every week, and a Christmas season spent looking after everybody else's family. A good gift says you noticed.
+
+Paul put it simply: "Let him who is taught the word share in all good things with him who teaches" (Galatians 6:6 NKJV). Here are ten good things to share, starting with one that's free.
+
+## 1. A letter about one sermon
+
+Pastors hear "great message today" at the door every week. They rarely hear what happened on Tuesday because of it.
+
+Write down one sermon you remember, and what changed after it. One page is plenty. For a gift from the whole church, collect a short note from each family and put them in a box.
+
+## 2. A Sunday off
+
+Not a Sunday where they sit in the front row and still get asked about the generator. A real one, away from the building, with someone else preaching.
+
+Agree the date with the church leaders first, book the guest speaker, and give your pastor the date in a card. January is a good time for it, once the Christmas and Watch Night services are done.
+
+## 3. A night away with their family
+
+Ministry takes evenings, weekends and most public holidays. A hotel night, a paid dinner or a day out gives some of that time back.
+
+If they have young children, offer to babysit too. That may be the best part of the gift.
+
+## 4. Something for their spouse and children
+
+They share your pastor with the whole church, and the thank-you cards don't often have their names on them. Buy something for each of them, chosen for them. It will mean a lot to your pastor as well.
+
+## 5. Books they pick themselves
+
+Buying a pastor a book is risky. They may own it already, or have strong feelings about the author. A bookshop voucher solves both.
+
+If you do want to choose, ask their spouse or assistant which title they keep mentioning.
+
+## 6. A Bible or journal made to last
+
+Look for a good binding, print large enough to read from the pulpit, and wide margins for notes. Check which translation they preach from before you buy. Their name on the cover is a nice touch.
+
+## 7. A bill, quietly paid
+
+A car service, a tank of fuel, a term's school fees, a month of electricity. It isn't pretty to wrap, but it can lift a real weight in January.
+
+Cash is fine too. Put it in an envelope with a note, and give it privately. If it comes from church funds, let the treasurer handle it properly.
+
+## 8. Something for the long days
+
+Think about what a Sunday does to a person who stands and talks for most of it. Comfortable dress shoes, a flask that keeps tea hot through second service, or a sturdy bag for the Bible, laptop and charger. They'll use it every week.
+
+## 9. A year of calmer Sundays
+
+This one comes from us, so weigh it accordingly. We make [Cloud of Worship](/), the software churches use to put songs, scripture and sermon slides on the screen.
+
+In many churches, the pastor is also part of the media team. They're sending verses at 11pm on Saturday, or fixing the slides before they preach. You can now [give their church a year of the Teams plan](/gift), so more people can share that work.
+
+A year of Teams gives the church:
+
+- **Room for 8 people** to prepare Sunday together, so it doesn't all fall on one.
+- **3 hours of sermon transcription a week**, with Bible references picked out as your pastor preaches.
+- **[Pillar](/pillar)**, a planning partner that helps build the slides.
+- **17,000+ songs**, ready for the screen.
+- **10 GB** for the church's photos, videos and slides.
+
+Here's how it works:
+
+1. **Pick a plan and write a note.** Larger teams can have Teams Plus, with room for 12 people. You'll see the price before you pay.
+2. **Pay once.** It covers one year, and you won't be charged again.
+3. **Send the link.** You get it straight away, so it still works if you've left this late. They open it, sign in and claim it.
+
+They don't need to have used Cloud of Worship before. If they're already on Teams, your year is added after the time they've paid for. The link doesn't expire, and if you change your mind before it's claimed, we'll refund you.
+
+It's a gift to the church as much as to your pastor, so pair it with something personal. The letter from number 1 goes very well with it.
+
+**[Gift Teams to your pastor's church](/gift)**
+
+## 10. Your own two hands
+
+Ask your pastor which job nobody has volunteered for, then take it for the year. Setting out chairs. Driving the elderly home. Running the slides twice a month.
+
+Write it on a card and sign it. Then turn up in February, when everyone else's resolutions have worn off.
+
+## What to write in the card
+
+Say one true, specific thing. If you're stuck, start from one of these:
+
+- **For Christmas:** "You spent this season looking after all of us. We hope this looks after you a little. Merry Christmas, Pastor."
+- **For New Year:** "Thank you for every Sunday last year, and for the days in between that nobody saw. We're with you in this one."
+- **With a gift of Teams:** "You shouldn't have to fix the slides and preach. This year, let us help."
+
+## If Christmas has already passed
+
+You haven't missed it. December is busy for a pastor, and a gift in the first week of January arrives when things are quiet enough to enjoy it. New Year is also a natural time for gifts that last all year, like a promise to serve or a year of Teams.
+
+Choose one, add a note, and give it before the week gets away from you.
+
+[See how gifting Teams works](/gift)
 
 ---
 
@@ -8189,7 +8300,7 @@ URL: https://cloudofworship.com/blog/how-to-project-your-live-slides-to-another-
 2. In OBS, vMix or Prism Live, add a **Browser Source** and paste the link.
 3. Take a slide live. It shows in your stream too.
 
-The link belongs to the schedule you have open. If you switch schedules, copy a new one. It needs an internet connection. Free churches get 5 sessions, and Teams has no limit. See the [livestream link guide](/docs/going-live/livestream-output-obs-vmix).
+The link belongs to the schedule you have open. If you switch schedules, copy a new one. It needs an internet connection. Free churches get 10 sessions a month, and Teams has no limit. See the [livestream link guide](/docs/going-live/livestream-output-obs-vmix).
 
 **Option B: NDI (Windows app, free)**
 
@@ -10750,7 +10861,7 @@ If you are looking for Worship Extreme, this is it. The app is now [Presenter by
 - Teammates. Inviting people needs a paid plan.
 - Stage display, countdowns, alerts, slide templates and YouTube slides. These are paid too.
 - Unlimited song search. You can add 50 songs a month from the shared library.
-- Unlimited livestream links. You get 5 sessions for OBS or vMix.
+- Unlimited livestream links. You get 10 sessions a month for OBS or vMix.
 - A Mac or Linux app. Use the browser on those.
 
 **If you outgrow it:** Teams adds more people and the features above. See [plans and prices](/pricing).

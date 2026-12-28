@@ -34,7 +34,7 @@ updated: December 24, 2026 11:00 AM
 2. In OBS, vMix or Prism Live, add a **Browser Source** and paste the link.
 3. Take a slide live. It shows in your stream too.
 
-The link belongs to the schedule you have open. If you switch schedules, copy a new one. It needs an internet connection. Free churches get 5 sessions, and Teams has no limit. See the [livestream link guide](/docs/going-live/livestream-output-obs-vmix).
+The link belongs to the schedule you have open. If you switch schedules, copy a new one. It needs an internet connection. Free churches get 10 sessions a month, and Teams has no limit. See the [livestream link guide](/docs/going-live/livestream-output-obs-vmix).
 
 **Option B: NDI (Windows app, free)**
 

@@ -868,11 +868,11 @@ export const features: Record<string, Feature> = {
     imageAlt: "The Cloud of Worship livestream link added to OBS as a browser source",
     headline: ["Your slides in OBS,", "with one link"],
     lede: "Paste it once as a browser source. Your lyrics and verses follow along on the stream.",
-    note: "Free churches get 5 sessions. Unlimited on Teams.",
+    note: "Free churches get 10 sessions a month. Unlimited on Teams.",
     facts: [
       { value: "1 link", label: "Copy it from the Go Live menu" },
       { value: "0", label: "Cables or capture cards between computers" },
-      { value: "5 free", label: "Livestream sessions before you need Teams" },
+      { value: "10 free", label: "Livestream sessions every month" },
     ],
     momentsTitle: ["Sunday morning,", "at the stream desk"],
     moments: [

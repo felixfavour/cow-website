@@ -310,7 +310,7 @@ const groups = computed(() => [
   {
     label: "Streaming",
     plans: [
-      ["Livestream URL for OBS or vMix (5 sessions)"],
+      ["Livestream URL for OBS or vMix (10 sessions a month)"],
       ["Livestream URL for OBS or vMix, including to YouTube, with no session limit"],
       [
         "Everything in Teams plus",

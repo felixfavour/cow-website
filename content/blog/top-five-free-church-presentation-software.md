@@ -91,7 +91,7 @@ If you are looking for Worship Extreme, this is it. The app is now [Presenter by
 - Teammates. Inviting people needs a paid plan.
 - Stage display, countdowns, alerts, slide templates and YouTube slides. These are paid too.
 - Unlimited song search. You can add 50 songs a month from the shared library.
-- Unlimited livestream links. You get 5 sessions for OBS or vMix.
+- Unlimited livestream links. You get 10 sessions a month for OBS or vMix.
 - A Mac or Linux app. Use the browser on those.
 
 **If you outgrow it:** Teams adds more people and the features above. See [plans and prices](/pricing).

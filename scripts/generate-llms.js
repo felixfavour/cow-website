@@ -253,7 +253,7 @@ const PAGE_DEFINITIONS = [
     url: `${BASE_URL}/features/obs-vmix`,
     title: "OBS & vMix Feature",
     description:
-      "Add live lyrics and scripture to OBS or vMix with one browser source link. 5 free sessions, unlimited on the Teams plan.",
+      "Add live lyrics and scripture to OBS or vMix with one browser source link. 10 free sessions a month, unlimited on the Teams plan.",
     file: "app/pages/features/obs-vmix.vue",
   },
   {
@@ -347,7 +347,7 @@ function buildLlmsTxt(blogPosts, docsCategories) {
 - [Phone Remote](${BASE_URL}/features/phone-remote): Build a service from a phone browser on any plan, and control the projector's slides from it on the Teams plan.
 - [Live Streaming](${BASE_URL}/features/live-streaming): Stream slides, cameras and sound straight to YouTube, Facebook or any RTMP server from the Windows desktop app, with no other software. In beta, a paid feature.
 - [Cameras & Slide Pairs](${BASE_URL}/features/cameras): Put a webcam or capture card on the projector, on its own or beside lyrics and scripture. Slide pairs are part of the Teams plan.
-- [OBS & vMix](${BASE_URL}/features/obs-vmix): Add live lyrics and scripture to OBS or vMix with one browser source link. 5 free sessions, unlimited on the Teams plan.
+- [OBS & vMix](${BASE_URL}/features/obs-vmix): Add live lyrics and scripture to OBS or vMix with one browser source link. 10 free sessions a month, unlimited on the Teams plan.
 - [NDI Output](${BASE_URL}/features/ndi-output): Send the live screen over the local network to OBS, vMix, TriCaster or any NDI receiver. Free on the Windows desktop app.
 - [Church Cloud](${BASE_URL}/features/church-cloud): A church's uploads, past sermons, storage and media team in one place. 500 MB free, 10 GB on Teams.
 - [Help Center](${BASE_URL}/docs): Step-by-step guides for every feature, from creating an account to multi-screen setups, livestreams and troubleshooting.
