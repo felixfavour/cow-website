@@ -1,5 +1,18 @@
 [
   {
+    "version": "v1.5.19",
+    "title": "Version Faithfulness",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 28, 2026",
+    "description": "Show the live slide at once on the livestream link",
+    "changes": [
+      "Show the live slide at once on the livestream link",
+      "Give free churches one live countdown per schedule",
+      "Show live words when speaking to Pillar, with the browser as backup",
+      "Show the 10 free livestream sessions a month"
+    ]
+  },
+  {
     "version": "v1.5.18",
     "title": "Version Gratitude",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
