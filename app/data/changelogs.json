@@ -1,5 +1,18 @@
 [
   {
+    "version": "v1.5.20",
+    "title": "Version Mercy",
+    "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
+    "date": "Dec 31, 2026",
+    "description": "Move crowded navbar actions into the account menu",
+    "changes": [
+      "Move crowded navbar actions into the account menu",
+      "Add a microphone check and hands-free controls to Pillar",
+      "Show corrected Bible verses immediately during live transcription",
+      "Fill the projector on go live, and find hymns by UMH number"
+    ]
+  },
+  {
     "version": "v1.5.19",
     "title": "Version Faithfulness",
     "image": "https://revaise.s3.us-east-2.amazonaws.com/cow-og.webp",
